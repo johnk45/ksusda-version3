@@ -55,10 +55,14 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     
     <style>
+        :root{
+                  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+                  --font-body: 'Noto Sans', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
         body {
             background: #f8f9fa;
             font-size: 16px;
-            font-family: inherit;
+            font-family: var(--font-body);
         }
         html{
             scroll-behavior:smooth;
@@ -87,9 +91,8 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         /* Hero Section */
         .hero-announcements {
-            background: linear-gradient(35deg, #3a7ca5 0%, #0f9e99 50%, #2e8b57 100%) no-repeat center center;
-            background-size: cover;
-            
+            background: linear-gradient(35deg, #3a7ca5 0%, teal 50%, #2e8b57 100%),url('../img/module_table_top.png') no-repeat center center;
+            background-size: cover;            
             color: white;
             padding: 60px 0;
             text-align: center;
@@ -99,9 +102,10 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         .hero-announcements h1 {
             font-size: clamp(1.5rem, 5vw, 2.5rem);
-            font-weight: 700;
+            font-weight: 900;
             margin-bottom: 15px;
             color:#efe9e0;
+            font-family:var(--font-heading);
         }
         
         .hero-announcements {
@@ -134,8 +138,8 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         
         .filter-btn:hover, .filter-btn.active {
-            background: #3498db;
-            border-color: #3498db;
+            background: teal;
+            border-color: #ffff;
             color: white;
         }
         
@@ -162,7 +166,7 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         /* Category colors */
         .category-Choir { border-left-color: #e74c3c; }
-        .category-Ministry { border-left-color: #3498db; }
+        .category-Ministry { border-left-color: teal; }
         .category-Church-Board { border-left-color: #9b59b6; }
         .category-Elders { border-left-color: #1abc9c; }
         .category-Leaders { border-left-color: #f39c12; }
@@ -188,7 +192,7 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         .info-item i {
             width: 20px;
-            color: #3498db;
+            color: teal;
         }
         
         .category-badge {
@@ -210,7 +214,7 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
         .announcement-title {
             font-size: 1.2rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #2c3e50;
             margin-bottom: 12px;
         }
@@ -420,26 +424,7 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
             border-radius: 16px;
         }
         
-        /* Footer */
-        .footer {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 60px 20px 20px;
-            font-family: inherit;
-        }
-        
-        .footer h5 {
-            color: #38bdf8;
-            font-size: clamp(1rem, 3vw, 1.2rem);
-        }
-        
-        .footer p, .footer ul li {
-            font-size: clamp(0.85rem, 2vw, 0.95rem);
-        }
-        
-        .navbar-toggler .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-        }
+       
     </style>
 </head>
 <body>
@@ -468,7 +453,7 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a>
           </div>
         </div>
-        <div class="nav-item"><a href="events.html">Calendar</a></div>
+        <div class="nav-item"><a href="events.php">Events</a></div>
         <div class="nav-item">
           <a href="ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
@@ -514,7 +499,7 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
       </div>
       <div class="menu-nav-item"><a href="giving.html" class="menu-nav-link">Online Giving</a></div>
       <div class="menu-nav-item"><a href="contact.html" class="menu-nav-link">Contact Us</a></div>
-      <div class="menu-nav-item"><a href="announcements.html" class="menu-nav-link">Announcements</a></div>
+      <div class="menu-nav-item"><a href="announcements.php" class="menu-nav-link">Announcements</a></div>
       <div class="menu-nav-item"><a href="livestream.html" class="menu-nav-link">Livestream</a></div>
       <div class="menu-nav-item"><a href="bulletin.html" class="menu-nav-link">Bulletin</a></div>
       <div class="menu-nav-item"><a href="food.html" class="menu-nav-link">Food Assistance</a></div>
@@ -525,14 +510,14 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
   </nav>
 
-
-<!-- Hero Section -->
-<section class="hero-announcements">
-    <div class="container">
-        <h1><i class="fas fa-bullhorn"></i> Church Announcements</h1>
-        <p>Get the latest updates and information from our church. Stay connected with upcoming events, ministry news, and important notices.</p>
+ <!-- ===== HERO ===== -->
+  <section class="hero hero-page" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400&q=80');" role="banner">
+    <div class="hero-content">
+      <h1 class="hero-title">Church Announcements</h1>
+       <p>Get the latest updates and information from our church. Stay connected with upcoming events, ministry news, and important notices.</p>
     </div>
-</section>
+  </section>
+
 
 <!-- Filter Bar -->
 <div class="filter-bar">
@@ -666,11 +651,9 @@ $upcoming = $stmt->fetchAll(PDO::FETCH_ASSOC);
       <div class="cookie-buttons"><button class="cookie-accept">Accept</button><button class="cookie-reject">Reject</button></div>
     </div>
   </div>
-  <script src="js/main.js"></script>
-</body>
-</html>
 
-
+  
+ <script src="js/main.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -694,3 +677,6 @@ $(document).ready(function() {
     });
 });
 </script>
+ 
+</body>
+</html>

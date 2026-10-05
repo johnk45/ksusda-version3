@@ -355,6 +355,7 @@ if(isset($_SESSION['error'])) {
             </div>
         </div>
         
+        
         <!-- Events List with Delete Functionality -->
         <div class="col-md-8">
             <div class="card shadow-sm">
@@ -364,6 +365,7 @@ if(isset($_SESSION['error'])) {
                         <button class="btn btn-sm btn-danger float-end" id="bulkDeleteBtn" style="display: none;">
                             <i class="fas fa-trash"></i> Delete Selected
                         </button>
+                        
                     </h5>
                 </div>
                 <div class="card-body">

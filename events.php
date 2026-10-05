@@ -45,8 +45,8 @@ if($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['register_event'])) {
             $registration_error = "You have already registered for this event!";
         }else{
             //Register for event
-            $query = "INSERT INTO event_registrations(event_id,member_id,registration)
-            VALUES(:event_id, :member_id, CURDATE())";
+            $query = "INSERT INTO event_registrations(event_id,member_id)
+            VALUES(:event_id, :member_id)";
             $stmt = $db->prepare($query);
             $stmt->execute([
                 ':event_id' => $event_id,
@@ -150,7 +150,7 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
   <header class="site-header header-solid" role="banner">
     <div class="header-top">
       <div class="header-logo">
-        <a href="index.html" aria-label="Kisii University SDA Church Home">
+        <a href="index.php" aria-label="Kisii University SDA Church Home">
           <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
@@ -171,16 +171,15 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             <a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a>
           </div>
         </div>
-        <div class="nav-item"><a href="events.html">Calendar</a></div>
+        <div class="nav-item"><a href="events.php">Calendar</a></div>
         <div class="nav-item">
           <a href="ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
-            <a href="ministries/community-outreach.html">Community Outreach</a><a href="ministries/health.html">Health Ministry</a><a href="ministries/youth-and-children.html">Youth &amp; Children</a><a href="ministries/bible-studies.html">Bible Studies</a><a href="ministries/evangelism.html">Evangelism</a>
+            ><a href="ministries/health.html">Health Ministry</a><a >
             <a href="ministries/new-zion.html">New Zion</a>
             <a href="ministries/christ-messengers.html">Christ Messengers</a>
             <a href="ministries/first-fruits.html">First Fruits</a>
-            <a href="ministries/the-sentinels.html">The Sentinels</a>
-            <a href="ministries/hom.html">HOM — Hands On Mission</a>
+
           </div>
         </div>
         <div class="nav-item"><a href="giving.html">Online Giving</a></div>
@@ -208,12 +207,11 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
       <div class="menu-nav-item"><a href="events.html" class="menu-nav-link">Calendar</a></div>
       <div class="menu-nav-item">
         <div class="menu-nav-link"><a href="ministries/index.html" style="color:inherit;text-decoration:none;flex:1;">Ministries</a><button class="menu-chevron" aria-label="Expand Ministries submenu">▼</button></div>
-        <div class="menu-submenu"><a href="ministries/community-outreach.html">Community Outreach</a><a href="ministries/health.html">Health Ministry</a><a href="ministries/youth-and-children.html">Youth &amp; Children</a><a href="ministries/bible-studies.html">Bible Studies</a><a href="ministries/evangelism.html">Evangelism</a>
+        <div class="menu-submenu"><a href="ministries/health.html">Health Ministry</a>
           <a href="ministries/new-zion.html">New Zion</a>
           <a href="ministries/christ-messengers.html">Christ Messengers</a>
           <a href="ministries/first-fruits.html">First Fruits</a>
-          <a href="ministries/the-sentinels.html">The Sentinels</a>
-          <a href="ministries/hom.html">HOM — Hands On Mission</a></div>
+
       </div>
       <div class="menu-nav-item"><a href="giving.html" class="menu-nav-link">Online Giving</a></div>
       <div class="menu-nav-item"><a href="contact.html" class="menu-nav-link">Contact Us</a></div>
@@ -240,12 +238,29 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
-            margin:0;
             padding:0;
             box-sizing:border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: var(--font-body);
         }
         :root{
+             --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+   --teal: #006B75;
+  --teal-dark: #005A63;
+  --teal-darker: #004950;
+  --teal-light: #008C99;
+  --white: #FFFFFF;
+  --cream: #F9F5F0;
+  --off-white: #f5f5f5;
+  --text-dark: #222222;
+  --text-body: #444444;
+  --text-muted: #666666;
+  --text-light: #999999;
+  --border-light: #e0e0e0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+  --radius: 4px;
+  --transition: all 0.3s ease;
+  
             --primary: #3a7ca5;
             --primary-light: #5fa8d3;
             --secondary: #ff9b42;
@@ -289,7 +304,7 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
         
         /* Hero Section */
         .hero-section {
-            background: linear-gradient(135deg, #0d3b3f 0%, #005A63 100%),url('images/church audotorium.jpg');
+            background: linear-gradient(135deg, #0d3b3f 0%, #005A63 100%),url('../img/module_table_bottom.png');
             color: white;
             padding: 80px 0;
             position: relative;
@@ -304,7 +319,7 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background: url('../img/module_table_top.png') no-repeat bottom;
             background-size: cover;
             opacity: 0.3;
         }
@@ -320,6 +335,7 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             font-weight: 700;
             margin-bottom: 20px;
             line-height: 1.2;
+            font-family: var(--font-heading);
         }
         .hero p {
             font-size: clamp(0.95rem, 2.5vw, 1.2rem);
@@ -327,12 +343,12 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             margin-bottom: 30px;
             line-height: 1.5;
             max-width: 600px;
+            font-family: var(--font-body);
         }
         
         /* Event Cards */
         .event-card {
-            background: white;
-            border-radius: 15px;
+            background: var(--white);
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             transition: transform 0.3s, box-shadow 0.3s;
@@ -393,12 +409,14 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
         }
         
         .btn-register {
-            background: linear-gradient(135deg, #005A63 0%, #0a6870 100%);
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 25px;
-            transition: 0.3s;
+            background: rgba(255,255,255,0.15);
+  border: none;
+  color: var(--white);
+  padding:10px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
         }
         
         .btn-register:hover {
@@ -424,7 +442,6 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
         /* Featured Event */
         .featured-event {
             background: white;
-            border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
             margin-bottom: 60px;
@@ -500,33 +517,8 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             filter: brightness(0) invert(1);
         }
         
-        /* Footer */
-        .footer {
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 40px 10px 10px;
-            margin-top: 50px;
-            font-family: 'Poppins', sans-serif;
-        }
-        .footer h3{
-            color: #38bdf8;
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
-            margin-bottom: 10px;
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .footer p, .footer li {
-            font-size: clamp(0.85rem, 2vw, 0.95rem);
-        }
-        .footer a {
-            color: #ecf0f1;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        
-        .footer a:hover {
-            color: #3498db;
-        }
+      
+       
         
         /* Responsive - Tablet (768px and below) */
         @media (max-width: 768px) {
@@ -810,27 +802,22 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
 </div>
 <?php endif; ?>
 
-<!-- Hero Section -->
-<section class="hero-section" id="home">
-    <div class="container hero-content">
-        <div class="row align-items-center">
-            <div class="col-lg-8">
-                <h1>Church Events & Gatherings</h1>
-                <p class="lead mb-4">Join our community for worship, fellowship, and service.
+ <!-- ===== HERO ===== -->
+  <section class="hero hero-page" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400&q=80');" role="banner">
+    <div class="hero-content">
+      <h1 class="hero-title">Church Events & Gatherings</h1>
+<p class="lead mb-4">Join our community for worship, fellowship, and service.
                     Explore upcoming events and find opportunities to connect and grow in faith together.</p>
-                <a href="#upcoming-events" class="btn btn-light btn-lg">
+                <a href="#upcoming-events" class="btn  btn-lg" style="background: linear-gradient(135deg, #0a6971 0%, #005A63 100%); color: white;font-family:var(--font-body); border-radius:12px;">
                     <i class="fas fa-calendar-alt"></i> View Events
                 </a>
-                <a href="#register" class="btn btn-outline-light btn-lg ms-2">
-                    <i class="fas fa-user-plus"></i> Register Now
+                <a href="#register" class="btn btn-lg ms-2" style="background:white;color:#000;border-radius:12px;">
+                    <i class="fas fa-user-plus" ></i> Register Now
                 </a>
-            </div>
-            <div class="col-lg-4 text-center">
-                <i class="fas fa-church" style="font-size: 150px; opacity: 0.3;"></i>
-            </div>
-        </div>
     </div>
-</section>
+  </section>
+
+
 
 <div class="container mt-5">
     <!-- Featured Event -->

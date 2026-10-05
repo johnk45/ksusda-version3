@@ -209,9 +209,9 @@ text-align:center;
       position: relative;
       min-height: 100%;
       background: #fff;
-      box-shadow: 0 10px 24px rgba(6, 13, 13, 0.1);
+     
       transition: transform 0.25s ease, box-shadow 0.25s ease;
-      border-radius: 6px;
+      
     }
 
     /* Top colored bar */
@@ -238,7 +238,7 @@ text-align:center;
       font-size: 1.1rem;
       font-weight: 800;
       z-index: 3;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      
     }
 
     /* ---- Color variants per card position ---- */
@@ -271,7 +271,7 @@ text-align:center;
     /* ---- Image ---- */
     .weekly-program-card img {
       width: 100%;
-      height: 200px;
+      height: 300px;
       object-fit: cover;
       display: block;
     }
@@ -790,7 +790,7 @@ text-align:center;
           <img src="images/church audotorium.jpg" alt="Sunday Service">
           <h3>Sunday</h3>
           <p>Ministry and Family Bible Study</p>
-          <p>The church introduced these programs to help members study God's word, share the word and pray together.</p>
+          
         </article>
 
         <!-- ===== Monday ===== -->
@@ -798,7 +798,7 @@ text-align:center;
           <img src="images/church/church choir.jpeg" alt="Monday VOP">
           <h3>Monday</h3>
           <p>Voice of Prophecy (VOP) Teachings</p>
-          <p>The church introduced a VOP programme so that people can learn God's prophecy in accordance to the biblical teachings.</p>
+         
         </article>
 
         <!-- ===== Tuesday ===== -->
@@ -806,7 +806,7 @@ text-align:center;
           <img src="images/first-fruits/first3.jpeg" alt="Tuesday Bible Study">
           <h3>Tuesday</h3>
           <p>Year's Group Bible Study</p>
-          <p>Every year group meets to study God's word and form bonds. A time for accountability, mentorship, and building strong relationships within the university community.</p>
+         
         </article>
 
         <!-- ===== Wednesday ===== -->
@@ -814,7 +814,7 @@ text-align:center;
           <img src="images/cm/cm.jpeg" alt="Wednesday Vespers">
           <h3>Wednesday</h3>
           <p>Midweek Vespers</p>
-          <p>Equipping students with practical health and medical missionary skills to serve communities. Learn how to combine health ministry with the gospel message of hope.</p>
+          
         </article>
 
         <!-- ===== Thursday ===== -->
@@ -822,7 +822,7 @@ text-align:center;
           <img src="images/church audotorium.jpg" alt="Thursday Choir Practice">
           <h3>Thursday</h3>
           <p>Church and Ministry Choir Practice</p>
-          <p>Church choir members and ministry members meet to practice songs and prepare for the Sabbath worship service.</p>
+          
         </article>
 
         <!-- ===== Friday ===== -->
@@ -830,7 +830,7 @@ text-align:center;
           <img src="images/church audotorium.jpg" alt="Friday Sabbath Prep">
           <h3>Friday</h3>
           <p>Sabbath Preparations</p>
-          <p>Final preparations for the Sabbath. A Friday vespers is conducted to welcome the Sabbath with prayer and reflection.</p>
+
         </article>
 
       </div>
@@ -870,7 +870,7 @@ text-align:center;
           <h3>About Us</h3>
         </div>
       </a>
-      <a href="events.html" class="card-link">
+      <a href="events.php" class="card-link">
         <div class="card-image">
           <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&q=80" alt="Events" loading="lazy">
         </div>

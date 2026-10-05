@@ -116,7 +116,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(15deg, rgba(0,0,0,0.7) 0%, rgba(0,107,117,0.5) 100%),
+      background: linear-gradient(115deg, rgba(2, 12, 14, 0.86) 0%, rgba(0, 35, 39, 0.72) 52%, rgba(0, 77, 83, 0.62) 100%),
                   url('images/church\ audotorium.jpg') center/cover no-repeat;
       padding: 3rem 1.5rem;
       text-align: center;
@@ -127,7 +127,22 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 100%, rgba(0,107,117,0.3) 0%, transparent 70%);
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(1, 20, 22, 0.55) 0%, transparent 70%),
+        radial-gradient(circle at 15% 25%, rgba(76, 226, 205, 0.16) 0, transparent 28%),
+        radial-gradient(circle at 88% 72%, rgba(255, 211, 127, 0.12) 0, transparent 26%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        linear-gradient(135deg, transparent 0 48%, rgba(255, 255, 255, 0.055) 48.1% 48.3%, transparent 48.4%),
+        radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1.5px);
+      background-size: auto, 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 75%);
       pointer-events: none;
     }
     .hero-content { max-width: 1000px; color: white; position: relative; z-index: 1; }
@@ -169,7 +184,6 @@
       display: inline-block;
       border: none;
       cursor: pointer;
-      border-radius: 60px;
       font-size: 1rem;
     }
     .btn-primary:hover { 
@@ -187,7 +201,6 @@
       font-weight: 600;
       transition: var(--transition);
       display: inline-block;
-      border-radius: 60px;
       font-size: 1rem;
     }
     .btn-outline:hover { 
@@ -316,12 +329,12 @@
 
     /* ==================== SECTION HEADERS ==================== */
     .section-padding {
-      padding: 5rem 1.5rem;
+      padding: 4rem 1.5rem;
     }
     .section-header {
       text-align: center;
       max-width: 700px;
-      margin: 0 auto 3.5rem;
+      margin: 0 auto 2.5rem;
     }
     .section-header .badge {
       display: inline-block;
@@ -349,27 +362,28 @@
     /* ==================== REDESIGNED LEADERSHIP CARDS ==================== */
     .leaders-showcase {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
       max-width: 1200px;
       margin: 0 auto;
     }
     .leader-profile-card {
-      background: var(--white);
-      border-radius: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fdfdfd 100%);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      border: 1px solid var(--border-light);
-      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,107,117,0.08);
+      transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
       position: relative;
       display: flex;
       flex-direction: column;
+      min-height: 100%;
       group: leader;
     }
     .leader-profile-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
-      border-color: var(--teal-light);
+      transform: translateY(-8px);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.08);
+      border-color: rgba(0,107,117,0.18);
     }
     .leader-profile-card::before {
       content: '';
@@ -377,35 +391,30 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--teal), var(--teal-light), var(--teal));
-      background-size: 200% 100%;
-      transition: background-position 0.6s ease;
-    }
-    .leader-profile-card:hover::before {
-      background-position: 100% 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light), rgba(0,107,117,0.2));
+      opacity: 0.9;
     }
     .leader-photo-wrap {
       position: relative;
-      padding: 2rem 1.5rem 0;
+      padding: 1.5rem 1rem 0;
       text-align: center;
-      background: linear-gradient(180deg, var(--teal-pale) 0%, var(--white) 100%);
+      background: linear-gradient(180deg, rgba(225,240,240,0.7) 0%, rgba(255,255,255,0.92) 100%);
     }
     .leader-photo {
-      width: 160px;
-      height: 160px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
       object-fit: cover;
-      border: 5px solid var(--white);
-      box-shadow: 0 8px 30px rgba(0,107,117,0.15);
-      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                  box-shadow 0.5s ease;
+      border: 4px solid var(--white);
+      box-shadow: 0 10px 24px rgba(0,107,117,0.12);
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
       position: relative;
       z-index: 2;
     }
     .leader-profile-card:hover .leader-photo {
-      transform: scale(1.06);
-      box-shadow: 0 12px 40px rgba(0,107,117,0.25);
+      transform: scale(1.04);
+      box-shadow: 0 14px 28px rgba(0,107,117,0.18);
     }
     .leader-badge {
       position: absolute;
@@ -414,79 +423,82 @@
       transform: translateX(-50%) translateY(50%);
       background: var(--teal);
       color: white;
-      padding: 0.3rem 1.2rem;
+      padding: 0.28rem 0.85rem;
       border-radius: 30px;
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,107,117,0.3);
+      box-shadow: 0 4px 12px rgba(0,107,117,0.18);
       white-space: nowrap;
       z-index: 3;
     }
     .leader-card-content {
-      padding: 2rem 1.5rem 1.8rem;
-      text-align: center;
+      padding: 1.5rem 1.1rem 1.2rem;
+      text-align: left;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
     .leader-card-content .leader-name {
-      font-size: 1.4rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: var(--text-dark);
       font-family: var(--font-heading);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
+      line-height: 1.2;
     }
     .leader-card-content .leader-role {
-      font-size: 0.95rem;
+      font-size: 0.82rem;
       color: var(--teal);
-      font-weight: 600;
-      margin-bottom: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
     .leader-card-content .leader-bio-text {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       line-height: 1.6;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       flex: 1;
     }
     .leader-focus-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: var(--cream);
-      border: 1px solid var(--border-light);
-      padding: 0.3rem 1rem;
+      background: rgba(225,240,240,0.75);
+      border: 1px solid rgba(0,107,117,0.08);
+      padding: 0.28rem 0.8rem;
       border-radius: 30px;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--teal-dark);
-      margin-bottom: 1rem;
-      align-self: center;
+      margin-bottom: 0.9rem;
+      align-self: flex-start;
     }
     .leader-contact-row {
       display: flex;
-      justify-content: center;
-      gap: 0.5rem;
+      justify-content: flex-start;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
     .leader-contact-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 16px;
-      border-radius: 40px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-decoration: none;
       transition: all 0.25s ease;
       border: 1px solid transparent;
     }
     .leader-contact-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
     }
     .leader-contact-btn.whatsapp { background: #25D366; color: white; }
     .leader-contact-btn.call { background: var(--teal); color: white; }
@@ -496,10 +508,10 @@
       background: linear-gradient(135deg, var(--teal), var(--teal-dark));
       color: white;
       border: none;
-      padding: 0.7rem;
-      border-radius: 40px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding: 0.72rem 0.9rem;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.3s ease;
       font-family: var(--font-body);
@@ -507,32 +519,32 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
     .leader-profile-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,107,117,0.35);
-      opacity: 0.95;
+      box-shadow: 0 8px 18px rgba(0,107,117,0.22);
+      opacity: 0.96;
     }
 
     /* ==================== DEPARTMENT CARDS ==================== */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
       max-width: 1200px;
       margin: 0 auto;
     }
     .dept-card {
-      background: var(--white);
-      padding: 1.8rem 1.2rem;
-      text-align: center;
+      background: rgba(255,255,255,0.95);
+      padding: 1.4rem 1rem;
+      text-align: left;
       transition: var(--transition);
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,107,117,0.08);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.03);
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
+      border-radius: 18px;
     }
     .dept-card::before {
       content: '';
@@ -550,44 +562,47 @@
       transform: scaleX(1);
     }
     .dept-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--teal-light);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.06);
+      border-color: rgba(0,107,117,0.16);
     }
     .dept-icon { 
-      font-size: 2.4rem; 
-      color: var(--teal); 
+      font-size: 2rem; 
+      color: rgb(6, 168, 168);
       margin-bottom: 0.7rem; 
       display: inline-block;
       transition: transform 0.4s ease;
     }
     .dept-card:hover .dept-icon {
-      transform: scale(1.15) rotate(-5deg);
+      transform: scale(1.08) rotate(-4deg);
     }
     .dept-card h3 { 
-      font-size: 1.4rem; 
+      font-size: 1.55rem; 
       color: var(--text-dark); 
       margin-bottom: 0.2rem;
+      line-height: 1.2;
     }
     .dept-card .dept-leader { 
-      font-size: 1rem; 
+      font-size: 0.96rem; 
       color: var(--teal); 
-      font-weight: 600; 
-      margin-bottom: 0.3rem;
+      font-weight: 700; 
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.02em;
     }
     .dept-card .dept-desc { 
-      font-size: 0.9rem; 
+      font-size: 0.82rem; 
       color: var(--text-muted); 
+      line-height: 1.6;
     }
 
     /* ==================== DEACON CARDS ==================== */
     .deacon-card {
-      background: var(--white);
-      border-radius: 14px;
-      padding: 1rem 1.25rem;
+      background: rgba(255,255,255,0.9);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
       transition: var(--transition);
       border-left: 4px solid var(--teal);
-      box-shadow: var(--shadow);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.03);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -595,45 +610,45 @@
       gap: 0.5rem;
     }
     .deacon-card:hover {
-      transform: translateX(8px);
-      background: var(--cream);
+      transform: translateX(4px);
+      background: rgba(249,245,240,0.95);
       border-left-color: var(--teal-light);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
     }
     .deacon-card .deacon-info { flex: 1; }
-    .deacon-card .deacon-name { font-weight: 700; color: var(--text-dark); font-size: 0.95rem; }
-    .deacon-card .deacon-pos { color: var(--teal); font-weight: 600; font-size: 0.78rem; }
+    .deacon-card .deacon-name { font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
+    .deacon-card .deacon-pos { color: var(--teal); font-weight: 700; font-size: 0.76rem; letter-spacing: 0.03em; text-transform: uppercase; }
     .deacon-card .deacon-duties { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
-    .deacon-card .deacon-icon { color: var(--teal); opacity: 0.4; font-size: 1.1rem; transition: opacity 0.3s; }
+    .deacon-card .deacon-icon { color: var(--teal); opacity: 0.45; font-size: 1rem; transition: opacity 0.3s; }
     .deacon-card:hover .deacon-icon { opacity: 0.8; }
 
     /* ==================== OFFICER CARDS ==================== */
     .officer-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border-light);
+      background: rgba(255,255,255,0.9);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,107,117,0.08);
       transition: var(--transition);
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
     }
     .officer-card:hover {
-      border-color: var(--teal-light);
-      box-shadow: var(--shadow-hover);
-      transform: translateY(-4px);
+      border-color: rgba(0,107,117,0.2);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+      transform: translateY(-3px);
     }
     .officer-card .officer-avatar {
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--cream);
       transition: transform 0.4s ease;
     }
     .officer-card:hover .officer-avatar {
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
     .officer-card .officer-details { flex: 1; }
     .officer-card .officer-name { font-weight: 700; color: var(--text-dark); font-size: 1rem; }
@@ -657,66 +672,6 @@
     .stat-number { font-size: 2.6rem; font-weight: 800; font-family: var(--font-heading); }
 
     /* ==================== PRAYER BANNER ==================== */
-    .prayer-banner {
-      background: var(--cream);
-      border-radius: 24px;
-      padding: 3rem;
-      color: #000;
-      text-align: center;
-      max-width: 100%;
-      margin: 0 auto;
-      border: 1px solid var(--border-light);
-      position: relative;
-      overflow: hidden;
-    }
-    .prayer-banner::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(0,107,117,0.04) 0%, transparent 60%);
-      animation: prayerPulse 6s ease-in-out infinite;
-    }
-    @keyframes prayerPulse {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(1.1); opacity: 1; }
-    }
-    .prayer-banner h3 { 
-      color: #000; 
-      font-family: var(--font-heading); 
-      font-size: 2rem; 
-      position: relative;
-    }
-    .prayer-banner p { 
-      color: #000; 
-      font-size: 1.15rem; 
-      font-weight: 300; 
-      font-family: var(--font-body); 
-      font-style: italic; 
-      margin-top: 0.5rem;
-      position: relative;
-    }
-    .prayer-banner .btn-cream {
-      display: inline-block;
-      background: var(--teal);
-      color: white;
-      padding: 0.75rem 2.4rem;
-      font-weight: 600;
-      text-decoration: none;
-      margin-top: 1.5rem;
-      transition: var(--transition);
-      border-radius: 50px;
-      position: relative;
-      font-size: 1rem;
-    }
-    .prayer-banner .btn-cream:hover { 
-      background: var(--teal-dark); 
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(0,107,117,0.3);
-    }
-
     /* ==================== TREE ==================== */
     .tree-container {
       background: var(--cream);
@@ -724,6 +679,7 @@
       padding: 2rem;
       border: 1px solid var(--border-light);
       max-width: 900px;
+
       margin: 0 auto;
     }
     .tree-header {
@@ -795,7 +751,7 @@
       gap: 4px;
       padding: 3px 12px;
       border-radius: 20px;
-      font-size: 0.62rem;
+      font-size: 0.91rem;
       font-weight: 700;
       text-transform: uppercase;
     }
@@ -821,10 +777,10 @@
 
     /* ==================== CONTACT ==================== */
     .contact-wrap {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       background: #fff;
-      border-radius: 28px;
+    
       overflow: hidden;
       display: flex;
       flex-wrap: wrap;
@@ -953,7 +909,7 @@
   <header class="site-header header-solid" role="banner">
     <div class="header-top">
       <div class="header-logo">
-        <a href="index.html" aria-label="Kisii University SDA Church Home">
+        <a href="index.php" aria-label="Kisii University SDA Church Home">
           <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
@@ -1008,7 +964,7 @@
         <div class="menu-nav-link"><a href="about/index.html" style="color:inherit;text-decoration:none;flex:1;">About Us</a><button class="menu-chevron" aria-label="Expand About Us submenu">▼</button></div>
         <div class="menu-submenu"><a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a></div>
       </div>
-      <div class="menu-nav-item"><a href="events.html" class="menu-nav-link">Calendar</a></div>
+      <div class="menu-nav-item"><a href="events.php" class="menu-nav-link">Calendar</a></div>
       <div class="menu-nav-item">
         <div class="menu-nav-link"><a href="ministries/index.html" style="color:inherit;text-decoration:none;flex:1;">Ministries</a><button class="menu-chevron" aria-label="Expand Ministries submenu">▼</button></div>
         <div class="menu-submenu"><a href="ministries/community-outreach.html">Community Outreach</a><a href="ministries/health.html">Health Ministry</a><a href="ministries/youth-and-children.html">Youth &amp; Children</a><a href="ministries/bible-studies.html">Bible Studies</a><a href="ministries/evangelism.html">Evangelism</a>
@@ -1053,7 +1009,7 @@
 </section>
 
 <!-- SEARCH & FILTER -->
-<section id="leadership-directory" class="search-section">
+<section id="leadership-directory" class="search-section" style="background:#eaf4f3;">
   <div class="search-wrap fade-in-up">
     <div class="search-box">
       <i class="fas fa-search"></i>
@@ -1079,7 +1035,7 @@
 </section>
 
 <!-- CHURCH CLERK & TREASURER -->
-<section class="section-padding" style="background: var(--white);">
+<section class="section-padding" style="background: #f3ede4;">
   <div class="section-header fade-in-up">
     <span class="badge"><i class="fas fa-clipboard-list"></i> Administration</span>
     <h2>Church Officers</h2>
@@ -1098,7 +1054,7 @@
 </section>
 
 <!-- ELDERS -->
-<section id="elders-section" class="section-padding" style="background: var(--off-white);">
+<section id="elders-section" class="section-padding" style="background: var(--teal-pale);">
   <div class="section-header fade-in-up">
     <span class="badge"><i class="fas fa-star"></i> Spiritual Oversight</span>
     <h2>Church Elders</h2>
@@ -1108,7 +1064,7 @@
 </section>
 
 <!-- DEPARTMENTS -->
-<section id="departments-section" class="section-padding" style="background: var(--white);">
+<section id="departments-section" class="section-padding" style="background: var(--cream);">
   <div class="section-header fade-in-up">
     <span class="badge"><i class="fas fa-chalkboard-user"></i> Ministry Areas</span>
     <h2>Departmental Ministries</h2>
@@ -1118,7 +1074,7 @@
 </section>
 
 <!-- DEACONS & DEACONESSES -->
-<section id="deacons-section" class="section-padding" style="background: var(--cream);">
+<section id="deacons-section" class="section-padding" style="background: #eef3eb;">
   <div class="section-header fade-in-up">
     <span class="badge"><i class="fas fa-hands-helping"></i> Service Corps</span>
     <h2>Deacons & Deaconesses</h2>
@@ -1136,18 +1092,8 @@
   </div>
 </section>
 
-<!-- PRAYER BANNER -->
-<section class="section-padding" style="background:var(--white);">
-  <div class="prayer-banner fade-in-up">
-    <i class="fas fa-pray" style="font-size:2.8rem;display:block;margin-bottom:0.8rem;color:var(--teal);position:relative;"></i>
-    <h3>Need Prayer?</h3>
-    <p>Our leadership team is here to pray with you. Submit your prayer request online.</p>
-    <a href="#" class="btn-cream"><i class="fas fa-praying-hands"></i> Submit Prayer Request</a>
-  </div>
-</section>
-
 <!-- INTERACTIVE TREE -->
-<section class="section-padding" style="background:var(--cream);">
+<section class="section-padding" style="background:#e8eff0;">
   <div class="section-header fade-in-up">
     <span class="badge"><i class="fas fa-sitemap"></i> Organization</span>
     <h2>Leadership Structure</h2>
@@ -1158,7 +1104,7 @@
 </section>
 
 <!-- DOCUMENTS -->
-<section id="documents" class="section-padding" style="background:var(--white);">
+<section id="documents" class="section-padding" style="background:var(--off-white);margin-bottom:2rem;">
   <div class="section-header fade-in-up">
     <span class="badge"><i class="fas fa-folder-open"></i> Resources</span>
     <h2>Documents Repository</h2>
@@ -1172,29 +1118,17 @@
       <button class="doc-tab-btn" data-doc-cat="forms">Forms</button>
     </div>
     <div class="grid-3" id="documentsGrid"></div>
-    <div style="background:var(--cream);border-radius:var(--radius);padding:1.5rem;margin-top:2rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;border:1px solid var(--border-light);" class="fade-in-up">
+    <div style="background:var(--cream);padding:1.5rem;margin-top:2rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;border:1px solid var(--border-light);" class="fade-in-up">
       <div style="text-align:center;"><i class="fas fa-file-alt" style="font-size:1.8rem;color:var(--teal);"></i><div style="font-size:2rem;font-weight:700;color:var(--teal-dark);" id="docCount">0</div><small style="color:var(--text-muted);">Documents</small></div>
       <div style="text-align:center;"><i class="fas fa-download" style="font-size:1.8rem;color:var(--teal);"></i><div style="font-size:2rem;font-weight:700;color:var(--teal-dark);" id="downloadCount">0</div><small style="color:var(--text-muted);">Downloads</small></div>
     </div>
   </div>
 </section>
 
-<!-- STATISTICS -->
-<section class="section-padding" style="background:var(--teal-darker);color:white;">
-  <div style="max-width:1200px;margin:0 auto;text-align:center;">
-    <h2 style="color:white;font-family:var(--font-heading);font-size:2.4rem;margin-bottom:2rem;" class="fade-in-up">Leadership at a Glance</h2>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;" id="statsGrid">
-      <div class="stat-card fade-in-scale"><div class="stat-number" id="stat-pastors">0</div><div>Pastors</div></div>
-      <div class="stat-card fade-in-scale stagger-1"><div class="stat-number" id="stat-elders">0</div><div>Elders</div></div>
-      <div class="stat-card fade-in-scale stagger-2"><div class="stat-number" id="stat-dept">0</div><div>Departments</div></div>
-      <div class="stat-card fade-in-scale stagger-3"><div class="stat-number" id="stat-deacons">0</div><div>Deacons</div></div>
-      <div class="stat-card fade-in-scale stagger-4"><div class="stat-number" id="stat-deaconesses">0</div><div>Deaconesses</div></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- CONTACT -->
-<section class="section-padding" style="background:var(--white);">
+<section class="section-padding" style="background:#f0e8dc;">
   <div class="contact-wrap fade-in-up">
     <div class="contact-info">
       <i class="fas fa-church" style="font-size:2.5rem;display:block;margin-bottom:1rem;"></i>
@@ -1203,7 +1137,7 @@
       <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
         <p><i class="fas fa-envelope"></i> leadership@kisiiunisda.org</p>
         <p><i class="fas fa-phone-alt"></i> +254 712 345 678</p>
-        <p><i class="fas fa-clock"></i> Mon–Fri: 9am – 4pm</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 9am - 4pm</p>
       </div>
     </div>
     <div class="contact-form">
@@ -1478,11 +1412,11 @@
           <div style="font-size:2rem;color:var(--teal);"><i class="${d.icon}"></i></div>
           <div style="flex:1;">
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-              <h3 style="font-weight:700;color:var(--text-dark);font-size:1.1rem;">${d.name}</h3>
+              <h3 style="font-weight:700;color:var(--text-dark);font-size:1.7rem;">${d.name}</h3>
               <span class="file-badge ${d.fileType === 'pdf' ? 'file-pdf' : 'file-word'}"><i class="fas ${d.fileType === 'pdf' ? 'fa-file-pdf' : 'fa-file-word'}"></i> ${d.fileType.toUpperCase()}</span>
             </div>
-            <p style="color:var(--text-muted);font-size:0.85rem;margin:0.3rem 0;">${d.description}</p>
-            <div style="display:flex;gap:1rem;font-size:0.72rem;color:var(--text-muted);">
+            <p style="color:var(--text-muted);font-size:1rem;margin:0.3rem 0;">${d.description}</p>
+            <div style="display:flex;gap:1rem;font-size:0.85rem;color:var(--text-muted);">
               <span><i class="far fa-calendar-alt"></i> ${d.date}</span>
               <span><i class="fas fa-database"></i> ${d.size}</span>
             </div>
