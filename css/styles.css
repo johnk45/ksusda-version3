@@ -576,7 +576,7 @@ body.has-solid-header { padding-top: var(--header-height); }
 }
 .findus-block a {
   color: var(--white);
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 .findus-block a:hover { text-decoration: underline; color: var(--white); }
 
@@ -586,7 +586,7 @@ body.has-solid-header { padding-top: var(--header-height); }
   gap: 0.4rem;
   color: var(--white);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   margin-top: 0.4rem;
 }
 .findus-directions:hover { text-decoration: underline; color: var(--white); }
@@ -614,14 +614,14 @@ body.has-solid-header { padding-top: var(--header-height); }
 }
 .section-subtitle {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 0.95rem;
   max-width: 700px;
   margin-bottom: 1.5rem;
 }
 
 /* Content block */
 .content-block { max-width: 800px; }
-.content-block p { font-size: 1.1rem; line-height: 1.75; color: var(--text-body); }
+.content-block p { font-size: 1rem; line-height: 1.75; color: var(--text-body); }
 .content-block strong { color: var(--text-dark); }
 
 /* Link box */
@@ -630,7 +630,7 @@ body.has-solid-header { padding-top: var(--header-height); }
   background: var(--teal);
   color: var(--white);
   padding: 0.65rem 1.8rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
   margin: 0.75rem 0;
@@ -655,7 +655,7 @@ body.has-solid-header { padding-top: var(--header-height); }
 .mission-block ul { list-style: none; margin: 0; }
 .mission-block ul li {
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--text-dark);
   padding: 0.2rem 0;
@@ -674,7 +674,7 @@ body.has-solid-header { padding-top: var(--header-height); }
 .worldwide-section p {
   max-width: 800px;
   margin: 0 auto 1.25rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--text-body);
 }
 .learn-more-link {
@@ -748,18 +748,18 @@ body.has-solid-header { padding-top: var(--header-height); }
 }
 .footer-info h4 {
   font-family: var(--font-body);
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: var(--white);
   margin-bottom: 0.5rem;
 }
 .footer-info p {
-  font-size: 1.3rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: rgba(255,255,255,0.65);
   margin: 0;
 }
-.footer-info a { color: rgba(255,255,255,0.65); font-size: 1.1rem; }
+.footer-info a { color: rgba(255,255,255,0.65); font-size: 0.95rem; }
 .footer-info a:hover { color: var(--white); }
 
 .footer-social {
@@ -772,7 +772,7 @@ body.has-solid-header { padding-top: var(--header-height); }
   align-items: center;
   gap: 0.4rem;
   color: rgba(255,255,255,0.7);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   padding: 0;
 }
 .footer-social a:hover { color: var(--white); }

@@ -160,6 +160,9 @@
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ========================================
@@ -1337,19 +1340,847 @@
         font-size: 0.82rem;
       }
     }
+
+    /* ==================== EDITORIAL BLOG LAYOUT ==================== */
+    body {
+      background: var(--body-bg);
+    }
+    .editorial-header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-dark);
+    }
+    .editorial-header__top {
+      min-height: 76px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .editorial-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-dark);
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .editorial-brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .editorial-header nav {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 3vw, 2.25rem);
+      padding: 0.8rem 0 1rem;
+    }
+    .editorial-header nav a {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .editorial-header nav a:hover {
+      color: var(--teal);
+    }
+    .editorial-header .back-to-articles {
+      position: static;
+      justify-self: start;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+    .editorial-header .back-to-articles:hover {
+      background: none;
+      color: var(--teal);
+      box-shadow: none;
+      transform: none;
+    }
+    .editorial-header .back-to-articles i,
+    .editorial-header .back-to-articles:hover i {
+      transform: none;
+    }
+    .editorial-header .theme-toggle {
+      position: static;
+      justify-self: end;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border-light);
+      background: var(--card-bg);
+      color: var(--text-dark);
+      box-shadow: none;
+      font-size: 0.95rem;
+    }
+    .editorial-header .theme-toggle:hover {
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+    .article-hero {
+      min-height: 0;
+      display: block;
+      margin: 0 auto;
+      padding: 3.2rem 1.5rem 1.8rem;
+      background: none;
+      text-align: center;
+    }
+    .article-hero .hero-overlay {
+      display: none;
+    }
+    .article-hero .hero-content {
+      max-width: 780px;
+      padding: 0;
+    }
+    .article-hero .hero-category {
+      padding: 0;
+      margin-bottom: 0.9rem;
+      background: none;
+      color: var(--teal);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+    }
+    .article-hero h1 {
+      margin-bottom: 0.8rem;
+      color: var(--text-dark);
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      line-height: 1.12;
+      text-shadow: none;
+    }
+    .article-hero .hero-subtitle {
+      max-width: 650px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      margin-top: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    .article-meta span + span::before {
+      content: "•";
+      margin-right: 1rem;
+      color: var(--taupe);
+    }
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 700px) minmax(220px, 280px);
+      align-items: start;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+    }
+    .article-body-wrap {
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .article-cover {
+      margin: 0 0 1.8rem;
+      overflow: hidden;
+      background: var(--off-white);
+    }
+    .article-cover img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.72;
+      object-fit: cover;
+    }
+    .article-body {
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+    .article-sidebar {
+      display: grid;
+      gap: 1.5rem;
+      padding-top: 0.2rem;
+    }
+    .sidebar-card {
+      padding: 1.35rem;
+      border: 1px solid var(--border-light);
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      transition: var(--transition-theme);
+    }
+    .sidebar-card h2 {
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .sidebar-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+    .sidebar-author img {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .sidebar-author strong,
+    .sidebar-author span {
+      display: block;
+    }
+    .sidebar-author strong {
+      color: var(--text-dark);
+      font-size: 0.82rem;
+    }
+    .sidebar-author span,
+    .sidebar-card p {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      line-height: 1.7;
+    }
+    .sidebar-card p {
+      margin: 0;
+    }
+    .sidebar-post {
+      display: block;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-family: var(--font-heading);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .sidebar-post span {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--teal);
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .sidebar-post:hover {
+      color: var(--teal);
+    }
+    .engagement-bar,
+    .comments-section,
+    .writer-details {
+      max-width: 1120px;
+    }
+    @media (max-width: 850px) {
+      .article-layout {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 1.5rem;
+      }
+    }
+    @media (max-width: 700px) {
+      .editorial-header {
+        padding: 0 1rem;
+      }
+      .editorial-header__top {
+        min-height: 64px;
+      }
+      .editorial-brand {
+        font-size: 1.1rem;
+      }
+      .editorial-brand img {
+        width: 29px;
+        height: 29px;
+      }
+      .editorial-header nav {
+        gap: 1.1rem;
+        padding-top: 0.55rem;
+      }
+      .editorial-header nav a {
+        font-size: 0.6rem;
+      }
+      .editorial-header .back-to-articles {
+        font-size: 0;
+      }
+      .editorial-header .back-to-articles i {
+        font-size: 0.85rem;
+      }
+      .editorial-header .theme-toggle {
+        width: 34px;
+        height: 34px;
+      }
+      .article-hero {
+        padding: 2.4rem 1.2rem 1.2rem;
+      }
+      .article-hero h1 {
+        font-size: clamp(1.9rem, 8vw, 2.6rem);
+      }
+      .article-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 1.1rem 1.2rem 2rem;
+      }
+      .article-sidebar {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        width: 100%;
+      }
+    }
+    @media (max-width: 400px) {
+      .editorial-header nav {
+        gap: 0.8rem;
+      }
+      .editorial-header nav a {
+        font-size: 0.54rem;
+      }
+      .article-meta span + span::before {
+        margin-right: 0.55rem;
+      }
+    }
+
+    /* ==================== MINIMAL LIFESTYLE BLOG MOCKUP ==================== */
+    body {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      color: #555;
+      font-family: "Lato", Arial, sans-serif;
+    }
+    .editorial-header { order: 0; width: 100%; max-width: none; padding: 0 24px; }
+    .editorial-header__top {
+      max-width: 1160px;
+      min-height: 82px;
+      margin: 0 auto;
+      grid-template-columns: 1fr auto 1fr;
+    }
+    .header-social,
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    .header-social a,
+    .header-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: transparent;
+      color: #888;
+      font-size: 0.8rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .header-social a:hover,
+    .header-icon:hover { color: #222; }
+    .header-actions { justify-self: end; }
+    .editorial-brand {
+      color: #222;
+      font-family: "Allura", cursive;
+      font-size: 3.25rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+    .editorial-header .theme-toggle {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: transparent;
+      color: #888;
+      box-shadow: none;
+      font-size: 0.8rem;
+    }
+    .editorial-header .theme-toggle:hover { color: #222; box-shadow: none; }
+    .editorial-header nav {
+      max-width: 1160px;
+      min-height: 48px;
+      margin: 0 auto;
+      padding: 0.9rem 0 1rem;
+      border-top: 1px solid #eaeaea;
+      gap: clamp(1.2rem, 3.4vw, 2.8rem);
+    }
+    .editorial-header nav a {
+      color: #888;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+    }
+    .mobile-menu-toggle { display: inline-flex; }
+    .article-hero {
+      order: 1;
+      width: 100%;
+      padding: 3rem 1.5rem 1.25rem;
+    }
+    .article-hero .hero-content { max-width: 820px; }
+    .article-hero .hero-category {
+      color: #888;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+    }
+    .article-hero h1 {
+      color: #222;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.15rem, 4vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .article-hero .hero-subtitle {
+      color: #777;
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 0.94rem;
+    }
+    .article-meta {
+      color: #888;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+    .article-layout {
+      order: 2;
+      width: 100%;
+      max-width: 1160px;
+      grid-template-columns: minmax(0, 68fr) minmax(0, 28fr);
+      gap: 4%;
+      padding-top: 1.4rem;
+    }
+    .article-body {
+      color: #555;
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .article-body p { margin-bottom: 1.35rem; }
+    .article-body h2,
+    .article-body h3 {
+      color: #222;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+    }
+    .article-cover { margin-bottom: 1.55rem; }
+    .article-cover img { aspect-ratio: 1.68; }
+    .story-block {
+      margin: 0 0 2rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .pull-quote {
+      border-left: 2px solid #d8d1c8;
+      background: #faf9f7;
+      padding: 1.25rem 1.5rem;
+    }
+    .pull-quote p {
+      color: #555;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .article-sidebar {
+      gap: 0;
+      padding-top: 0;
+    }
+    .sidebar-widget {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid #eaeaea;
+      text-align: center;
+    }
+    .sidebar-widget h2 {
+      margin: 0 0 1.1rem;
+      color: #777;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .about-photo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 0.9rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .sidebar-widget p {
+      max-width: 275px;
+      margin: 0 auto;
+      color: #777;
+      font-size: 0.83rem;
+      line-height: 1.8;
+    }
+    .author-signature {
+      display: block;
+      margin-top: 0.55rem;
+      color: #333;
+      font-family: "Allura", cursive;
+      font-size: 2rem;
+    }
+    .newsletter-widget form {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .newsletter-widget input,
+    .category-widget select {
+      width: 100%;
+      min-height: 40px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      background: #fff;
+      color: #555;
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 0.78rem;
+    }
+    .newsletter-widget button {
+      min-height: 38px;
+      border: 0;
+      background: #e9e9e9;
+      color: #555;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.61rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .newsletter-widget button:hover { background: #ddd; }
+    .latest-post {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid #eaeaea;
+      color: #333;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      text-align: left;
+      text-decoration: none;
+    }
+    .latest-post img {
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+    }
+    .latest-post:hover { color: #888; }
+    .sidebar-social {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .sidebar-social a,
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #e5e5e5;
+      border-radius: 50%;
+      color: #777;
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+    .sidebar-social a:hover { background: #222; border-color: #222; color: #fff; }
+    .ad-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      margin: 1.6rem 0;
+      background: #f1f1f1;
+      color: #aaa;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+    }
+    .category-widget select { cursor: pointer; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+    .engagement-bar {
+      order: 3;
+      width: calc(100% - 3rem);
+      max-width: 1160px;
+      padding: 1.2rem 0;
+      border-top: 1px solid #eaeaea;
+      border-bottom: 1px solid #eaeaea;
+    }
+    .article-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      width: 100%;
+      color: #888;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+    }
+    .article-tags a {
+      padding: 0.3rem 0.55rem;
+      border: 1px solid #eaeaea;
+      color: #777;
+      text-decoration: none;
+    }
+    .article-tags a:hover { border-color: #aaa; color: #222; }
+    .engage-btn { color: #777; }
+    .engagement-right .share-label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.61rem;
+      letter-spacing: 0.13em;
+    }
+    .writer-details { order: 4; width: 100%; max-width: 1000px; padding-top: 2rem; }
+    .writer-card {
+      align-items: center;
+      border: 0;
+      border-radius: 100px;
+      background: #f8f8f8;
+      box-shadow: none;
+      padding: 1.35rem 2rem;
+    }
+    .writer-card .writer-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+    }
+    .writer-card .writer-name,
+    .writer-card .writer-label { font-family: "Playfair Display", Georgia, serif; }
+    .related-articles { order: 5; width: 100%; max-width: 1160px; padding-top: 3rem; padding-bottom: 2rem; }
+    .related-articles .related-header h3 {
+      color: #222;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+    }
+    .related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+    .related-card { border: 0; box-shadow: none; }
+    .related-card:hover { transform: translateY(-4px); box-shadow: none; }
+    .related-card .related-image { height: auto; aspect-ratio: 1.45; }
+    .related-card .related-content { padding: 0.8rem 0; }
+    .related-card .related-cat,
+    .related-card .related-meta {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .related-card h4 {
+      color: #333;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .comments-section {
+      order: 6;
+      width: 100%;
+      max-width: 1000px;
+      border-top: 1px solid #eaeaea;
+    }
+    .comments-section h3 {
+      color: #222;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+    }
+    .comment-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .comment-form .comment-avatar { display: none; }
+    .comment-input-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .comment-form input,
+    .comment-form textarea {
+      width: 100%;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid #e5e5e5;
+      border-radius: 0;
+      background: #fff;
+      color: #555;
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 0.82rem;
+    }
+    .comment-form textarea { grid-column: 1 / -1; min-height: 100px; }
+    .comment-form input:focus,
+    .comment-form textarea:focus { outline: 1px solid #999; border-color: #999; box-shadow: none; }
+    .comment-form .comment-actions { grid-column: 1 / -1; margin-top: 0; }
+    .comment-submit {
+      border-radius: 0;
+      background: #111;
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .comment-submit:hover { background: #333; transform: none; box-shadow: none; }
+    .article-footer-cta { order: 7; }
+    .article-end { order: 8; }
+    .site-footer {
+      order: 9;
+      width: 100%;
+      max-width: none;
+      margin-top: 2rem;
+      padding: 3rem 1.5rem 2rem;
+      background: #1e1e1e !important;
+      color: #fff;
+      text-align: center;
+    }
+    .footer-brand {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #fff;
+      font-family: "Allura", cursive;
+      font-size: 3rem;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .site-footer .footer-main { display: block; }
+    .site-footer .footer-info h4 { display: none; }
+    .site-footer .footer-info p {
+      margin: 0.3rem 0;
+      color: #bbb;
+      font-size: 0.75rem;
+    }
+    .site-footer .footer-info a { color: #bbb; }
+    .site-footer .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 1.2rem 0;
+    }
+    .site-footer .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-color: #555;
+      color: #fff;
+    }
+    .site-footer .footer-social a:hover { background: #fff; color: #1e1e1e; }
+    .site-footer .footer-sda-logo { display: none; }
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem 1.7rem;
+      margin: 1.2rem 0;
+    }
+    .footer-nav a {
+      color: #bbb;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .footer-nav a:hover { color: #fff; }
+    .site-footer .footer-bottom {
+      display: block;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #3b3b3b;
+      color: #999;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.05em;
+    }
+    .cookie-banner { order: 10; }
+    @media (max-width: 850px) {
+      .article-layout { grid-template-columns: minmax(0, 68fr) minmax(210px, 28fr); gap: 4%; }
+    }
+    @media (max-width: 700px) {
+      .editorial-header { padding: 0 1rem; }
+      .editorial-header__top { min-height: 68px; }
+      .header-social { gap: 0.25rem; }
+      .header-social a { width: 25px; height: 25px; font-size: 0.7rem; }
+      .editorial-brand { font-size: 2.6rem; }
+      .header-actions { gap: 0.2rem; }
+      .editorial-header .theme-toggle { display: inline-flex; width: 30px; height: 30px; }
+      .editorial-header nav { display: none; flex-direction: column; align-items: center; gap: 0.9rem; }
+      .editorial-header nav.is-open { display: flex; }
+      .article-layout { display: flex; flex-direction: column; gap: 2rem; }
+      .article-sidebar { width: 100%; }
+      .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .writer-card { border-radius: 18px; padding: 1.2rem; }
+      .comment-input-wrap { grid-template-columns: 1fr; }
+      .comment-form textarea { grid-column: auto; }
+      .comment-form .comment-actions { grid-column: auto; }
+      .site-footer .container { padding: 0; }
+    }
+    @media (min-width: 701px) {
+      .editorial-header nav.is-collapsed { display: none; }
+    }
+    @media (max-width: 480px) {
+      .article-hero { padding: 2rem 1rem 1rem; }
+      .article-meta { gap: 0.45rem; }
+      .article-meta span + span::before { margin-right: 0.4rem; }
+      .engagement-bar { width: calc(100% - 2rem); }
+      .related-grid { grid-template-columns: 1fr; }
+      .writer-card { flex-direction: column; text-align: center; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ==================== THEME TOGGLE ==================== -->
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle day/night mode" title="Toggle day/night mode">
-    <i class="fas fa-moon"></i>
-  </button>
-
-  <!-- ==================== BACK TO ARTICLES ==================== -->
-  <a href="../articles.html" class="back-to-articles" aria-label="Back to Articles">
-    <i class="fas fa-arrow-left"></i> <span>Back to Articles</span>
-  </a>
+  <header class="editorial-header">
+    <div class="editorial-header__top">
+      <div class="header-social" aria-label="Social media">
+        <a href="https://www.facebook.com/KisiiUniversitySDAChurch" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <a class="editorial-brand" href="../index.php" aria-label="KSUSDA home">
+        KSUSDA
+      </a>
+      <div class="header-actions">
+        <a href="../search.html" class="header-icon" aria-label="Search"><i class="fas fa-search"></i></a>
+        <button class="header-icon mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-controls="primaryNavigation" aria-expanded="true">
+          <i class="fas fa-bars"></i>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle day/night mode" title="Toggle day/night mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+    <nav id="primaryNavigation" aria-label="Main navigation">
+      <a href="../index.php">Home</a>
+      <a href="../about/index.html">Our Church</a>
+      <a href="../articles.html">Articles</a>
+      <a href="../ministries/index.html">Ministries</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
 
   <!-- ==================== HERO ==================== -->
   <section class="article-hero">
@@ -1358,12 +2189,22 @@
       <span class="hero-category">Academics & Purpose</span>
       <h1>Academic Burnout: When Your Best Isn't Enough</h1>
       <p class="hero-subtitle">Feeling exhausted, unmotivated, and overwhelmed by school? Learn how to recognize academic burnout, find rest in God's grace, and recover your joy for learning.</p>
+      <div class="article-meta">
+        <span>March 10, 2026</span>
+        <span>8 min read</span>
+        <span>By Elder Rowling's Mathews</span>
+      </div>
     </div>
   </section>
 
   <!-- ==================== ARTICLE BODY ==================== -->
-  <article class="article-body-wrap">
-    <div class="article-body">
+  <main class="article-layout">
+    <article class="article-body-wrap">
+      <div class="article-body">
+
+      <figure class="article-cover">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=85" alt="A student studying at a desk with books and notes" fetchpriority="high">
+      </figure>
 
       <!-- STORY BLOCK -->
       <div class="story-block">
@@ -1493,7 +2334,7 @@
       <p>You are God's handiwork. Not your grades. Not your accomplishments. You. And He is not disappointed in you. He is not waiting for you to finally get it together. He is walking with you, holding you, and inviting you to rest in His love.</p>
 
       <!-- Internal Link Card -->
-      <a href="dealing-with-anxiety.html" class="internal-link-card">
+      <a href="how-to-deal-with-axiety.html" class="internal-link-card">
         <div class="link-icon"><i class="fas fa-brain"></i></div>
         <div class="link-content">
           <div class="link-label">Related Article</div>
@@ -1504,7 +2345,7 @@
       </a>
 
       <!-- Internal Link Card -->
-      <a href="sabbath-rest.html" class="internal-link-card">
+      <a href="../about/sabbath-services.html" class="internal-link-card">
         <div class="link-icon"><i class="fas fa-bed"></i></div>
         <div class="link-content">
           <div class="link-label">Related Article</div>
@@ -1518,11 +2359,70 @@
 
       <p>Take one small step today. Rest. Pray. Reach out. And trust that the God who sustains the universe is holding you too.</p>
 
-    </div>
-  </article>
+      </div>
+    </article>
+    <aside class="article-sidebar" aria-label="Article information">
+      <section class="sidebar-widget about-widget">
+        <h2>About Me</h2>
+        <img class="about-photo" src="../images/leaders/Mathews.jpeg" alt="Elder Rowling's Mathews" onerror="this.src='https://ui-avatars.com/api/?name=Rowlings+Mathews&background=006B75&color=fff&size=160'">
+        <p>Elder Rowling's Mathews writes about faith, mental health, and campus life to encourage students in every season.</p>
+        <span class="author-signature">Rowling's</span>
+      </section>
+      <section class="sidebar-widget newsletter-widget">
+        <h2>Newsletter</h2>
+        <p>A little encouragement for your week.</p>
+        <form onsubmit="event.preventDefault();">
+          <label class="visually-hidden" for="newsletterEmail">Email address</label>
+          <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+      <section class="sidebar-widget latest-widget">
+        <h2>Latest Posts</h2>
+        <a class="latest-post" href="how-to-deal-with-axiety.html">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=180&q=75" alt="" loading="lazy">
+          <span>Finding Peace When Anxiety Feels Overwhelming</span>
+        </a>
+        <a class="latest-post" href="lonely-in-campus.html">
+          <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=180&q=75" alt="" loading="lazy">
+          <span>Lonely on Campus? You Are Not Alone</span>
+        </a>
+        <a class="latest-post" href="broken-but-not-forsaken.html">
+          <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=180&q=75" alt="" loading="lazy">
+          <span>When You Feel Broken, God Is Near</span>
+        </a>
+      </section>
+      <section class="sidebar-widget sidebar-social-widget">
+        <h2>Follow Along</h2>
+        <div class="sidebar-social">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </section>
+      <div class="ad-placeholder" role="img" aria-label="Advertisement placeholder">ADVERTISEMENT</div>
+      <section class="sidebar-widget category-widget">
+        <h2>Categories</h2>
+        <label class="visually-hidden" for="articleCategory">Choose a category</label>
+        <select id="articleCategory">
+          <option value="">Select a category</option>
+          <option>Faith &amp; Doctrine</option>
+          <option>Mental Health</option>
+          <option>Campus Life</option>
+          <option>Academics &amp; Purpose</option>
+        </select>
+      </section>
+    </aside>
+  </main>
 
   <!-- ==================== ENGAGEMENT BAR ==================== -->
   <div class="engagement-bar fade-in-up">
+    <div class="article-tags" aria-label="Article topics">
+      <span>Topics</span>
+      <a href="../articles.html">Mental Health</a>
+      <a href="../articles.html">Rest</a>
+      <a href="../articles.html">Campus Life</a>
+    </div>
     <div class="engagement-left">
       <button class="engage-btn" id="likeBtn" onclick="toggleLike()">
         <i class="far fa-heart"></i> <span class="count" id="likeCount">189</span> Likes
@@ -1547,29 +2447,6 @@
     </div>
   </div>
 
-  <!-- ==================== COMMENTS SECTION ==================== -->
-  <section class="comments-section fade-in-up">
-    <h3><i class="fas fa-comments"></i> Comments (<span id="commentCountDisplay">14</span>)</h3>
-    
-    <!-- Comment Form -->
-    <div class="comment-form">
-      <div class="comment-avatar">You</div>
-      <div class="comment-input-wrap">
-        <textarea id="commentBox" placeholder="Share your thoughts, questions, or encouragement..." maxlength="500"></textarea>
-        <div class="comment-actions">
-          <button class="comment-submit" id="commentSubmit" onclick="submitComment()">
-            <i class="fas fa-paper-plane"></i> Post Comment
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Comments List -->
-    <div class="comments-list" id="commentsList">
-      <!-- Initial comments will be rendered by JS -->
-    </div>
-  </section>
-
   <!-- ==================== WRITER DETAILS ==================== -->
   <section class="writer-details fade-in-up">
     <div class="writer-card">
@@ -1589,19 +2466,6 @@
     </div>
   </section>
 
-  <!-- ==================== FOOTER REFLECTION & CTA ==================== -->
-  <section class="article-footer-cta">
-    <div class="reflection-box fade-in-up">
-      <span class="reflection-label"><i class="fas fa-heart"></i> Reflection</span>
-      <h3>What is one step you can take today to rest in God's grace?</h3>
-      <p>Burnout doesn't heal overnight, but it starts with one small step. Maybe it's saying no to something. Maybe it's talking to a friend. Maybe it's simply sitting in silence and letting God hold you. Whatever it is, take that step today. You don't have to carry this alone.</p>
-      <div class="reflection-actions">
-        <a href="https://www.kisiiuniversitysdachurch.org/prayer-request" class="reflection-btn primary"><i class="fas fa-praying-hands"></i> Submit a Prayer Request</a>
-        <a href="../articles.html" class="reflection-btn secondary"><i class="fas fa-book-open"></i> Read More Articles</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== RELATED ARTICLES ==================== -->
   <section class="related-articles">
     <div class="related-header fade-in-up">
@@ -1609,7 +2473,7 @@
       <div class="underline"></div>
     </div>
     <div class="related-grid">
-      <a href="dealing-with-anxiety.html" class="related-card fade-in-up stagger-1">
+      <a href="how-to-deal-with-axiety.html" class="related-card fade-in-up stagger-1">
         <div class="related-image">
           <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80" alt="Dealing with anxiety" loading="lazy">
         </div>
@@ -1622,7 +2486,7 @@
           </div>
         </div>
       </a>
-      <a href="loneliness-campus.html" class="related-card fade-in-up stagger-2">
+      <a href="lonely-in-campus.html" class="related-card fade-in-up stagger-2">
         <div class="related-image">
           <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=600&q=80" alt="Loneliness on campus" loading="lazy">
         </div>
@@ -1635,7 +2499,7 @@
           </div>
         </div>
       </a>
-      <a href="sabbath-rest.html" class="related-card fade-in-up stagger-3">
+      <a href="../about/sabbath-services.html" class="related-card fade-in-up stagger-3">
         <div class="related-image">
           <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=80" alt="Sabbath rest" loading="lazy">
         </div>
@@ -1648,6 +2512,45 @@
           </div>
         </div>
       </a>
+    </div>
+  </section>
+
+  <!-- ==================== COMMENTS SECTION ==================== -->
+  <section class="comments-section fade-in-up">
+    <h3><i class="fas fa-comments"></i> Comments (<span id="commentCountDisplay">14</span>)</h3>
+
+    <form class="comment-form" id="commentForm" onsubmit="event.preventDefault(); submitComment();">
+      <div class="comment-avatar">You</div>
+      <div class="comment-input-wrap">
+        <label class="visually-hidden" for="commentName">Your name</label>
+        <input id="commentName" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+        <label class="visually-hidden" for="commentEmail">Your email address</label>
+        <input id="commentEmail" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+        <label class="visually-hidden" for="commentBox">Your comment</label>
+        <textarea id="commentBox" name="comment" placeholder="Share your thoughts, questions, or encouragement..." maxlength="500" required></textarea>
+        <div class="comment-actions">
+          <button class="comment-submit" id="commentSubmit" type="submit">
+            <i class="fas fa-paper-plane"></i> Post Comment
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div class="comments-list" id="commentsList">
+      <!-- Initial comments will be rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER REFLECTION & CTA ==================== -->
+  <section class="article-footer-cta">
+    <div class="reflection-box fade-in-up">
+      <span class="reflection-label"><i class="fas fa-heart"></i> Reflection</span>
+      <h3>What is one step you can take today to rest in God's grace?</h3>
+      <p>Burnout doesn't heal overnight, but it starts with one small step. Maybe it's saying no to something. Maybe it's talking to a friend. Maybe it's simply sitting in silence and letting God hold you. Whatever it is, take that step today. You don't have to carry this alone.</p>
+      <div class="reflection-actions">
+        <a href="https://www.kisiiuniversitysdachurch.org/prayer-request" class="reflection-btn primary"><i class="fas fa-praying-hands"></i> Submit a Prayer Request</a>
+        <a href="../articles.html" class="reflection-btn secondary"><i class="fas fa-book-open"></i> Read More Articles</a>
+      </div>
     </div>
   </section>
 
@@ -1664,21 +2567,26 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
+      <a class="footer-brand" href="../index.php">KSUSDA</a>
       <div class="footer-main">
         <div class="footer-info">
           <h4>Kisii University Seventh-day Adventist Church</h4>
-          <p><a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br><a href="tel:+254794487419">+254 794 487 419</a></p>
-          <p style="margin-top: 0.25rem;"><a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a></p>
+          <p><a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a></p>
           <div class="footer-social">
-            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
-            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
-        <div class="footer-sda-logo"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;"></div>
       </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../index.php">Home</a>
+        <a href="../about/index.html">Our Church</a>
+        <a href="../articles.html">Articles</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
       <div class="footer-bottom">
         <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
-        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
       </div>
     </div>
   </footer>
@@ -1697,8 +2605,7 @@
     const htmlEl = document.documentElement;
 
     const savedTheme = localStorage.getItem('ksusda-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+    const initialTheme = savedTheme || 'light';
 
     function setTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
@@ -1719,6 +2626,33 @@
     themeToggle.addEventListener('click', () => {
       const currentTheme = htmlEl.getAttribute('data-theme');
       setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const primaryNavigation = document.getElementById('primaryNavigation');
+    const mobileViewport = window.matchMedia('(max-width: 700px)');
+
+    function syncNavigationForViewport() {
+      primaryNavigation.classList.remove('is-open', 'is-collapsed');
+      const isExpanded = !mobileViewport.matches;
+      mobileMenuToggle.setAttribute('aria-expanded', String(isExpanded));
+      mobileMenuToggle.setAttribute('aria-label', isExpanded ? 'Close navigation menu' : 'Open navigation menu');
+      mobileMenuToggle.querySelector('i').className = 'fas fa-bars';
+    }
+
+    syncNavigationForViewport();
+    mobileViewport.addEventListener('change', syncNavigationForViewport);
+
+    mobileMenuToggle.addEventListener('click', () => {
+      const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      mobileMenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+      mobileMenuToggle.querySelector('i').className = isExpanded ? 'fas fa-bars' : 'fas fa-times';
+      if (mobileViewport.matches) {
+        primaryNavigation.classList.toggle('is-open', !isExpanded);
+      } else {
+        primaryNavigation.classList.toggle('is-collapsed', isExpanded);
+      }
     });
 
     // ==================== LIKE FUNCTIONALITY ====================
@@ -1806,6 +2740,16 @@
       }
     ];
 
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
     function renderComments() {
       const list = document.getElementById('commentsList');
       if (comments.length === 0) {
@@ -1814,13 +2758,13 @@
       }
       list.innerHTML = comments.map(c => `
         <div class="comment-item">
-          <div class="comment-avatar">${c.avatar}</div>
+          <div class="comment-avatar">${escapeHTML(c.avatar)}</div>
           <div class="comment-body">
             <div class="comment-meta">
-              <span class="comment-author">${c.author}</span>
-              <span class="comment-time">${c.time}</span>
+              <span class="comment-author">${escapeHTML(c.author)}</span>
+              <span class="comment-time">${escapeHTML(c.time)}</span>
             </div>
-            <div class="comment-text">${c.text}</div>
+            <div class="comment-text">${escapeHTML(c.text)}</div>
             <div class="comment-actions">
               <button class="${c.liked ? 'liked' : ''}" onclick="likeComment(${c.id}, this)">
                 <i class="${c.liked ? 'fas' : 'far'} fa-heart"></i> ${c.likes}
@@ -1838,14 +2782,19 @@
     }
 
     function submitComment() {
+      const form = document.getElementById('commentForm');
+      if (!form.reportValidity()) return;
+
+      const nameInput = document.getElementById('commentName');
       const input = document.getElementById('commentBox');
       const text = input.value.trim();
-      if (!text) return;
+      const author = nameInput.value.trim();
+      if (!author || !text) return;
       
       const newComment = {
         id: comments.length + 1,
-        author: "You",
-        avatar: "Y",
+        author: author,
+        avatar: author.charAt(0).toUpperCase(),
         text: text,
         time: "Just now",
         likes: 0,
@@ -1853,7 +2802,7 @@
       };
       
       comments.unshift(newComment);
-      input.value = '';
+      form.reset();
       renderComments();
       
       document.getElementById('commentsList').scrollIntoView({ behavior: 'smooth', block: 'nearest' });

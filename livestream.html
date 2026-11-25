@@ -8,6 +8,80 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+
+  <style>
+    /* Container rules to give space for scrolling */
+.stack-section {
+  padding: 80px 20px;
+  background-color: #f9f9f9;
+}
+
+.stack-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px; /* Space between cards before they stack */
+}
+
+/* Base Card Styling */
+.stack-card {
+  position: sticky;
+  border-radius: 24px;
+  padding: 60px 40px;
+  min-height: 350px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+}
+
+/* Individual Card Positions & Z-Index */
+.card-1 {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  top: 100px; /* Distance from top of viewport when locked */
+  z-index: 1;
+}
+
+.card-2 {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #e1e1e1;
+  top: 130px; /* Increased slightly to create a layered overhang */
+  z-index: 2;
+}
+
+.card-3 {
+  background-color: #4f46e5; /* Accent Color */
+  color: #ffffff;
+  top: 160px; /* Layered overhang */
+  z-index: 3;
+}
+
+/* Content & Button Polish */
+.card-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.card-content p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+.card-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;
+  background-color: currentColor; /* Matches text color invertedly if styled */
+  filter: invert(1);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+  </style>
 </head>
 <body>
 
@@ -178,3 +252,4 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+

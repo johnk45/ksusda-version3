@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/resources.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
    <style>
     @media(max-width:768px){
@@ -15,14 +18,376 @@
       display:none;
     }
   }
+    #preloader{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:#111;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:9999;
+    }
+    .loader{
+      transform:rotateZ('45deg');
+      perspective:1000px;
+      border-radius:50%;
+      width:48px;
+      height:48px;
+      color:#fff;
+      position:relative;
+    }
+    .loader:before,.loader:after{
+      content: '';
+      display:block;
+      position:absolute;
+      top:0;
+      left:0;
+      height:inherit;
+      width:inherit;
+      border-radius:50%;
+      transform:rotateX(70deg);
+      animation:1s spin linear infinite;
+    }
+    .loader:after{
+      color:#ff3d00;
+      transform:rotateY(70deg);
+      animation-delay: 0.4s;
+    }
+    @keyframes rotate{
+      0%{transform:translate(-50%,-50%) rotateZ(0deg);}
+      100%{transform:translate(-50%,-50%) rotateZ(360deg);}
+    }
+    @keyframes rotateccw{
+      0%{transform:translate(-50%,-50%) rotate(0deg);}
+      100%{transform:translate(-50%,-50%) rotate(-360deg);}
+    }
+    @keyframes spin{
+      0%,100%{box-shadow:2em 0px 0 0px currentcolor;}
+    
+    12%{box-shadow:.2em .2em 0 0 currentcolor;}
+    25%{box-shadow:0 .2em 0 0px currentcolor;}
+    37%{box-shadow:-.2em -.2em 0 0 currentcolor;}
+    50%{box-shadow:-.2em .2em 0 0 currentcolor;}
+    62%{box-shadow:0px -.2em 0 0 currentcolor;}
+    75%{box-shadow:0px -.2em 0 0  currentcolor;}
+    87%{box-shadow:0px -.2em 0 0 currentcolor;}
+    }
+  #preloader.fade-out{
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.5s ease;
+  }
+
+  .resources-page .resources-home {
+    --hub-wine: #951b3d;
+    --hub-ink: #20232a;
+    --hub-muted: #676a70;
+    --hub-paper: #f5f3f0;
+    color: var(--hub-ink);
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 1rem;
+  }
+  .resources-page .resources-home h1,
+  .resources-page .resources-home h2,
+  .resources-page .resources-home h3 {
+    color: inherit;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.12;
+  }
+  .resources-page .resources-home p {
+    color: inherit;
+    line-height: 1.85;
+  }
+  .resources-page .resources-home-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: 600px;
+    height: min(76vh, 780px);
+    place-items: center;
+    overflow: hidden;
+    background:
+      linear-gradient(90deg, rgba(14, 20, 32, 0.76), rgba(14, 20, 32, 0.38)),
+      url("../images/ksuda.jpeg") center 40% / cover no-repeat;
+    color: #fff;
+    text-align: center;
+  }
+  .resources-page .resources-home-hero-content {
+    width: min(850px, calc(100% - 2.5rem));
+    padding: 5rem 0;
+  }
+  .resources-page .resources-home-mark {
+    display: block;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 1.4rem;
+    object-fit: contain;
+  }
+  .resources-page .resources-home-hero h1 {
+    margin: 0 0 1.1rem;
+    color: #fff;
+    font-size: clamp(3rem, 7vw, 6.1rem);
+    letter-spacing: -0.045em;
+  }
+  .resources-page .resources-home-hero p {
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(0.94rem, 1.35vw, 1.12rem);
+  }
+  .resources-page .resources-home-cta {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.6rem;
+    background: var(--hub-wine);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
+  .resources-page .resources-home-cta:hover {
+    background: #72142e;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .resources-page .resources-home-intro {
+    display: grid;
+    max-width: 1320px;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+    margin: 0 auto;
+    padding: clamp(4.5rem, 8vw, 7.5rem) 2rem;
+    background: #fff;
+  }
+  .resources-page .resources-home-intro h2 {
+    max-width: 480px;
+    margin: 0;
+    font-size: clamp(2.6rem, 4.5vw, 4.35rem);
+    letter-spacing: -0.035em;
+  }
+  .resources-page .resources-home-intro p {
+    max-width: 480px;
+    margin: 1.5rem 0 0;
+    color: var(--hub-muted);
+    font-size: 0.96rem;
+  }
+  .resources-page .resources-home-gallery {
+    display: grid;
+    height: 420px;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .resources-page .resources-home-gallery img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .resources-page .resources-home-gallery img:first-child {
+    grid-row: 1 / 4;
+  }
+  .resources-page .resources-home-highlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: 390px;
+    background: var(--hub-wine);
+    color: #fff;
+  }
+  .resources-page .resources-home-highlight-copy {
+    display: flex;
+    max-width: 680px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    justify-self: end;
+    padding: clamp(3rem, 7vw, 6rem) clamp(2rem, 6vw, 6rem);
+  }
+  .resources-page .resources-home-highlight h2 {
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
+  }
+  .resources-page .resources-home-highlight p {
+    max-width: 560px;
+    margin: 0 0 1.6rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.94rem;
+  }
+  .resources-page .resources-home-feature-link {
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .resources-page .resources-home-feature-link:hover {
+    color: #f6dce4;
+  }
+  .resources-page .resources-home-highlight img {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+  }
+  .resources-page .resources-home-library {
+    padding: clamp(4.5rem, 8vw, 7rem) 2rem;
+    background: var(--hub-paper);
+  }
+  .resources-page .resources-home-library-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+  }
+  .resources-page .resources-home-library h2 {
+    margin: 0 0 2.6rem;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    letter-spacing: -0.03em;
+    text-align: center;
+  }
+  .resources-page .resources-home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .resources-page .resources-home-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    color: var(--hub-ink);
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .resources-page .resources-home-card:hover {
+    color: var(--hub-ink);
+    box-shadow: 0 16px 38px rgba(31, 25, 27, 0.13);
+    transform: translateY(-5px);
+  }
+  .resources-page .resources-home-card img {
+    width: 100%;
+    aspect-ratio: 1.65 / 1;
+    object-fit: cover;
+  }
+  .resources-page .resources-home-card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.65rem 1.6rem 1.8rem;
+  }
+  .resources-page .resources-home-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.55rem;
+  }
+  .resources-page .resources-home-card p {
+    flex: 1;
+    margin: 0 0 1.15rem;
+    color: var(--hub-muted);
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+  .resources-page .resources-home-card-label {
+    color: var(--hub-wine);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .resources-page .resources-home a:focus-visible {
+    outline: 3px solid #d5a5b3;
+    outline-offset: 4px;
+  }
+  @media (max-width: 900px) {
+    .resources-page .resources-home-intro {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .resources-page .resources-home-intro h2,
+    .resources-page .resources-home-intro p {
+      max-width: 680px;
+    }
+    .resources-page .resources-home-gallery {
+      height: 340px;
+    }
+    .resources-page .resources-home-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .resources-page .resources-home-hero {
+      min-height: 520px;
+      height: 70svh;
+      background-position: 54% center;
+    }
+    .resources-page .resources-home-mark {
+      width: 48px;
+      height: 48px;
+    }
+    .resources-page .resources-home-intro {
+      padding: 4rem 1.25rem;
+    }
+    .resources-page .resources-home-gallery {
+      height: 300px;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .resources-page .resources-home-highlight {
+      grid-template-columns: 1fr;
+    }
+    .resources-page .resources-home-highlight-copy {
+      justify-self: stretch;
+      padding: 3.5rem 1.5rem;
+    }
+    .resources-page .resources-home-highlight img {
+      min-height: 260px;
+      max-height: 340px;
+    }
+    .resources-page .resources-home-library {
+      padding: 4rem 1.25rem;
+    }
+    .resources-page .resources-home-library h2 {
+      margin-bottom: 1.75rem;
+    }
+    .resources-page .resources-home-cards {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .resources-page .resources-home-card img {
+      aspect-ratio: 1.8 / 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .resources-page .resources-home *,
+    .resources-page .resources-home *::before,
+    .resources-page .resources-home *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
   </style>
 </head>
+<div id="preloader">
+  <span class="loader"></span>
+  <span style="color:#fff;margin-left:10px;">Loading...</span>
+</div>
 <body class="resources-page has-solid-header" data-resource-page="index">
 
   <header class="site-header header-solid" role="banner">
     <div class="header-top">
       <div class="header-logo">
-        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+        <a href="../index.php" aria-label="Kisii University SDA Church Home">
           <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
@@ -55,22 +420,20 @@
             <a href="health-guides.html">Health &amp; Wellness</a>
             <a href="devotional.html">Daily Devotional</a>
             <a href="downloads.html">Downloads &amp; Forms</a>
+             <a href="../../UPGRADED KSUSDA WEBSITE/article/index.html">Church Articles</a>
           </div>
         </div>
-        <div class="nav-item"><a href="../events.html">Calendar</a></div>
+        <div class="nav-item"><a href="../events.php">Calendar</a></div>
         <div class="nav-item">
           <a href="../ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
-            <a href="../ministries/community-outreach.html">Community Outreach</a>
+            
             <a href="../ministries/health.html">Health Ministry</a>
-            <a href="../ministries/youth-and-children.html">Youth &amp; Children</a>
-            <a href="../ministries/bible-studies.html">Bible Studies</a>
-            <a href="../ministries/evangelism.html">Evangelism</a>
+            
             <a href="../ministries/new-zion.html">New Zion</a>
             <a href="../ministries/christ-messengers.html">Christ Messengers</a>
             <a href="../ministries/first-fruits.html">First Fruits</a>
-            <a href="../ministries/the-sentinels.html">The Sentinels</a>
-            <a href="../ministries/hom.html">HOM — Hands On Mission</a>
+           
           </div>
         </div>
         <div class="nav-item"><a href="../giving.html">Online Giving</a></div>
@@ -98,7 +461,8 @@
       <div class="menu-nav-item"><a href="health-guides.html" class="menu-nav-link">Health Guides</a></div>
       <div class="menu-nav-item"><a href="devotional.html" class="menu-nav-link">Daily Devotional</a></div>
       <div class="menu-nav-item"><a href="downloads.html" class="menu-nav-link">Downloads</a></div>
-      <div class="menu-nav-item"><a href="../events.html" class="menu-nav-link">Calendar</a></div>
+       <div class="menu-nav-item"><a href="../../UPGRADED KSUSDA WEBSITE/article/index.html" class="menu-nav-link">Church Articles</a></div>
+      <div class="menu-nav-item"><a href="../events.php" class="menu-nav-link">Calendar</a></div>
       <div class="menu-nav-item"><a href="../contact.html" class="menu-nav-link">Contact Us</a></div>
     </div>
     <div class="menu-footer">
@@ -107,85 +471,85 @@
     </div>
   </nav>
 
-  <section class="hero hero-page" style="background-image: url('https://images.unsplash.com/photo-1728917330539-c092c4953f39?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bWFudXNjcmlwdHN8ZW58MHx8MHx8fDA%3D');" role="banner">
-    <div class="hero-content">
-      <h1 class="hero-title">Church Resources</h1>
-    </div>
-  </section>
-
-  <nav class="resources-subnav" aria-label="Resources section">
-    <div class="resources-subnav-inner">
-      <a href="index.html">All Resources</a>
-      <a href="churchblog.html">Church Blog</a>
-      <a href="bible-study-guides.html">Bible Study</a>
-      <a href="health-guides.html">Health &amp; Wellness</a>
-      <a href="devotional.html">Devotional</a>
-      <a href="downloads.html">Downloads</a>
-      <a href="/article/index.html">Church Articles</a>
-    </div>
-  </nav>
-
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span> Resources
-    </nav>
-  </div>
-
-  <div class="resources-layout">
-    <aside class="resources-sidebar-nav" aria-label="Resources menu">
-      <p class="nav-title">Resources</p>
-      <a href="index.html">All Resources</a>
-      <a href="churchblog.html">Church Blog</a>
-      <a href="bible-study-guides.html">Bible Study Guides</a>
-      <a href="health-guides.html">Health &amp; Wellness</a>
-      <a href="devotional.html">Daily Devotional</a>
-      <a href="downloads.html">Downloads &amp; Forms</a>
-    </aside>
-
-    <main class="resources-main" role="main">
-      <h1>Grow in Faith &amp; Wholeness</h1>
-      <p>Welcome to the Kisii University SDA Church resource library. Here you will find sermon summaries, Bible study materials, health resources, daily devotionals, and downloadable church documents — all in one place for members, students, and visitors.</p>
-
-      <div class="resource-cards">
-        <a href="churchblog.html" class="resource-card">
-          <span class="resource-card-icon"><i class="fas fa-blog"></i></span>
-          <h2>Church Blog</h2>
-          <p>Weekly sermon summaries with scriptures, applications, and community comments.</p>
-          <span class="resource-card-link">Read sermons →</span>
-        </a>
-        <a href="bible-study-guides.html" class="resource-card">
-          <span class="resource-card-icon"><i class="fas fa-bible"></i></span>
-          <h2>Bible Study Guides</h2>
-          <p>Personal and group study outlines, topical lessons, and links to request a Bible instructor.</p>
-          <span class="resource-card-link">Study the Word →</span>
-        </a>
-        <a href="health-guides.html" class="resource-card">
-          <span class="resource-card-icon"><i class="fas fa-leaf"></i></span>
-          <h2>Health &amp; Wellness</h2>
-          <p>NEWSTART principles, lifestyle tips, and connection to our Medical Missionary ministry.</p>
-          <span class="resource-card-link">Live well →</span>
-        </a>
-        <a href="devotional.html" class="resource-card">
-          <span class="resource-card-icon"><i class="fas fa-pray"></i></span>
-          <h2>Daily Devotional</h2>
-          <p>Short readings and verses to start or end your day with Christ.</p>
-          <span class="resource-card-link">Today's reading →</span>
-        </a>
-        <a href="downloads.html" class="resource-card">
-          <span class="resource-card-icon"><i class="fas fa-download"></i></span>
-          <h2>Downloads &amp; Forms</h2>
-          <p>Bulletins, study PDFs, church forms, and printable resources.</p>
-          <span class="resource-card-link">Get files →</span>
-        </a>
-        <a href="../ministries/bible-studies.html" class="resource-card">
-          <span class="resource-card-icon"><i class="fas fa-users"></i></span>
-          <h2>Join Bible Studies</h2>
-          <p>Meet our Bible Studies ministry team and sign up for one-on-one or group lessons.</p>
-          <span class="resource-card-link">Ministry page →</span>
-        </a>
+  <main class="resources-home">
+    <section class="resources-home-hero" aria-labelledby="resources-home-title">
+      <div class="resources-home-hero-content">
+        <img class="resources-home-mark" src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="">
+        <h1 id="resources-home-title">Church Resources</h1>
+        <a class="resources-home-cta" href="bible-study-guides.html">Study the Word →</a>
       </div>
-    </main>
-  </div>
+    </section>
+
+    <section class="resources-home-intro" aria-labelledby="resources-intro-title">
+      <div>
+        <h2 id="resources-intro-title">Grow in Faith &amp; Wholeness</h2>
+        <p>Welcome to the Kisii University SDA Church resource library. Here you will find sermon summaries, Bible study materials, health resources, daily devotionals, and downloadable church documents — all in one place for members, students, and visitors.</p>
+      </div>
+      <div class="resources-home-gallery" aria-hidden="true">
+        <img src="../images/ksuda.jpeg" alt="">
+        <img src="../images/church audotorium.jpg" alt="">
+        <img src="../images/pagephoto/cross.webp" alt="">
+        <img src="../images/cm/cm.jpeg" alt="">
+      </div>
+    </section>
+
+    <section class="resources-home-highlight" aria-labelledby="resources-blog-title">
+      <div class="resources-home-highlight-copy">
+        <h2 id="resources-blog-title">Church Blog</h2>
+        <p>Weekly sermon summaries with scriptures, applications, and community comments.</p>
+        <a class="resources-home-feature-link" href="churchblog.html">Read sermons →</a>
+      </div>
+      <img src="../images/church audotorium.jpg" alt="">
+    </section>
+
+    <section class="resources-home-library" aria-labelledby="resources-library-title">
+      <div class="resources-home-library-inner">
+        <h2 id="resources-library-title">Resources</h2>
+        <div class="resources-home-cards">
+          <a href="bible-study-guides.html" class="resources-home-card">
+            <img src="../images/pagephoto/cross.webp" alt="">
+            <div class="resources-home-card-copy">
+              <h3>Bible Study Guides</h3>
+              <p>Personal and group study outlines, topical lessons, and links to request a Bible instructor.</p>
+              <span class="resources-home-card-label">Study the Word →</span>
+            </div>
+          </a>
+          <a href="health-guides.html" class="resources-home-card">
+            <img src="../images/ksuda.jpeg" alt="">
+            <div class="resources-home-card-copy">
+              <h3>Health &amp; Wellness</h3>
+              <p>NEWSTART principles, lifestyle tips, and connection to our Medical Missionary ministry.</p>
+              <span class="resources-home-card-label">Live well →</span>
+            </div>
+          </a>
+          <a href="devotional.html" class="resources-home-card">
+            <img src="../images/pagephoto/tree.webp" alt="">
+            <div class="resources-home-card-copy">
+              <h3>Daily Devotional</h3>
+              <p>Short readings and verses to start or end your day with Christ.</p>
+              <span class="resources-home-card-label">Today's reading →</span>
+            </div>
+          </a>
+          <a href="downloads.html" class="resources-home-card">
+            <img src="../images/church audotorium.jpg" alt="">
+            <div class="resources-home-card-copy">
+              <h3>Downloads &amp; Forms</h3>
+              <p>Bulletins, study PDFs, church forms, and printable resources.</p>
+              <span class="resources-home-card-label">Get files →</span>
+            </div>
+          </a>
+          <a href="../ministries/bible-studies.html" class="resources-home-card">
+            <img src="../images/church/church choir.jpeg" alt="">
+            <div class="resources-home-card-copy">
+              <h3>Join Bible Studies</h3>
+              <p>Meet our Bible Studies ministry team and sign up for one-on-one or group lessons.</p>
+              <span class="resources-home-card-label">Ministry page →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer" role="contentinfo">
     <div class="container">
@@ -219,5 +583,22 @@
 
   <script src="../js/main.js"></script>
   <script src="../js/resources-nav.js"></script>
+  
+  <script>
+   //wait until the page full loads
+   window.addEventListener('load',function(){
+    const preloader = document.getElementById('preloader');
+    
+    // Wait 10 seconds before starting the fade-out
+    setTimeout(() => {
+        preloader.classList.add('fade-out');
+        
+        // Remove from DOM after fade completes (0.5s fade + the 10s delay)
+        setTimeout(() => {
+            preloader.style.display = 'none';
+        }, 500);
+    }, 2000);
+})
+</script>
 </body>
 </html>

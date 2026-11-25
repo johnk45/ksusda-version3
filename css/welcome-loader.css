@@ -1,0 +1,99 @@
+.welcome-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 650ms ease, visibility 650ms ease;
+}
+
+.welcome-loader__content h1 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.welcome-loader__bubble {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 28px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff 0, #b9eee8 12%, #168e88 62%, #07534f 100%);
+  box-shadow: 0 0 32px rgba(22, 142, 136, 0.42), inset -8px -10px 18px rgba(0, 0, 0, 0.2);
+  animation: welcomeBubbleFloat 2.8s ease-in-out infinite;
+}
+
+.welcome-loader__bubble img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.welcome-loader__content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.welcome-loader__spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  height: 24px;
+  margin-top: 24px;
+}
+
+.welcome-loader__spinner span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #71d7cc;
+  box-shadow: 0 0 12px rgba(113, 215, 204, 0.65);
+  animation: welcomeBubbleSpin 900ms ease-in-out infinite alternate;
+}
+
+.welcome-loader__spinner span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.welcome-loader__spinner span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes welcomeBubbleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes welcomeBubbleSpin {
+  from { transform: translateY(4px) scale(0.75); opacity: 0.55; }
+  to { transform: translateY(-4px) scale(1.15); opacity: 1; }
+}
+
+.welcome-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-loader,
+  .welcome-loader__bubble,
+  .welcome-loader__spinner span {
+    animation: none;
+    transition-duration: 1ms;
+  }
+}

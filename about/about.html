@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b25">
+  <title>About Us | CXZApex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">  
+   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #78818a;
+      --red: #e51d43;
+      --navy: #101b25;
+      --paper: #fff;
+      --soft: #f7f8f9;
+      --content: 1110px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Roboto", Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    strong, b { font-weight: 500; }
+    h1, h2, h3 { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; }
+    .whatsapp-float { position: fixed; z-index: 20; right: 24px; bottom: 24px; display: grid; width: 58px; height: 58px; place-items: center; color: #fff; background: #25d366; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.24); transition: background .2s ease, transform .2s ease; }
+    .whatsapp-float:hover { background: #1ebe5d; transform: translateY(-3px); }
+    .whatsapp-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    .topline {
+      height: 24px;
+      color: #78818a;
+      background: #f6f7f8;
+      font-size: 1rem;
+    }
+    .topline .container, .topline-left, .topline-right {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .topline .container { justify-content: space-between; }
+    .topline-left, .topline-right { gap: 18px; }
+    .topline b { color: var(--red); }
+
+    .navbar {
+      position: relative;
+      z-index: 2;
+      height: 76px;
+      background: #fff;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 20px/1.2 "Montserrat", Arial, sans-serif; letter-spacing: -.8px; }
+    .brand-mark { width: 31px; height: 30px; color: var(--red); }
+    .brand span span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 27px; padding: 0; margin: 0; list-style: none; }
+    .nav-links a { font-size: 1rem; font-weight: 500; text-transform: uppercase; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--red); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 19px;
+      color: #fff;
+      background: var(--red);
+      border: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: #bd1535; transform: translateY(-1px); }
+    .menu-toggle { display: none; }
+    button { font: inherit; }
+
+    .page-hero {
+      position: relative;
+      min-height: 320px;
+      color: #fff;
+      background: #253749 url("../images/ksuda.jpeg") center 48% / cover no-repeat;
+    }
+    .page-hero::before, .stats::before, .project-cta::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: rgba(13, 27, 44, .68);
+    }
+    .hero-content { position: relative; z-index: 1; display: flex; align-items: center; min-height: 320px; }
+    .hero-content h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; }
+    .breadcrumbs {
+      position: absolute;
+      right: max(calc((100vw - var(--content)) / 2), 24px);
+      bottom: 0;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 11px 17px;
+      color: #fff;
+      background: var(--red);
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .breadcrumbs span { opacity: .7; }
+
+    .intro { padding: 88px 0 80px; background: var(--soft); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.06fr; gap: 54px; align-items: center; }
+    .intro-photo { position: relative; min-height: 390px; }
+    .intro-photo img { width: 100%; height: 390px; object-fit: cover; }
+    .photo-accent {
+      position: absolute;
+      top: -13px;
+      left: -13px;
+      z-index: -0;
+      width: 38%;
+      height: 42%;
+      background: #2e718c;
+    }
+    .intro-copy { padding: 5px 0; }
+    .eyebrow {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -.8px; }
+    .intro-copy > p { margin: 17px 0 20px; color: var(--muted); font-size: 1rem; line-height: 1.9; }
+    .value { display: grid; grid-template-columns: 16px 1fr; gap: 9px; padding: 13px 0; border-top: 1px solid #e6e8ea; }
+    .check { color: var(--red); font-size: 1rem; font-weight: 500; line-height: 1.25; }
+    .value h3 { margin: 0 0 3px; font-size: 1rem; }
+    .value p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+
+    .core-values { padding: 78px 0 84px; background: #f3f5f6; }
+    .core-values-heading { max-width: 610px; margin: 0 auto 38px; text-align: center; }
+    .core-values-heading .eyebrow { margin-bottom: 8px; }
+    .core-values-heading p { margin: 13px 0 0; color: var(--muted); font-size: 1rem; }
+    .core-values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .core-value-card { min-height: 238px; padding: 29px 24px; background: #fff; border-bottom: 3px solid transparent; box-shadow: 0 10px 30px rgba(16, 27, 37, .06); transition: transform .2s ease, border-color .2s ease; }
+    .core-value-card:hover { transform: translateY(-5px); border-bottom-color: var(--red); }
+    .core-value-icon { display: grid; width: 52px; height: 52px; margin-bottom: 19px; place-items: center; color: var(--red); background: #fff0f3; border-radius: 50%; }
+    .core-value-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .core-value-card h3 { margin: 0 0 9px; font-size: 1rem; }
+    .core-value-card p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+
+    .stats {
+      position: relative;
+      padding: 39px 0;
+      color: #fff;
+      background: #263340 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80") center / cover no-repeat;
+    }
+    .stats::before { background: rgba(16, 27, 37, .82); }
+    .stats-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { text-align: center; border-right: 1px solid rgba(255,255,255,.25); }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font: 800 35px/1.1 "Montserrat", Arial, sans-serif; letter-spacing: -1px; }
+    .stat span { display: block; margin-top: 8px; color: #d3d8dc; font-size: 1rem; }
+
+    .sectors { padding: 82px 0 73px; }
+    .sector-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 62px; align-items: center; }
+    .sector-intro h2 { font-size: 28px; }
+    .sector-intro p { margin: 14px 0 22px; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .sector-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 31px; row-gap: 21px; }
+    .sector-item h3 { margin: 0 0 6px; font-size: 1rem; }
+    .sector-item p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+
+    .projects { padding: 0 0 85px; }
+    .project-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 27px; align-items: center; }
+    .project-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .project-card { position: relative; min-height: 280px; overflow: hidden; color: #fff; background: #354352; }
+    .project-card img { width: 100%; height: 280px; object-fit: cover; transition: transform .4s ease; }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, transparent 22%, rgba(12, 21, 30, .88)); }
+    .project-info { position: absolute; z-index: 1; right: 15px; bottom: 16px; left: 15px; }
+    .project-info span { font-size: 1rem; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; }
+    .project-info h3 { margin: 4px 0 11px; font-size: 16px; line-height: 1.2; }
+    .project-info a { display: inline-flex; padding: 6px 10px; border: 1px solid rgba(255,255,255,.8); font-size: 1rem; font-weight: 500; text-transform: uppercase; }
+    .project-copy .eyebrow { margin-bottom: 9px; }
+    .project-copy h2 { font-size: 26px; }
+    .project-copy p { margin: 14px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+
+    .team { padding: 76px 0 84px; background: #f5f4f0; }
+    .team-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 26px; }
+    .team-heading h2 { font-size: clamp(25px,3vw,35px); }
+    .team-heading p { max-width: 480px; margin: 9px 0 0; color: var(--muted); font-size: 1rem; }
+    .team-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+    .team-card { background: #fff; }
+    .team-card img { width: 100%; height: 300px; object-fit: cover; }
+    .team-info { padding: 16px 18px 19px; }
+    .team-info h3 { margin: 0; font-size: 20px; font-weight: 700; }
+    .team-info p { margin: 5px 0 0; color: var(--muted); font-size: 1rem; }
+    .team-socials { display: flex; gap: 8px; margin-top: 13px; }
+    .team-socials a { display: grid; width: 30px; height: 30px; place-items: center; color:#000; background: #f0f1f2; border-radius: 50%; font-size: 13px; transition: color .2s ease, background .2s ease, transform .2s ease; }
+    .team-socials a:hover { color: #fff; background: var(--red); transform: translateY(-2px); }
+
+    
+
+    .project-cta {
+      position: relative;
+      min-height: 350px;
+      color: #fff;
+      background: #35414b url("../images/church/church\ choir.jpeg") center 48% / cover no-repeat;
+  
+    }
+    .project-cta::before { background: rgba(14, 27, 40, .65); }
+    .cta-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 350px; max-width: 520px; }
+    .cta-content h2 { max-width: 460px; font-size: clamp(28px, 3.6vw, 40px); }
+    .cta-content p { max-width: 440px; margin: 15px 0 21px; color: #e0e4e6; font-size: 1rem; line-height: 1.85; }
+
+    footer { padding: 54px 0 17px; color: #bdc4ca; background: var(--navy); }
+    .footer-nav { display: flex; justify-content: center; gap: 34px; padding: 0 0 27px; border: 1px solid #34404a; border-bottom: 0; }
+    .footer-nav a { padding-top: 17px; font-size: 1rem; font-weight: 500; text-transform: uppercase; }
+    .footer-nav .button { margin: 9px 13px 0 0; padding: 0 16px; }
+    .footer-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 35px; padding: 39px 0 32px; border-bottom: 1px solid #34404a; }
+    .footer-brand { color: #fff; }
+    .footer-about p, .footer-column p { color: #929ca5; font-size: 1rem; line-height: 1.8; }
+    .footer-column h3 { margin: 0 0 17px; color: #fff; font-size: 1rem; }
+    .footer-column a { display: block; margin: 8px 0; color: #aeb6bd; font-size: 1rem; }
+    .footer-column a:hover { color: #fff; }
+    .contact-line { margin-bottom: 9px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .gallery img { width: 100%; height: 57px; object-fit: cover; }
+    .copyright { padding-top: 15px; color: #73808b; font-size: 1rem; text-align: center; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .motion-ready .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+      .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      .motion-ready .sector-item:nth-child(2), .motion-ready .project-card:nth-child(2) { transition-delay: .1s; }
+      .motion-ready .sector-item:nth-child(3), .motion-ready .project-card:nth-child(3) { transition-delay: .2s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 900px) {
+      .topline { display: none; }
+      .navbar { height: 66px; }
+      .menu-toggle {
+        display: block;
+        padding: 9px 12px;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid #e5e7e9;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+      .nav-links {
+        position: absolute;
+        top: 66px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px 18px;
+        background: #fff;
+        box-shadow: 0 12px 18px rgba(0,0,0,.1);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links li { padding: 11px 0; border-bottom: 1px solid #f0f1f2; }
+      .nav-cta { margin-top: 10px; }
+      .container { width: min(100% - 36px, var(--content)); }
+      .page-hero, .hero-content { min-height: 250px; }
+      .intro { padding: 60px 0; }
+      .intro-grid, .sector-grid, .project-layout { grid-template-columns: 1fr; gap: 34px; }
+      .core-values { padding: 60px 0; }
+      .core-values-grid { grid-template-columns: 1fr 1fr; }
+      .intro-photo, .intro-photo img { min-height: 300px; height: 300px; }
+      .intro-copy { padding: 0; }
+      .stats { padding: 32px 0; }
+      .stats-grid { grid-template-columns: 1fr 1fr; row-gap: 27px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat strong { font-size: 29px; }
+      .sectors { padding: 60px 0; }
+      .sector-grid { gap: 27px; }
+      .projects { padding-bottom: 60px; }
+      .project-card, .project-card img { min-height: 245px; height: 245px; }
+      .project-copy { max-width: 500px; }
+      .project-cta, .cta-content { min-height: 320px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-nav { flex-wrap: wrap; gap: 8px 20px; padding: 0 10px 20px; }
+      .footer-nav a { padding-top: 13px; }
+    }
+    @media (max-width: 460px) {
+      .breadcrumbs { right: 18px; font-size: 1rem; }
+      .project-cards { grid-template-columns: 1fr; }
+      .core-values-grid { grid-template-columns: 1fr; }
+      .core-value-card { min-height: 0; }
+      .project-card, .project-card img { height: 300px; }
+      .sector-list { column-gap: 18px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery img { height: 80px; }
+      .whatsapp-float { right: 17px; bottom: 17px; width: 54px; height: 54px; }
+    }
+    .team-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .team-card img { height: 260px; }
+  .team-card img{filter: saturate(.88) contrast(1.03); }
+  </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+  <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation bar -->
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item">
+          <a href="index.html">ABOUT US<span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="giving.html">Giving</a>
+            <a href="history.html">History</a>
+            <a href="in-the-news.html">In the News</a>
+            <a href="our-pastor.html">Our Pastor</a>
+            <a href="sabbath-services.html">Sabbath Services</a>
+            <a href="what-sda-believe.html">What SDAs Believe</a>
+            <a href="worship-with-us.html">Worship With Us</a>
+            <a href="potluck.html">Potluck &amp; Fellowship</a>
+            <a href="special-events.html">Special Events</a>
+            <a href="schools.html">Schools &amp; Education</a>
+            <a href="nearby-churches.html">Nearby SDA Churches</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.html">CALENDER</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="../ministries/health.html">Health Ministry</a>
+          
+            <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+           
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../giving.html">ONLINE GIVING</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">CONTACT US</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Inline Search -->
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">About KSUSDA</h1></div>
+      <div class="breadcrumbs"><a href="#">Home</a><span>/</span><b>About Us</b></div>
+    </section>
+
+    <section class="intro">
+      <div class="container intro-grid">
+        <div class="intro-photo">
+          <div class="photo-accent"></div>
+          <img loading="eager" fetchpriority="high" decoding="async" src="https://i.pinimg.com/1200x/70/51/fe/7051fe565c3bb33fc98552f2efb876d7.jpg" alt="Local church in africa">
+        </div>
+        <div class="intro-copy">
+          <span class="eyebrow">About Us</span>
+          <h2>Our Church History</h2>
+          <p>The Kisii University Seventh-day Adventist Church has a rich history rooted in faith, education, and community service. From its humble beginnings as a small group of Adventist students and staff worshipping together on campus, the church has grown into one of the most vibrant congregations in the Kisii region</p>
+          <p>The story of the Kisii University SDA Church begins with the founding of the university itself. As Kisii University established its presence in the Gusii highlands, a small group of Adventist believers — students, faculty, and staff — began gathering for Sabbath worship on campus. Meeting under trees and in borrowed classrooms, they shared a vision: to build a faith community where academic pursuits and spiritual growth went hand in hand.</p>
+           <a class="button" href="#contact">Read More</a>
+          <div class="value">
+            <span class="check" aria-hidden="true">✓</span>
+            <div><h3>Our Vision</h3><p>To cultivate hearts of gratitude, faithfulness, and joyful stewardship by honoring God with the first and best of all He provides.</p></div>
+          </div>
+          <div class="value">
+            <span class="check" aria-hidden="true">✓</span>
+            <div><h3>Our Mission</h3><p>To inspire and equip university students to develop a personal relationship with Jesus Christ through Bible study, prayer, fellowship, mentorship, and mission.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="core-values" aria-labelledby="core-values-title">
+      <div class="container">
+        <div class="core-values-heading">
+          <span class="eyebrow">What Guides Us</span>
+          <h2 id="core-values-title">Our Core Values</h2>
+          <p>These principles shape how we worship, serve, and grow together as a community of faith.</p>
+        </div>
+        <div class="core-values-grid">
+          <article class="core-value-card">
+            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.8 9.2 21 12l-6.2 2.8L12 21l-2.8-6.2L3 12l6.2-2.8L12 3Z"/><path d="m19 3 .8 1.7L21.5 5.5l-1.7.8L19 8l-.8-1.7-1.7-.8 1.7-.8L19 3Z"/></svg></span>
+            <h3>Faith in God</h3>
+            <p>We put Christ at the center of our lives and trust the guidance of Scripture in all we do.</p>
+          </article>
+          <article class="core-value-card">
+            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="M8 12h2l1.2-2.5L13 15l1.2-3H16"/></svg></span>
+            <h3>Love &amp; Compassion</h3>
+            <p>We welcome one another with kindness and care, reflecting the love of Jesus in our community.</p>
+          </article>
+          <article class="core-value-card">
+            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Integrity</h3>
+            <p>We choose honesty, humility, and faithfulness, even when no one is watching.</p>
+          </article>
+          <article class="core-value-card">
+            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M12 14c-4.4 0-7-2.4-7-6 4.4 0 7 2.4 7 6Z"/><path d="M12 11c0-4 2.4-6.5 6-6.5 0 4.2-2.3 6.5-6 6.5Z"/><path d="M5 21h14"/></svg></span>
+            <h3>Service &amp; Growth</h3>
+            <p>We use our gifts to serve others and encourage spiritual, personal, and academic growth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Company achievements">
+      <div class="container stats-grid">
+        <div class="stat"><strong>800+</strong><span>Total Members</span></div>
+        <div class="stat"><strong>09</strong><span>Active Ministries</span></div>
+        <div class="stat"><strong>10+</strong><span>Volunteers</span></div>
+        <div class="stat"><strong>30+</strong><span>Yearly Programs</span></div>
+      </div>
+    </section>
+    
+
+    <section class="sectors" aria-labelledbye="church-life-title">
+      <div class="container sector-grid">
+        <div class="sector-intro">
+          <span class="eyebrow">Who We Are</span>
+          <h2 id="church-life-title">Growing Together in Faith</h2>
+      <p>KSUSDA is a welcoming campus church where students and the wider community worship, learn from Scripture, build meaningful relationships, and serve others.</p>
+      <a class="button" href="#contact">Join Our Community</a>
+    </div>
+    <div class="sector-list">
+      <article class="sector-item"><h3>Worship &amp; Music</h3><p>We gather to praise God through worship, music, and the sharing of His Word.</p></article>
+      <article class="sector-item"><h3>Bible Study</h3><p>We explore Scripture together and grow in our understanding of God’s truth.</p></article>
+      <article class="sector-item"><h3>Youth &amp; Campus</h3><p>We encourage students to build a lasting faith and support one another through university life.</p></article>
+      <article class="sector-item"><h3>Community Outreach</h3><p>We share Christ’s love through practical service and care for our neighbors.</p></article>
+      <article class="sector-item"><h3>Discipleship</h3><p>We help one another grow spiritually through mentorship, fellowship, and prayer.</p></article>
+      <article class="sector-item"><h3>Prayer &amp; Fellowship</h3><p>We make space to pray together, strengthen friendships, and welcome everyone.</p></article>
+    
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" aria-label="Weekly church activities">
+  <div class="container project-layout">
+    <div class="project-cards">
+      <article class="project-card">
+        <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/4e/f4/8e/4ef48e31fdc3b193352d73703f335b56.jpg" alt="Church community gathering for worship">
+        <div class="project-info">
+          <span>Every Sabbath</span>
+          <h3>Worship &amp; Bible Study</h3>
+          <a href="#contact">Join Us</a>
+        </div>
+      </article>
+      <article class="project-card">
+        <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/e7/c5/bc/e7c5bc6bf9da64f0e87ad46c2f63b58c.jpg" alt="Church members sharing fellowship">
+        <div class="project-info">
+          <span>During the Week</span>
+          <h3>Prayer &amp; Fellowship</h3>
+          <a href="#contact">Get Involved</a>
+        </div>
+      </article>
+      <article class="project-card">
+        <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/70/51/fe/7051fe565c3bb33fc98552f2efb876d7.jpg" alt="Church community serving together">
+        <div class="project-info">
+          <span>Throughout the Week</span>
+          <h3>Ministry &amp; Outreach</h3>
+          <a href="#contact">Serve With Us</a>
+        </div>
+      </article>
+    </div>
+    <div class="project-copy">
+      <span class="eyebrow">Life at KSUSDA</span>
+      <h2>Worship, Grow, and Serve Together</h2>
+      <p>There’s a place for everyone at KSUSDA. Join us for Sabbath worship, connect through prayer and fellowship, and share God’s love through our ministries and community outreach.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="team-heading">
+          <div><span class="section-label">Our Church Family</span><h2>Serving God<br><span class="accent">Together</span></h2></div>
+          <p>Our church leaders and Pastoral teams serve the KSUSDA community through worship, spiritual guidance, fellowship, and outreach.</p>
+          <a class="button" href="https://wa.me/254791302316">See More</a>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/a4/ce/48/a4ce48774f80b825937ae84758062b12.jpg" alt="Daniel Brooks, managing director">
+            <div class="team-info"><h3>Dr. Ratemo</h3><p>Senior Pastor</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Daniel Brooks"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Daniel Brooks"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Daniel Brooks"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
+          </article>
+          <article class="team-card">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/b2/b4/92/b2b49287f9b02eac3496f45a434b6f27.jpg" alt="Julie Wambui, project lead">
+            <div class="team-info"><h3>Dr. Yambo</h3><p>Associate Pastor</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Maya Patel"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Maya Patel"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Maya Patel"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
+          </article>
+          <article class="team-card">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/49/ae/d1/49aed1c58c0d514a513bd2d9b42e0be2.jpg" alt="Marcus Benson, site manager">
+            <div class="team-info"><h3>Elder Arondo</h3><p>First Elder</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Marcus Lee"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Marcus Lee"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Marcus Lee"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
+          </article>
+          <article class="team-card">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/25/cd/f4/25cdf4caec076d1605c74fb0c5f3f9bb.jpg" alt="Olivia Chen, project architect">
+            <div class="team-info"><h3>Elder Omosa</h3><p>Second Elder</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Olivia Chen"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Olivia Chen"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Olivia Chen"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="project-cta" id="contact">
+      <div class="container cta-content">
+        <span class="eyebrow">You are Welcome</span>
+        <h2>Worship and Grow with KSUSDA</h2>
+        <p>Join the Kisii University Seventh-day Adventist Church for worship, Bible study, fellowship, and service. W’d love to welcome you into our church family.</p>
+           <a class="button" href="https://wa.me/254791302316">Plan Your Visit</a>
+      </div>
+    </section>
+  </main>
+
+  
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>KISII UNIVERSITY SEVENTH-DAY ADVENTIST</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254794487419">+254 794 487 419</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+   <!-- ==== Back to Top Button ==== -->
+    <button class="back-to-top" id="backToTopBtn" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div class="cookie-banner" role="alert">
+    <div class="cookie-inner">
+      <p>This site uses cookies to provide you with the best web experience.</p>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("motion-ready");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".intro-grid > *, .stat, .sector-item, .project-card, .project-copy, .cta-content, .footer-nav, .footer-grid > *, .copyright").forEach(element => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+      });
+    }
+  </script>
+  <a class="whatsapp-float" href="https://wa.me/254791302316" target="_blank" rel="noopener noreferrer" aria-label="Chat with CXZApex on WhatsApp" title="Chat with CXZApex on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.36.64 4.56 1.76 6.45L3 29l6.73-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Zm0 23.62c-1.95 0-3.77-.54-5.33-1.48l-.38-.23-3.99 1.01 1.03-3.89-.25-.4a10.52 10.52 0 0 1-1.62-5.62c0-5.82 4.73-10.55 10.55-10.55 2.82 0 5.47 1.1 7.46 3.09a10.49 10.49 0 0 1 3.09 7.46c0 5.82-4.73 10.61-10.56 10.61Zm5.79-7.91c-.32-.16-1.88-.93-2.17-1.04-.29-.11-.5-.16-.71.16-.21.31-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.18-.32-.02-.49.14-.64.14-.14.32-.37.47-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.65 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.36.53 1.82.68.77.25 1.47.21 2.02.13.62-.09 1.88-.77 2.14-1.51.26-.74.26-1.37.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+  </a>
+</body>
+</html>

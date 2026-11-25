@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b25">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <title>Church Departments | KSUSDA</title>
+
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="History of Kisii University Seventh-day Adventist Church — from humble beginnings to a thriving campus ministry.">
+  <title>Church History — Kisii University SDA Church</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #78818a;
+      --red: #e51d43;
+      --navy: #101b25;
+      --paper: #fff;
+      --soft: #f7f8f9;
+      --content: 1110px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    strong, b { font-weight: 500; }
+    h1, h2, h3 { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; }
+    .whatsapp-float { position: fixed; z-index: 20; right: 24px; bottom: 24px; display: grid; width: 58px; height: 58px; place-items: center; color: #fff; background: #25d366; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.24); transition: background .2s ease, transform .2s ease; }
+    .whatsapp-float:hover { background: #1ebe5d; transform: translateY(-3px); }
+    .whatsapp-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    .topline {
+      height: 24px;
+      color: #78818a;
+      background: #f6f7f8;
+      font-size: 1rem;
+    }
+    .topline .container, .topline-left, .topline-right {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .topline .container { justify-content: space-between; }
+    .topline-left, .topline-right { gap: 18px; }
+    .topline b { color: var(--red); }
+
+    .navbar {
+      position: relative;
+      z-index: 2;
+      height: 76px;
+      background: #fff;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 20px/1.2 "Montserrat", Arial, sans-serif; letter-spacing: -.8px; }
+    .brand-mark { width: 31px; height: 30px; color: var(--red); }
+    .brand span span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 27px; padding: 0; margin: 0; list-style: none; }
+    .nav-links a { font-size: 1rem; font-weight: 500; text-transform: uppercase; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--red); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 19px;
+      color: #fff;
+      background: var(--red);
+      border: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: #bd1535; transform: translateY(-1px); }
+    .menu-toggle { display: none; }
+    button { font: inherit; }
+
+    
+   
+   
+
+    .departments-hero {
+  position: relative;
+  padding: 80px 0 72px;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(16,27,37,.9), rgba(16,27,37,.45)),
+    url("../images/ksuda.jpeg") center 48% / cover no-repeat;
+}
+.departments-hero .eyebrow { color: #ffb6c4; }
+.departments-hero h1 { max-width: 720px; margin: 0; font-size: clamp(36px, 6vw, 62px); line-height: 1.08; }
+.departments-hero p { max-width: 620px; margin: 18px 0 0; color: #e4e9ed; }
+.departments-page { padding: 76px 0 90px; background: #f7f8f9; }
+.departments-heading { max-width: 670px; margin: 0 auto 38px; text-align: center; }
+.departments-heading p { color: var(--muted); }
+.department-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.department-item { align-self: start; background: #fff; border: 1px solid #e5e9ec; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,27,37,.04); }
+.department-item summary { display: flex; align-items: center; gap: 14px; padding: 19px 20px; cursor: pointer; list-style: none; font: 700 15px "Montserrat", sans-serif; }
+.department-item summary::-webkit-details-marker { display: none; }
+.department-item summary::after { content: "+"; margin-left: auto; color: var(--red); font: 400 24px "Roboto", sans-serif; }
+.department-item[open] summary::after { content: "−"; }
+.department-number { color: var(--red); font-size: 13px; letter-spacing: 1px; }
+.department-item p { padding: 0 20px 20px 53px; margin: 0; color: var(--muted); line-height: 1.75; }
+.department-item[open] { border-color: #f0b5c1; }
+@media (max-width: 650px) {
+  .department-list { grid-template-columns: 1fr; }
+  .departments-page { padding: 56px 0; }
+}
+
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media (max-width: 900px) {
+      .topline { display: none; }
+      .navbar { height: 66px; }
+      .menu-toggle {
+        display: block;
+        padding: 9px 12px;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid #e5e7e9;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+      .nav-links {
+        position: absolute;
+        top: 66px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px 18px;
+        background: #fff;
+        box-shadow: 0 12px 18px rgba(0,0,0,.1);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links li { padding: 11px 0; border-bottom: 1px solid #f0f1f2; }
+      .nav-cta { margin-top: 10px; }
+      .container { width: min(100% - 36px, var(--content)); }
+      .page-hero, .hero-content { min-height: 250px; }
+      .intro { padding: 60px 0; }
+      .intro-grid, .sector-grid, .project-layout { grid-template-columns: 1fr; gap: 34px; }
+      .core-values { padding: 60px 0; }
+      .core-values-grid { grid-template-columns: 1fr 1fr; }
+      .intro-photo, .intro-photo img { min-height: 300px; height: 300px; }
+      .intro-copy { padding: 0; }
+      .stats { padding: 32px 0; }
+      .stats-grid { grid-template-columns: 1fr 1fr; row-gap: 27px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat strong { font-size: 29px; }
+      .sectors { padding: 60px 0; }
+      .sector-grid { gap: 27px; }
+      .projects { padding-bottom: 60px; }
+      .project-card, .project-card img { min-height: 245px; height: 245px; }
+      .project-copy { max-width: 500px; }
+      .project-cta, .cta-content { min-height: 320px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-nav { flex-wrap: wrap; gap: 8px 20px; padding: 0 10px 20px; }
+      .footer-nav a { padding-top: 13px; }
+    }
+    @media (max-width: 460px) {
+      .breadcrumbs { right: 18px; font-size: 1rem; }
+      .project-cards { grid-template-columns: 1fr; }
+      .core-values-grid { grid-template-columns: 1fr; }
+      .core-value-card { min-height: 0; }
+      .project-card, .project-card img { height: 300px; }
+      .sector-list { column-gap: 18px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery img { height: 80px; }
+      .whatsapp-float { right: 17px; bottom: 17px; width: 54px; height: 54px; }
+    }
+    .team-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .team-card img { height: 260px; }
+  .team-card img{filter: saturate(.88) contrast(1.03); }
+
+
+  .departments-page { padding: 70px 0 90px; background: #f7f6f2; }
+.departments-heading { max-width: 700px; margin: 0 auto 38px; text-align: center; }
+.departments-heading p { color: var(--muted); }
+.department-list { max-width: 850px; margin: auto; }
+.department-item { margin: 12px 0; background: #fff; border: 1px solid #e8e6e0; border-radius: 6px; }
+.department-item summary { padding: 19px 22px; cursor: pointer; font: 700 16px "Montserrat", sans-serif; }
+.department-item summary::marker { color: var(--red); }
+.department-item p { padding: 0 22px 18px; margin: 0; color: var(--muted); }
+.department-item[open] { border-left: 4px solid var(--red); }
+  </style>
+</head>
+<body>
+ 
+  <!-- ===== HEADER ===== -->
+  <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation bar -->
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item">
+          <a href="index.html">ABOUT US<span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="giving.html">Giving</a>
+            <a href="history.html">History</a>
+            <a href="in-the-news.html">In the News</a>
+            <a href="our-pastor.html">Our Pastor</a>
+            <a href="sabbath-services.html">Sabbath Services</a>
+            <a href="what-sda-believe.html">What SDAs Believe</a>
+            <a href="worship-with-us.html">Worship With Us</a>
+            <a href="potluck.html">Potluck &amp; Fellowship</a>
+            <a href="special-events.html">Special Events</a>
+            <a href="schools.html">Schools &amp; Education</a>
+            <a href="nearby-churches.html">Nearby SDA Churches</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.html">CALENDER</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="../ministries/health.html">Health Ministry</a>
+          
+            <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+           
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../giving.html">ONLINE GIVING</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">CONTACT US</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Inline Search -->
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+   
+
+    
+   <main>
+  <section class="departments-hero" aria-labelledby="page-title">
+    <div class="container">
+      <span class="eyebrow">Kisii University SDA Church</span>
+      <h1 id="page-title">Find your place.<br>Make a difference.</h1>
+      <p>Discover the ministries that help our church worship, grow in faith, care for one another, and serve the community.</p>
+    </div>
+  </section>
+
+  <section class="departments-page">
+    <div class="container">
+      <header class="departments-heading">
+        <span class="eyebrow">Our Ministries</span>
+        <h2>There’s a place for you at KSUSDA</h2>
+        <p>Explore a department below to learn what it does and how you can get involved.</p>
+      </header>
+
+      <div class="department-list">
+        <details class="department-item"><summary><span class="department-number">01</span>Sabbath School</summary><p>Study the Bible, share faith, and build friendships through welcoming weekly classes.</p></details>
+        <details class="department-item"><summary><span class="department-number">02</span>Youth &amp; Campus Ministries</summary><p>Encourage students and young adults through fellowship, discipleship, and faith-centered activities.</p></details>
+        <details class="department-item"><summary><span class="department-number">03</span>Personal Ministries &amp; Outreach</summary><p>Share Christ’s love through community service, visitation, and outreach programs.</p></details>
+        <details class="department-item"><summary><span class="department-number">04</span>Music &amp; Worship</summary><p>Help lead the congregation in praise and worship through music and service.</p></details>
+        <details class="department-item"><summary><span class="department-number">05</span>Children’s Ministries</summary><p>Help children learn about Jesus in a caring, welcoming, and age-appropriate environment.</p></details>
+        <details class="department-item"><summary><span class="department-number">06</span>Women’s Ministries</summary><p>Foster spiritual growth, fellowship, and service among women in the church and community.</p></details>
+        <details class="department-item"><summary><span class="department-number">07</span>Men’s Ministries</summary><p>Build fellowship and support men in spiritual growth, family life, and service.</p></details>
+        <details class="department-item"><summary><span class="department-number">08</span>Health Ministries</summary><p>Promote healthy living and practical care for the wellbeing of our church community.</p></details>
+        <details class="department-item"><summary><span class="department-number">09</span>Communication &amp; Media</summary><p>Share church news and keep members and visitors connected with KSUSDA programs.</p></details>
+        <details class="department-item"><summary><span class="department-number">10</span>Stewardship</summary><p>Encourage faithful use of our time, talents, resources, and spiritual gifts.</p></details>
+      </div>
+    </div>
+  </section>
+
+ 
+  </main>
+
+ 
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>KISII UNIVERSITY SEVENTH-DAY ADVENTIST</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254794487419">+254 794 487 419</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+   <!-- ==== Back to Top Button ==== -->
+    <button class="back-to-top" id="backToTopBtn" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div class="cookie-banner" role="alert">
+    <div class="cookie-inner">
+      <p>This site uses cookies to provide you with the best web experience.</p>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

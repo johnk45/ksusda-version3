@@ -331,14 +331,14 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
         }
         
         .hero-section h1 {
-            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            font-size: clamp(1.5rem, 3vw, 2rem);
             font-weight: 700;
             margin-bottom: 20px;
             line-height: 1.2;
             font-family: var(--font-heading);
         }
         .hero p {
-            font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
             opacity: 0.9;
             margin-bottom: 30px;
             line-height: 1.5;
@@ -430,7 +430,6 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             border: 2px solid #3498db;
             color: #3498db;
             padding: 8px 20px;
-            border-radius: 25px;
             transition: 0.3s;
         }
         
@@ -781,6 +780,248 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
         display: none;
     }
 }
+
+/* Event cards */
+.event-card {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border-light);
+    background: var(--white);
+    height: auto;
+    overflow: hidden;
+}
+
+.event-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+#upcoming-events .row,
+#past-events .row {
+    display: block;
+    margin: 0;
+}
+
+#upcoming-events .row > [class*="col-"],
+#past-events .row > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+.event-date-badge {
+    flex-shrink: 0;
+    min-width: 60px;
+    padding: 0.6rem 0.85rem;
+    background: var(--teal);
+    color: var(--white);
+    text-align: center;
+}
+
+.event-date-badge .day {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.event-date-badge .month {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.event-date-badge .year {
+    display: none;
+}
+
+.event-details {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+}
+
+.event-title {
+    margin-bottom: 0.2rem;
+    color: var(--text-dark);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.event-meta {
+    margin-bottom: 0.3rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.event-meta i {
+    width: auto;
+    margin-right: 0.25rem;
+    color: var(--teal);
+}
+
+.event-description {
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.event-details > .d-flex {
+    gap: 10px;
+    margin-top: 0.5rem;
+}
+
+.btn-register,
+.btn-view-details {
+    min-height: 32px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.btn-register {
+    flex: 1;
+    background: var(--teal);
+    color: #fff;
+}
+
+.btn-view-details {
+    flex: 1;
+    border: 1px solid var(--teal);
+    background: transparent;
+    color: var(--teal);
+}
+
+.btn-view-details:hover {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--white);
+}
+
+@media (max-width: 576px) {
+    .event-card {
+        flex-direction: column;
+    }
+}
+
+.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.2fr) minmax(140px, 0.65fr) minmax(280px, 1.1fr) auto;
+    align-items: start;
+    gap: 2rem;
+}
+
+.site-footer .footer-quick-links h4,
+.site-footer .footer-newsletter h4 {
+    margin-bottom: 0.8rem;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.site-footer .footer-quick-links ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer .footer-quick-links a {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.9rem;
+}
+
+.site-footer .footer-quick-links a:hover,
+.site-footer .footer-quick-links a:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.site-footer .footer-newsletter p {
+    margin-bottom: 0.9rem;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.85rem;
+}
+
+.site-footer .footer-newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.site-footer .footer-newsletter-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+}
+
+.site-footer .footer-newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.site-footer .footer-newsletter-form input:focus-visible {
+    outline: 2px solid #8bd5d5;
+    outline-offset: 2px;
+}
+
+.site-footer .footer-newsletter-form button {
+    padding: 0.65rem 0.9rem;
+    border: 0;
+    border-radius: 5px;
+    background: #00818a;
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.site-footer .footer-newsletter-form button:hover {
+    background: #009aa3;
+}
+
+.site-footer .footer-newsletter-note {
+    display: block;
+    margin-top: 0.55rem;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .site-footer .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer .footer-sda-logo {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 576px) {
+    .site-footer .footer-main {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: left;
+    }
+
+    .site-footer .footer-newsletter-form {
+        max-width: 440px;
+    }
+}
     </style>
 </head>
 <body>
@@ -808,11 +1049,11 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
       <h1 class="hero-title">Church Events & Gatherings</h1>
 <p class="lead mb-4">Join our community for worship, fellowship, and service.
                     Explore upcoming events and find opportunities to connect and grow in faith together.</p>
-                <a href="#upcoming-events" class="btn  btn-lg" style="background: linear-gradient(135deg, #0a6971 0%, #005A63 100%); color: white;font-family:var(--font-body); border-radius:12px;">
-                    <i class="fas fa-calendar-alt"></i> View Events
+                <a href="#upcoming-events" class="btn btn-lg fs-6" style="background: linear-gradient(135deg, #0a6971 0%, #005A63 100%); color: white;font-family:var(--font-body); border:none;">
+                     View Events
                 </a>
-                <a href="#register" class="btn btn-lg ms-2" style="background:white;color:#000;border-radius:12px;">
-                    <i class="fas fa-user-plus" ></i> Register Now
+                <a href="#register" class="btn btn-lg ms-2 fs-6" style="background:white;color:#000;border:none;">
+                     Register Now
                 </a>
     </div>
   </section>
@@ -1043,6 +1284,26 @@ $featured_event = !empty($upcoming_events) ? $upcoming_events[0] : null;
             <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
           </div>
         </div>
+        <nav class="footer-quick-links" aria-label="Footer quick links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="events.php#upcoming-events">Upcoming Events</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+            <li><a href="sermons.php">Sermons</a></li>
+            <li><a href="giving.html">Online Giving</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+        <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+          <h4 id="footer-newsletter-title">Stay in the Loop</h4>
+          <p>Get church news and upcoming events in your inbox.</p>
+          <form class="footer-newsletter-form" id="footer-newsletter-form">
+            <label class="visually-hidden" for="footer-newsletter-email">Email address</label>
+            <input id="footer-newsletter-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <small class="footer-newsletter-note">Your email app will open so you can send your subscription request.</small>
+        </section>
         <div class="footer-sda-logo"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;"></div>
       </div>
       <div class="footer-bottom">
@@ -1116,6 +1377,15 @@ function viewEventDetails(eventId) {
 setTimeout(function() {
     $('.alert-custom').fadeOut('slow');
 }, 5000);
+
+// Open an email subscription request without changing the PHP backend.
+document.getElementById('footer-newsletter-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const email = this.elements.email.value.trim();
+    const subject = encodeURIComponent('Newsletter Subscription');
+    const body = encodeURIComponent(`Please add ${email} to the Kisii University SDA Church newsletter.`);
+    window.location.href = `mailto:info@kisiiuniversitysdachurch.org?subject=${subject}&body=${body}`;
+});
 
 // Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {

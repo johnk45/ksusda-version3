@@ -328,6 +328,7 @@ sort($topics);
             padding: 60px 0 40px;
             text-align: center;
             border-bottom: 1px solid var(--gray-medium);
+            
         }
 
         .sermon-header h1 {

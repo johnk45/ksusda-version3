@@ -6,153 +6,369 @@
   <meta name="description" content="Kisii University Seventh-day Adventist Church — To Know Jesus Fully, To Reflect His Character Clearly, To Share His Message Joyfully.">
   <title>Kisii University Seventh-day Adventist Church</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/welcome-loader.css">
+  <script src="js/welcome-loader.js" defer></script>
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
   
   <style>
-    body{
-      overflow-x: hidden;
-    }
-    .header-nav{
-  background-color: rgb(3, 3, 16);
-}
-.site-header{background-color: #0c0901;}
-.hero-content{
-  max-width:900px;
-  animation:fadeUp 1.2s ease;
-  z-index:2;
-  min-height:90vh;
+    /* 1. GLOBAL & LAYOUT RESET
+   ============================================================ */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #0b0b0f; /* Deep, luxury dark theme base */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #ffffff;
 }
 
-.hero-description{
-  font-size:1rem;
-  max-width:700px;
-  margin:auto;
-  line-height:1.8;
-  opacity:.95;
+/* ============================================================
+   2. HEADER & NAVIGATION STUB BACKGROUNDS
+   ============================================================ */
+.site-header {
+  background-color: #0c0901;
+}
+
+.header-nav {
+  background-color: rgb(3, 3, 16);
+}
+
+/* ============================================================
+   3. CINEMATIC HERO SECTION WRAPPER
+   ============================================================ */
+.homepage-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(600px, 70vh, 700px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #101b2c !important;
+}
+
+.homepage-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 25, 48, 0.55), rgba(10, 25, 48, 0.78));
+}
+
+.homepage-hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+.homepage-hero .hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.homepage-hero .hero-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 52px);
+  pointer-events: none;
+}
+
+.hero-arrow {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(15, 29, 49, 0.35);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.hero-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-arrow:hover {
+  transform: scale(1.06);
+  border-color: #a51d41;
+  background: #a51d41;
+}
+
+.hero-arrow:focus-visible {
+  outline: 3px solid #efc1cb;
+  outline-offset: 3px;
+}
+
+.hero-slide-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-hero .hero-content,
+  .hero-slide {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   4. HERO INNER CONTENT & TYPOGRAPHY SYSTEM
+   ============================================================ */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 850px;
+  padding: 56px 24px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.hero-emblem {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-emblem img {
+  display: block;
+  width: 37px;
+  height: 37px;
+  object-fit: contain;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+  line-height: 1.02;
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+.hero-title .title-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #efc1cb;
+  margin-bottom: 0.35rem;
+}
+
+.hero-title .title-main {
+  font-size: clamp(3rem, 6.5vw, 5.4rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #ffffff;
+}
+
+.hero-title .title-accent {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.94);
+  margin-top: 0.2rem;
+}
+
+.hero-description {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+.hero-description .tag {
+  font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-description .divider {
+  color: #eaa8b8;
+  font-size: 0.9rem;
+}
+
+/* Entrance fade animation sequence */
+.homepage-hero .hero-content {
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   5. PREMIUM DYNAMIC ACTION BUTTONS
+   ============================================================ */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.btn {
+   display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 19px;
+      color: #fff;
+      background: var(--red);
+      border: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    outline:none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary {
+  background: #a51d41;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #851631;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(165, 29, 65, 0.35);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-outline:hover {
+  border-color: #efc1cb;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   6. RESPONSIVE MEDIA BREAKPOINTS
+   ============================================================ */
+@media (max-width: 768px) {
+  .homepage-hero {
+    min-height: 560px;
+  }
+
+  .homepage-hero .hero-content {
+    padding: 52px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-description {
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 1.25rem;
+  }
   
-}
-.hero-buttons{
-  margin-top:10px;
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.btn{
-  padding:8px 35px;
-  border-radius:12px;
-  text-decoration:none;
-  transition:35s;
-  font-weight:800;
-  font-size:16px;
-}
-.btn-primary{
-  background:teal;
-  transform:translateY(-4px);
-  color:#fff;
-}
-.btn-outline{
-  border:2px solid white;
-  color:white;
-  transform:translateY(-4px);
-  outline:none;
-}
-.btn-primary:hover{background: rgb(1, 17, 17);}
-.btn-outline:hover{border:2px solid teal;}
-@keyframes fadeUp{
-  from{
-    opacity:0;
-    transform:translateY(40px);
+  .hero-description .divider {
+    display: none;
   }
-  to{
-    opacity:1;
-    transform:translateY(0);
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 100%;
+    margin: 1rem auto 0;
+    gap: 12px;
+    padding: 0;
+  }
+  
+  .btn {
+    width: auto;
+    padding: 12px 19px;
+    text-align: center;
   }
 }
-.header-nav{
-  background-color: rgb(3, 3, 16);
+
+@media (max-width: 600px) {
+  .homepage-hero {
+    min-height: 540px;
+  }
+
+  .homepage-hero::before {
+    background-position: center 38%;
+  }
+
+  .hero-title .title-main {
+    font-size: clamp(2.6rem, 10vw, 3.8rem);
+  }
+
+  .hero-title .title-accent {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+  }
 }
-.site-header{background-color: #0c0901;}
-
-@media(max-width:768px){
-
-.hero-buttons{
-
-flex-direction:column;
-
-align-items:center;
-
-}
-
-.btn{
-
-width:240px;
-
-text-align:center;
-
-}
-
-}
-   
-    @media (max-width: 600px) {
-      .hero {
-        background-position: center;
-        background-size: cover;
-        min-height: 40vh;
-        backface-visibility: visible;
-      }
-      .buttons {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        align-items: stretch;
-      }
-      .buttons .button-card {
-        flex: 1 1 auto;
-        min-width: auto !important;
-        max-width: none !important;
-        width: 100% !important;
-      }
-      .buttons .section-sm {
-        padding: 1rem 0;
-      }
-      .buttons .link-box {
-        width: 100%;
-        margin: 0.4rem 0;
-      }
-      .btn-outline{
-        padding:4px;
-      }
-      .btn-primary{padding:4px;}
-    }
-
-    .homepage-hero {
-      overflow: hidden;
-      background: #1f252b !important;
-    }
-    .homepage-hero::before {
-      content: '';
-      position: absolute;
-      inset: -3%;
-      z-index: 0;
-      background: linear-gradient(transparent, rgba(12, 12, 12, 0.85)),
-        url('images/church/church\ choir.jpeg') center/cover no-repeat;
-      animation: homepageHeroZoom 16s ease-in-out infinite alternate;
-      transform-origin: center;
-      
-    }
-    .homepage-hero > * {
-      position: relative;
-      z-index: 1;
-    }
-    @keyframes homepageHeroZoom {
-      from { transform: scale(1); }
-      to { transform: scale(1.08); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .homepage-hero::before { animation: none; }
-    }
     
    /* ============================================================
        WEEKLY PROGRAMS SECTION
@@ -170,7 +386,7 @@ text-align:center;
       color: #000;
       text-align: center;
       margin-bottom: 0.5rem;
-      font-size:1.8rem;
+      font-size:1.5rem;
     }
 
     .weekly-programs-section .lead-text {
@@ -178,7 +394,7 @@ text-align:center;
       max-width: 640px;
       margin: 0 auto 2rem;
       text-align: center;
-      font-size:1.1rem;
+      font-size:1rem;
     }
 
     /* ============================================================
@@ -209,8 +425,11 @@ text-align:center;
       position: relative;
       min-height: 100%;
       background: #fff;
-     
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+     backdrop-filter:blur(12px);
+      transition: 
+      transform 0.4s cubic-beizer(0.16,1,0.3,1);
+      box-shadow: 0.4s cubic-beizer(0.16,1,0.3,1);
+      border-color: 0.4s cubic-bezier(0.16,1,0.3,1);
       
     }
 
@@ -219,7 +438,7 @@ text-align:center;
       content: '';
       display: block;
       height: 7px;
-      background: #0b8585;
+      background: rgba(255,255,255,0.03);
     }
 
     /* Circular number badge */
@@ -233,7 +452,7 @@ text-align:center;
       height: 2.2rem;
       place-items: center;
       border-radius: 50%;
-      background: #0b8585;
+      background: gold;
       color: #fff;
       font-size: 1.1rem;
       font-weight: 800;
@@ -294,7 +513,7 @@ text-align:center;
     .weekly-program-card p:first-of-type {
       margin-top: 0;
       margin-bottom: 0.65rem;
-      color: #1f252b;
+      color: #000;
       font-weight: 700;
     }
 
@@ -302,7 +521,7 @@ text-align:center;
       margin-top: auto;
       padding-top: 0.75rem;
       padding-bottom: 1.25rem;
-      color: #5c6668;
+      color: #000;
       font-size: 1.1rem;
       line-height: 1.65;
     }
@@ -324,7 +543,7 @@ text-align:center;
       border-radius: 50%;
       border: none;
       background: #ffffff;
-      color: #075858;
+      color: goldenrod;
       font-size: 1rem;
       box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.25);
       cursor: pointer;
@@ -395,12 +614,27 @@ text-align:center;
 </head>
 <body>
 
+  <div class="welcome-loader" role="status" aria-live="polite">
+    <div class="welcome-loader__content">
+      <div class="welcome-loader__bubble" aria-hidden="true">
+        <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist logo">
+      </div>
+      <h1>Welcome To KSUSDA</h1>
+      <p>we are glad to meet you</p>
+      <div class="welcome-loader__spinner" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== HEADER ===== -->
   <header class="site-header" role="banner">
     <!-- Top bar: Logo + Giving + Social -->
     <div class="header-top">
       <div class="header-logo">
-        <a href="index.html" aria-label="Kisii University SDA Church Home">
+        <a href="index.php" aria-label="Kisii University SDA Church Home">
           <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
@@ -424,7 +658,7 @@ text-align:center;
     <nav class="header-nav" aria-label="Primary Navigation">
       <div class="desktop-nav">
         <div class="nav-item">
-          <a href="about/index.html">About Us <span class="chevron-down">▾</span></a>
+          <a href="about/index.html">ABOUT US <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
             <a href="about/giving.html">Giving</a>
             <a href="about/history.html">History</a>
@@ -440,7 +674,7 @@ text-align:center;
           </div>
         </div>
         <div class="nav-item">
-          <a href="resources/index.html">Resources <span class="chevron-down">▾</span></a>
+          <a href="resources/index.html">RESOURCES <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
             <a href="resources/index.html">All Resources</a>
             <a href="resources/churchblog.html">Church Blog</a>
@@ -448,22 +682,21 @@ text-align:center;
             <a href="resources/health-guides.html">Health &amp; Wellness</a>
             <a href="resources/devotional.html">Daily Devotional</a>
             <a href="resources/downloads.html">Downloads &amp; Forms</a>
+            <a href="article/index.html">Church Articles</a>
           </div>
         </div>
         <div class="nav-item">
-          <a href="events.html">Calendar</a>
+          <a href="events.php">EVENTS</a>
         </div>
          <div class="nav-item">
-          <a href="sermons.php">Sermons</a>
+          <a href="sermons.php">SERMONS</a>
+        </div>
+        
+        <div class="nav-item">
+          <a href="departments.html">DEPARTMENTS</a>
         </div>
         <div class="nav-item">
-          <a href="events.html">Calendar</a>
-        </div>
-        <div class="nav-item">
-          <a href="departments.html">Departments</a>
-        </div>
-        <div class="nav-item">
-          <a href="ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
+          <a href="ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
             <a href="ministries/health.html">Health Ministry</a>
               <a href="ministries/new-zion.html">New Zion</a>
@@ -474,10 +707,10 @@ text-align:center;
         </div>
         
         <div class="nav-item">
-          <a href="giving.html">Online Giving</a>
+          <a href="giving.html">ONLINE GIVING</a>
         </div>
         <div class="nav-item">
-          <a href="contact.html">Contact Us</a>
+          <a href="contact.html">CONTACT US</a>
         </div>
       </div>
       <div class="nav-actions">
@@ -534,7 +767,7 @@ text-align:center;
         </div>
       </div>
       <div class="menu-nav-item">
-        <a href="events.html" class="menu-nav-link">Calendar</a>
+        <a href="events.php" class="menu-nav-link">Calendar</a>
       </div>
       
       <div class="menu-nav-item">
@@ -574,7 +807,7 @@ text-align:center;
         </div>
       </div>
       <div class="menu-nav-item">
-        <a href="announcements.html" class="menu-nav-link">Announcements</a>
+        <a href="announcements.php" class="menu-nav-link">Announcements</a>
       </div>
       <div class="menu-nav-item">
         <a href="livestream.html" class="menu-nav-link">Livestream</a>
@@ -599,35 +832,49 @@ text-align:center;
   </nav>
 
   <!-- ===== HERO ===== -->
-  <section class="hero homepage-hero" style="background: #1f252b;
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: var(--white);
-      text-shadow: 0 0 2px 4px #003366;
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 2rem;
-      position: relative;">
-    <div class="hero-content" style="margin-top:17rem;">
-      <h1 class="hero-title">Welcome to the Kisii University Seventh-day Adventist Church</h1>
+  <section class="hero homepage-hero">
+    <div class="hero-slides" aria-hidden="true">
+      <img class="hero-slide is-active" src="images/church/church choir.jpeg" alt="">
+      <img class="hero-slide" src="images/church audotorium.jpg" alt="">
+      <img class="hero-slide" src="images/pagephoto/cross.webp" alt="">
+    </div>
+    <div class="hero-controls" aria-label="Hero image controls">
+      <button class="hero-arrow" type="button" aria-label="Show previous hero image">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <span class="hero-slide-status" aria-live="off" aria-atomic="true">Image 1 of 3</span>
+      <button class="hero-arrow" type="button" aria-label="Show next hero image">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="hero-content content">
+      <div class="hero-emblem" aria-hidden="true">
+        <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="">
+      </div>
+      <h1 class="hero-title">
+        <span class="title-sub">Welcome to</span>
+        <span class="title-main">Kisii University</span>
+        <span class="title-accent">Seventh-day Adventist Church</span>
+      </h1>
+
       <p class="hero-description">
-        Growing in Faith &#x2022; Serving With Love &#x2022; Preparing for Christ's Return
+        <span class="tag">Growing in Faith</span>
+        <span class="divider" aria-hidden="true">&#x2022;</span>
+        <span class="tag">Serving With Love</span>
+        <span class="divider" aria-hidden="true">&#x2022;</span>
+        <span class="tag">Preparing for Christ's Return</span>
       </p>
-    
-    </div>
-    <div class="hero-buttons">
-      <a href="about/worship-with-us.html" class="btn btn-primary">Plan Your Visit</a>
-      <a href="livestream.html" class="btn btn-outline">Watch Live</a>
-    </div>
-    
+
+      <div class="hero-buttons">
+        <a href="about/worship-with-us.html" class="btn btn-primary fs-6">Plan a Visit</a>
+        <a href="livestream.html" class="btn btn-outline fs-6">Watch Live</a>
+      </div>
     </div>
   </section>
-
   <!-- ===== FIND US BAR ===== -->
   <section class="findus-bar">
     <div class="findus-inner">
@@ -787,7 +1034,7 @@ text-align:center;
 
         <!-- ===== Sunday ===== -->
         <article class="weekly-program-card" data-number="01">
-          <img src="images/church audotorium.jpg" alt="Sunday Service">
+          <img src="https://plus.unsplash.com/premium_photo-1715588659678-81acb0fb63cd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Sunday Service">
           <h3>Sunday</h3>
           <p>Ministry and Family Bible Study</p>
           
@@ -795,7 +1042,7 @@ text-align:center;
 
         <!-- ===== Monday ===== -->
         <article class="weekly-program-card" data-number="02">
-          <img src="images/church/church choir.jpeg" alt="Monday VOP">
+          <img src="https://images.unsplash.com/photo-1780425345012-3e5187e511e4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Monday VOP">
           <h3>Monday</h3>
           <p>Voice of Prophecy (VOP) Teachings</p>
          
@@ -811,7 +1058,7 @@ text-align:center;
 
         <!-- ===== Wednesday ===== -->
         <article class="weekly-program-card" data-number="04">
-          <img src="images/cm/cm.jpeg" alt="Wednesday Vespers">
+          <img src="https://images.unsplash.com/photo-1758613171826-94fe6df8fd44?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Wednesday Vespers">
           <h3>Wednesday</h3>
           <p>Midweek Vespers</p>
           
@@ -819,7 +1066,7 @@ text-align:center;
 
         <!-- ===== Thursday ===== -->
         <article class="weekly-program-card" data-number="05">
-          <img src="images/church audotorium.jpg" alt="Thursday Choir Practice">
+          <img src="https://images.unsplash.com/photo-1548795835-264877304664?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Thursday Choir Practice">
           <h3>Thursday</h3>
           <p>Church and Ministry Choir Practice</p>
           
@@ -827,7 +1074,7 @@ text-align:center;
 
         <!-- ===== Friday ===== -->
         <article class="weekly-program-card" data-number="06">
-          <img src="images/church audotorium.jpg" alt="Friday Sabbath Prep">
+          <img src="https://plus.unsplash.com/premium_photo-1664302656889-e0ff44331843?q=80&w=1023&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Friday Sabbath Prep">
           <h3>Friday</h3>
           <p>Sabbath Preparations</p>
 
@@ -1172,6 +1419,45 @@ text-align:center;
   setInterval(updateCountdown, 1000);
   updateCountdown();
   
+  </script>
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.homepage-hero .hero-slide'));
+      const controls = document.querySelector('.homepage-hero .hero-controls');
+      const status = document.querySelector('.homepage-hero .hero-slide-status');
+      if (slides.length < 2 || !controls || !status) return;
+
+      let activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
+      if (activeIndex < 0) activeIndex = 0;
+      let autoplayTimer;
+
+      function showSlide(index, announce) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle('is-active', slideIndex === activeIndex);
+        });
+        status.setAttribute('aria-live', announce ? 'polite' : 'off');
+        status.textContent = `Image ${activeIndex + 1} of ${slides.length}`;
+      }
+
+      function restartAutoplay() {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = window.setInterval(() => showSlide(activeIndex + 1, false), 4000);
+      }
+
+      controls.querySelector('[aria-label="Show previous hero image"]')
+        .addEventListener('click', () => {
+          showSlide(activeIndex - 1, true);
+          restartAutoplay();
+        });
+      controls.querySelector('[aria-label="Show next hero image"]')
+        .addEventListener('click', () => {
+          showSlide(activeIndex + 1, true);
+          restartAutoplay();
+        });
+
+      restartAutoplay();
+    })();
   </script>
 </body>
 </html>

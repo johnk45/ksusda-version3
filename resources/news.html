@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSU SDA Church - Worship, Study & Community</title>
+<link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/resources.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+<style>
+    /* ============ RESET & BASE ============ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        color: #2c2c2c;
+        background-color: #f7f9fc;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+   
+
+    /* ============ HERO ============ */
+    .hero-section {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 25px;
+        margin: 30px 0;
+    }
+    .hero-main {
+        background: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .hero-image {
+        position: relative;
+        height: 360px;
+        overflow: hidden;
+    }
+    .hero-image img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .hero-main:hover .hero-image img { transform: scale(1.04); }
+    .hero-tag {
+        position: absolute;
+        top: 15px; left: 15px;
+        background: var(--accent);
+        color: var(--dark);
+        font-size: 11px;
+        font-weight: bold;
+        padding: 5px 12px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .hero-content { padding: 22px 25px 25px; }
+    .hero-content h2 {
+        font-family: Georgia, serif;
+        font-size: 26px;
+        color: var(--dark);
+        line-height: 1.2;
+        margin-bottom: 10px;
+        font-weight: normal;
+    }
+    .hero-content p { color: var(--muted); font-size: 14px; margin-bottom: 15px; }
+    .btn-read-more {
+        display: inline-block;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 2px;
+    }
+    .btn-read-more:hover { color: var(--accent); }
+
+    /* Hero Sidebar */
+    .hero-sidebar {
+        background: var(--white);
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+    .sidebar-heading {
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+    .sidebar-article {
+        display: flex;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+    .sidebar-article:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .sidebar-article img {
+        width: 65px; height: 65px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .sidebar-article h4 {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 4px;
+        color: var(--dark);
+    }
+    .sidebar-article h4:hover { color: var(--primary); }
+    .sidebar-article p { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    /* ============ SECTION HEADER ============ */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--primary);
+    }
+    .section-header h3 {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        color: var(--dark);
+        font-weight: normal;
+        position: relative;
+    }
+    .section-header h3::before {
+        content: '';
+        display: inline-block;
+        width: 6px; height: 22px;
+        background: var(--accent);
+        margin-right: 10px;
+        vertical-align: middle;
+        border-radius: 2px;
+    }
+    .section-header a { font-size: 12px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .section-header a:hover { color: var(--accent); }
+
+    /* ============ PHOTO STRIP ============ */
+    .photos-section { margin: 30px 0; }
+    .photos-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+    }
+    .photo-card {
+        background: var(--white);
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        cursor: pointer;
+    }
+    .photo-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .photo-card .photo-img {
+        height: 100px;
+        overflow: hidden;
+    }
+    .photo-card img {
+        width: 100%; height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    .photo-card:hover img { transform: scale(1.08); }
+    .photo-card .photo-info { padding: 10px 12px; }
+    .photo-card h4 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        line-height: 1.3;
+        margin-bottom: 4px;
+    }
+    .photo-card span {
+        font-size: 14px;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
+
+    /* ============ THREE COLUMNS ============ */
+    .three-col-section {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin: 30px 0;
+    }
+    .col {
+        background: var(--white);
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .col h3 {
+        font-family: Georgia, serif;
+        font-size: 22px;
+        color: var(--dark);
+        font-weight: normal;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--accent);
+    }
+    .article-row {
+        display: flex;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+    .article-row:last-of-type { border-bottom: none; margin-bottom: 8px; padding-bottom: 0; }
+    .article-row img {
+        width: 60px; height: 60px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .article-row .text { flex: 1; }
+    .article-row h4 {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 4px;
+        color: var(--dark);
+    }
+    .article-row h4:hover { color: var(--primary); }
+    .article-row p { font-size: 14px; color: var(--muted); margin-bottom: 4px; line-height: 1.4; }
+    .article-row .meta { font-size: 12px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.3px; }
+
+    /* ============ BOTTOM LINKS ============ */
+    .bottom-links {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin: 30px 0;
+        background: var(--white);
+        border-radius: 8px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .bottom-col h3 {
+        font-family: Georgia, serif;
+        font-size: 19px;
+        color: var(--dark);
+        font-weight: normal;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--accent);
+    }
+    .bottom-col ul li {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        font-size: 14px;
+        line-height: 1.4;
+        border-bottom: 1px dotted var(--border);
+    }
+    .bottom-col ul li:last-child { border-bottom: none; }
+    .bottom-col ul li a { color: var(--text); font-weight: 500; }
+    .bottom-col ul li a:hover { color: var(--primary); }
+    .bottom-col .read-more-red {
+        display: inline-block;
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 960px) {
+        .hero-section { grid-template-columns: 1fr; }
+        .photos-grid { grid-template-columns: repeat(3, 1fr); }
+        .three-col-section { grid-template-columns: 1fr 1fr; }
+        .bottom-links { grid-template-columns: 1fr 1fr; }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+        .photos-grid { grid-template-columns: 1fr 1fr; }
+        .three-col-section { grid-template-columns: 1fr; }
+        .bottom-links { grid-template-columns: 1fr; }
+        .footer-grid { grid-template-columns: 1fr; }
+        .header-inner { flex-direction: column; align-items: flex-start; }
+        .header-search input { width: 100%; }
+        .nav-list li a { padding: 10px 12px; font-size: 11px; }
+        .hero-image { height: 220px; }
+        .hero-content h2 { font-size: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<body class="resources-page has-solid-header" data-resource-page="churchblog">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.php" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation bar -->
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item">
+          <a href="../about/index.html">ABOUT US<span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="../about/giving.html">Giving</a>
+            <a href="../about/history.html">History</a>
+            <a href="../about/in-the-news.html">In the News</a>
+            <a href="../about/our-pastor.html">Our Pastor</a>
+            <a href="../about/sabbath-services.html">Sabbath Services</a>
+            <a href="../about/what-sda-believe.html">What SDAs Believe</a>
+            <a href="../about/worship-with-us.html">Worship With Us</a>
+            <a href="../about/potluck.html">Potluck &amp; Fellowship</a>
+            <a href="../about/special-events.html">Special Events</a>
+            <a href="../about/schools.html">Schools &amp; Education</a>
+            <a href="../about/nearby-churches.html">Nearby SDA Churches</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="index.html">RESOURCES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="index.html">All Resources</a>
+            <a href="churchblog.html">Church Blog</a>
+            <a href="bible-study-guides.html">Bible Study Guides</a>
+            <a href="health-guides.html">Health &amp; Wellness</a>
+            <a href="devotional.html">Daily Devotional</a>
+            <a href="downloads.html">Downloads &amp; Forms</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.html">CALENDER</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+           
+            <a href="../ministries/health.html">Health Ministry</a>
+            
+            <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+            
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../giving.html">ONLINE GIVING</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">CONTACT US</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Inline Search -->
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== SLIDE-IN MENU ===== -->
+  <div class="menu-overlay" aria-hidden="true"></div>
+  <nav class="slide-menu" role="navigation" aria-label="Mobile Navigation">
+    <div class="menu-header">
+      <button class="menu-close-btn" aria-label="Close Menu">&times;</button>
+    </div>
+    <div class="menu-search">
+      <form action="../search.html" method="get">
+        <input type="text" name="s" placeholder="Search..." aria-label="Search">
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+    </div>
+    <div class="menu-giving">
+      <a href="../giving.html" class="giving-pill">❤️ Giving</a>
+    </div>
+    <div class="menu-nav">
+      <div class="menu-nav-item">
+        <div class="menu-nav-link">
+          <a href="../about/index.html" style="color:inherit;text-decoration:none;flex:1;">About Us</a>
+          <button class="menu-chevron" aria-label="Expand About Us submenu">▼</button>
+        </div>
+        <div class="menu-submenu">
+          <a href="../about/giving.html">Giving</a>
+          <a href="../about/history.html">History</a>
+          <a href="../about/in-the-news.html">In the News</a>
+          <a href="../about/our-pastor.html">Our Pastor</a>
+          <a href="../about/sabbath-services.html">Sabbath Services</a>
+          <a href="../about/what-sda-believe.html">What SDAs Believe</a>
+          <a href="../about/worship-with-us.html">Worship With Us</a>
+          <a href="../about/potluck.html">Potluck &amp; Fellowship</a>
+          <a href="../about/special-events.html">Special Events</a>
+          <a href="../about/schools.html">Schools &amp; Education</a>
+          <a href="../about/nearby-churches.html">Nearby SDA Churches</a>
+        </div>
+      </div>
+      <div class="menu-nav-item">
+        <a href="index.html" class="menu-nav-link">All Resources</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="churchblog.html" class="menu-nav-link">Church Blog</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="bible-study-guides.html" class="menu-nav-link">Bible Study Guides</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="devotional.html" class="menu-nav-link">Daily Devotional</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../article/index.html" class="menu-nav-link">Church Articles</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../events.html" class="menu-nav-link">Calendar</a>
+      </div>
+      <div class="menu-nav-item">
+        <div class="menu-nav-link">
+          <a href="../ministries/index.html" style="color:inherit;text-decoration:none;flex:1;">Ministries</a>
+          <button class="menu-chevron" aria-label="Expand Ministries submenu">▼</button>
+        </div>
+        <div class="menu-submenu">
+          
+          <a href="../ministries/health.html">Health Ministry</a>
+          
+          <a href="../ministries/new-zion.html">New Zion</a>
+          <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+          <a href="../ministries/first-fruits.html">First Fruits</a>
+a>
+        </div>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../giving.html" class="menu-nav-link">Online Giving</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../contact.html" class="menu-nav-link">Contact Us</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../announcements.html" class="menu-nav-link">Announcements</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../livestream.html" class="menu-nav-link">Livestream</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../bulletin.html" class="menu-nav-link">Bulletin</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../food.html" class="menu-nav-link">Food Assistance</a>
+      </div>
+    </div>
+    <div class="menu-footer">
+      <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+<div class="container">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero-section">
+        <div class="hero-main">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=900&h=500&fit=crop" alt="KSU SDA Church congregation">
+                <span class="hero-tag">Featured News</span>
+            </div>
+            <div class="hero-content">
+                <h2><a href="#">KSU SDA Church Welcomes New Members After Powerful Week of Prayer</a></h2>
+                <p>The Holy Spirit moved mightily as students, staff, and community members gathered for ten days of prayer, fasting, and revival. Over forty precious souls gave their lives to Christ this Sabbath.</p>
+                <a href="#" class="btn-read-more">Read Full Story &rarr;</a>
+            </div>
+        </div>
+        <aside class="hero-sidebar">
+            <div class="sidebar-heading">Latest Updates</div>
+            <div class="sidebar-article">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=130&h=130&fit=crop" alt="Bible study">
+                <div>
+                    <h4><a href="#">Sabbath School Lesson: The Book of Isaiah</a></h4>
+                    <p>Join us this Sabbath as we study the prophecies of hope.</p>
+                </div>
+            </div>
+            <div class="sidebar-article">
+                <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=130&h=130&fit=crop" alt="Prayer">
+                <div>
+                    <h4><a href="#">Wednesday Prayer Meeting: 6:30 PM</a></h4>
+                    <p>Mid-week Vespers all are welcome!</p>
+                </div>
+            </div>
+            <div class="sidebar-article">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=130&h=130&fit=crop" alt="EGW">
+                <div>
+                    <h4><a href="#">EGW Reading: Steps to Christ</a></h4>
+                    <p>Chapter 7 - The Test of Discipleship.</p>
+                </div>
+            </div>
+            <div class="sidebar-article">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=130&h=130&fit=crop" alt="Adventist Youth">
+                <div>
+                    <h4><a href="#">Ministries Bible Study</a></h4>
+                    <p>Every Sunday at 2 PM &mdash; all students welcome!</p>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <!-- ============ PHOTO STRIP ============ -->
+    <section class="photos-section">
+        <div class="section-header">
+            <h3>KSUSDA FAMILIES</h3>
+            <a href="#">View All Families &rarr;</a>
+        </div>
+        <div class="photos-grid">
+            <div class="photo-card">
+                <div class="photo-img"><img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=300&h=200&fit=crop" alt="Sabbath worship"></div>
+                <div class="photo-info"><h4>Christ Abiders</h4><span>See More</span></div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-img"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=200&fit=crop" alt="Bible study"></div>
+                <div class="photo-info"><h4>Amazing Grace</h4><span>See More</span></div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-img"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=300&h=200&fit=crop" alt="Nature"></div>
+                <div class="photo-info"><h4>Happiness</h4><span>See More</span></div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-img"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=300&h=200&fit=crop" alt="Fellowship"></div>
+                <div class="photo-info"><h4>Bethelehem</h4><span>See More</span></div>
+            </div>
+            <div class="photo-card">
+                <div class="photo-img"><img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=300&h=200&fit=crop" alt="Church"></div>
+                <div class="photo-info"><h4>ETH</h4><span>See More</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ THREE COLUMNS ============ -->
+    <section class="three-col-section">
+        <div class="col">
+            <h3>Bible Study Groups</h3>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=120&h=120&fit=crop" alt="Steps to Christ">
+                <div class="text">
+                    <h4><a href="#">First Year Bible Study</a></h4>
+                    <p>Read the beloved devotional that has led millions to Jesus.</p>
+                    <span class="meta">Join Group</span>
+                </div>
+            </div>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=120&h=120&fit=crop" alt="Desire of Ages">
+                <div class="text">
+                    <h4><a href="#">Second Year Bible Study</a></h4>
+                    <p>A beautiful retelling of the life of Christ.</p>
+                    <span class="meta">Join Group</span>
+                </div>
+            </div>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=120&h=120&fit=crop" alt="Prophets and Kings">
+                <div class="text">
+                    <h4><a href="#">Third Year Bible Study</a></h4>
+                    <p>Insight into the prophetic books of the Old Testament.</p>
+                    <span class="meta">Join Group</span>
+                </div>
+            </div>
+            <div class="article-row" style="justify-content: flex-end; border:none;">
+                <a href="#" class="btn-read-more">All Study Groups &rarr;</a>
+            </div>
+        </div>
+
+        <div class="col">
+            <h3>Bible Study &amp; Lessons</h3>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=120&h=120&fit=crop" alt="Sabbath">
+                <div class="text">
+                    <h4><a href="#">The Sabbath &mdash; A Gift from Eden</a></h4>
+                    <p>Discover the biblical foundation of the seventh-day Sabbath.</p>
+                    <span class="meta">Sabbath School</span>
+                </div>
+            </div>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=120&h=120&fit=crop" alt="Daniel 2">
+                <div class="text">
+                    <h4><a href="#">Daniel 2 &mdash; The Image and the Stone</a></h4>
+                    <p>A verse-by-verse study of Nebuchadnezzar's dream.</p>
+                    <span class="meta">Prophecy Class</span>
+                </div>
+            </div>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=120&h=120&fit=crop" alt="Beatitudes">
+                <div class="text">
+                    <h4><a href="#">The Beatitudes &mdash; Sermon on the Mount</a></h4>
+                    <p>Jesus' teaching and its daily application for students.</p>
+                    <span class="meta">Mid-Week Study</span>
+                </div>
+            </div>
+            <div class="article-row" style="justify-content: flex-end; border:none;">
+                <a href="#" class="btn-read-more">All Lessons &rarr;</a>
+            </div>
+        </div>
+
+        <div class="col">
+            <h3>Church News</h3>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=120&h=120&fit=crop" alt="AWR">
+                <div class="text">
+                    <h4><a href="#">Adventist World Radio Expands Broadcast Reach</a></h4>
+                    <p>New stations bring the gospel to remote regions.</p>
+                    <span class="meta">Global News</span>
+                </div>
+            </div>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=120&h=120&fit=crop" alt="Youth Day">
+                <div class="text">
+                    <h4><a href="#">Global Youth Day Inspires KSU Students</a></h4>
+                    <p>Young Adventists serve their community in acts of kindness.</p>
+                    <span class="meta">Youth Ministry</span>
+                </div>
+            </div>
+            <div class="article-row">
+                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=120&h=120&fit=crop" alt="Health Center">
+                <div class="text">
+                    <h4><a href="#">New Adventist Health Center Opens</a></h4>
+                    <p>Providing whole-person care in the name of Christ.</p>
+                    <span class="meta">Health Ministry</span>
+                </div>
+            </div>
+            <div class="article-row" style="justify-content: flex-end; border:none;">
+                <a href="#" class="btn-read-more">All News &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOTTOM LINKS ============ -->
+    <section class="bottom-links">
+        <div class="bottom-col">
+            <h3>Sabbath School</h3>
+            <ul>
+                <li><a href="#">Adult Lesson: The Book of Isaiah</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Beginner Lesson: God Made the World</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Memory Verses for the Week</a><br><span class="read-more-red">Read more</span></li>
+            </ul>
+        </div>
+        <div class="bottom-col">
+            <h3>Devotionals</h3>
+            <ul>
+                <li><a href="#">Morning Watch: A Moment with God</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Evening Devotion: Rest in His Promise</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Daily Bread: Strength for Today</a><br><span class="read-more-red">Read more</span></li>
+            </ul>
+        </div>
+        <div class="bottom-col">
+            <h3>Health &amp; Temperance</h3>
+            <ul>
+                <li><a href="#">The Eight Laws of Health</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Plant-Based Living: A Biblical Approach</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Rest and Trust: The Sabbath Blessing</a><br><span class="read-more-red">Read more</span></li>
+            </ul>
+        </div>
+        <div class="bottom-col">
+            <h3>Ministries</h3>
+            <ul>
+                <li><a href="#">Adventist Youth Ministries</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Community Services &amp; Outreach</a><br><span class="read-more-red">Read more</span></li>
+                <li><a href="#">Music &amp; Worship Ministry</a><br><span class="read-more-red">Read more</span></li>
+            </ul>
+        </div>
+    </section>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>KISII UNIVERSITY SEVENTH-DAY ADVENTIST</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank" rel="noopener">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254791234567">+254 79 123 4567</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" role="alert">
+    <div class="cookie-inner">
+      <p>This site uses cookies to provide you with the best web experience.</p>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/resources-nav.js"></script>
+  <script src="../js/resources-blog.js"></script>
+</body>
+</html>
+

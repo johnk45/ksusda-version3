@@ -177,26 +177,26 @@
     .btn-primary {
       background: var(--teal);
       color: white;
-      padding: 0.75rem 2.4rem;
+      padding: 10px 25px;
       text-decoration: none;
       font-weight: 600;
       transition: var(--transition);
       display: inline-block;
       border: none;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
     .btn-primary:hover { 
       background: var(--teal-dark); 
       transform: translateY(-3px); 
-      box-shadow: 0 12px 30px rgba(0,107,117,0.4);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
       color: #fff;
     }
     .btn-outline {
       background: transparent;
       border: 2px solid rgba(255,255,255,0.6);
       color: white;
-      padding: 0.75rem 2.4rem;
+      padding: 9px 38px;
       text-decoration: none;
       font-weight: 600;
       transition: var(--transition);
@@ -212,7 +212,7 @@
 
     /* ==================== QUICK LINKS ==================== */
     .quick-links {
-      background: var(--cream);
+      background: #ffffff;
       padding: 2.5rem 1.5rem;
       border-bottom: 1px solid var(--border-light);
     }
@@ -225,7 +225,7 @@
     }
     .quick-link {
       background: var(--teal);
-      padding: 1.2rem 0.8rem;
+      padding: 9px 30px;
       text-align: center;
       border: 1px solid var(--border-light);
       transition: var(--transition);
@@ -236,7 +236,6 @@
       flex-direction: column;
       align-items: center;
       gap: 0.4rem;
-      border-radius: 12px;
       position: relative;
       overflow: hidden;
     }
@@ -257,7 +256,7 @@
     .quick-link:hover {
       box-shadow: var(--shadow-hover);
       transform: translateY(-5px);
-      color: #EBE3D5;
+      color: #111111;
     }
     .quick-link i { font-size: 1.8rem; color: #fff; display: block; }
     .quick-link span { font-size: 0.9rem; font-weight: 600; }
@@ -302,7 +301,7 @@
     .search-box input:focus {
       border-color: var(--teal);
       outline: none;
-      box-shadow: 0 0 0 4px rgba(0,107,117,0.1);
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.08);
     }
     .filter-group {
       display: flex;
@@ -324,12 +323,12 @@
       color: var(--white);
       border-color: var(--teal);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,107,117,0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
 
     /* ==================== SECTION HEADERS ==================== */
     .section-padding {
-      padding: 4rem 1.5rem;
+      padding: 2rem 1.5rem;
     }
     .section-header {
       text-align: center;
@@ -338,7 +337,7 @@
     }
     .section-header .badge {
       display: inline-block;
-      background: var(--teal-pale);
+      background: white;
       color: var(--teal-dark);
       padding: 0.4rem 1.4rem;
       border-radius: 60px;
@@ -359,7 +358,7 @@
       border-radius: 4px;
     }
 
-    /* ==================== REDESIGNED LEADERSHIP CARDS ==================== */
+    /* ====================LEADERSHIP CARDS ==================== */
     .leaders-showcase {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -372,18 +371,18 @@
       border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 10px 24px rgba(0,0,0,0.04);
-      border: 1px solid rgba(0,107,117,0.08);
+      border: 1px solid rgba(0,0,0,0.08);
       transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
       position: relative;
       display: flex;
       flex-direction: column;
       min-height: 100%;
-      group: leader;
+      
     }
     .leader-profile-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 18px 42px rgba(0,0,0,0.08);
-      border-color: rgba(0,107,117,0.18);
+      border-color: rgba(0,0,0,0.18);
     }
     .leader-profile-card::before {
       content: '';
@@ -392,14 +391,14 @@
       left: 0;
       right: 0;
       height: 4px;
-      background: linear-gradient(90deg, var(--teal), var(--teal-light), rgba(0,107,117,0.2));
+      background: linear-gradient(90deg, var(--teal), var(--teal-light), rgba(0,0,0,0.2));
       opacity: 0.9;
     }
     .leader-photo-wrap {
       position: relative;
       padding: 1.5rem 1rem 0;
       text-align: center;
-      background: linear-gradient(180deg, rgba(225,240,240,0.7) 0%, rgba(255,255,255,0.92) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.04) 0%, rgba(255,255,255,0.92) 100%);
     }
     .leader-photo {
       width: 118px;
@@ -407,14 +406,14 @@
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--white);
-      box-shadow: 0 10px 24px rgba(0,107,117,0.12);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
       transition: transform 0.45s ease, box-shadow 0.45s ease;
       position: relative;
       z-index: 2;
     }
     .leader-profile-card:hover .leader-photo {
       transform: scale(1.04);
-      box-shadow: 0 14px 28px rgba(0,107,117,0.18);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.12);
     }
     .leader-badge {
       position: absolute;
@@ -429,7 +428,7 @@
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,107,117,0.18);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
       white-space: nowrap;
       z-index: 3;
     }
@@ -467,8 +466,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: rgba(225,240,240,0.75);
-      border: 1px solid rgba(0,107,117,0.08);
+      background: rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.08);
       padding: 0.28rem 0.8rem;
       border-radius: 30px;
       font-size: 0.72rem;
@@ -500,7 +499,7 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(0,0,0,0.12);
     }
-    .leader-contact-btn.whatsapp { background: #25D366; color: white; }
+    .leader-contact-btn.whatsapp { background: #222222; color: white; }
     .leader-contact-btn.call { background: var(--teal); color: white; }
     .leader-contact-btn.email { background: var(--taupe); color: white; }
     .leader-profile-btn {
@@ -523,104 +522,9 @@
     }
     .leader-profile-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0,107,117,0.22);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.16);
       opacity: 0.96;
     }
-
-    /* ==================== DEPARTMENT CARDS ==================== */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .dept-card {
-      background: rgba(255,255,255,0.95);
-      padding: 1.4rem 1rem;
-      text-align: left;
-      transition: var(--transition);
-      border: 1px solid rgba(0,107,117,0.08);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.03);
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-    }
-    .dept-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--teal), var(--teal-light));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.5s ease;
-    }
-    .dept-card:hover::before {
-      transform: scaleX(1);
-    }
-    .dept-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 30px rgba(0,0,0,0.06);
-      border-color: rgba(0,107,117,0.16);
-    }
-    .dept-icon { 
-      font-size: 2rem; 
-      color: rgb(6, 168, 168);
-      margin-bottom: 0.7rem; 
-      display: inline-block;
-      transition: transform 0.4s ease;
-    }
-    .dept-card:hover .dept-icon {
-      transform: scale(1.08) rotate(-4deg);
-    }
-    .dept-card h3 { 
-      font-size: 1.55rem; 
-      color: var(--text-dark); 
-      margin-bottom: 0.2rem;
-      line-height: 1.2;
-    }
-    .dept-card .dept-leader { 
-      font-size: 0.96rem; 
-      color: var(--teal); 
-      font-weight: 700; 
-      margin-bottom: 0.35rem;
-      letter-spacing: 0.02em;
-    }
-    .dept-card .dept-desc { 
-      font-size: 0.82rem; 
-      color: var(--text-muted); 
-      line-height: 1.6;
-    }
-
-    /* ==================== DEACON CARDS ==================== */
-    .deacon-card {
-      background: rgba(255,255,255,0.9);
-      border-radius: 16px;
-      padding: 0.9rem 1rem;
-      transition: var(--transition);
-      border-left: 4px solid var(--teal);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.03);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .deacon-card:hover {
-      transform: translateX(4px);
-      background: rgba(249,245,240,0.95);
-      border-left-color: var(--teal-light);
-      box-shadow: 0 10px 22px rgba(0,0,0,0.05);
-    }
-    .deacon-card .deacon-info { flex: 1; }
-    .deacon-card .deacon-name { font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
-    .deacon-card .deacon-pos { color: var(--teal); font-weight: 700; font-size: 0.76rem; letter-spacing: 0.03em; text-transform: uppercase; }
-    .deacon-card .deacon-duties { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
-    .deacon-card .deacon-icon { color: var(--teal); opacity: 0.45; font-size: 1rem; transition: opacity 0.3s; }
-    .deacon-card:hover .deacon-icon { opacity: 0.8; }
 
     /* ==================== OFFICER CARDS ==================== */
     .officer-card {
@@ -628,14 +532,14 @@
       border-radius: 18px;
       padding: 1rem 1.1rem;
       box-shadow: 0 8px 18px rgba(0,0,0,0.03);
-      border: 1px solid rgba(0,107,117,0.08);
+      border: 1px solid rgba(0,0,0,0.08);
       transition: var(--transition);
       display: flex;
       align-items: center;
       gap: 0.9rem;
     }
     .officer-card:hover {
-      border-color: rgba(0,107,117,0.2);
+      border-color: rgba(0,0,0,0.2);
       box-shadow: 0 12px 24px rgba(0,0,0,0.06);
       transform: translateY(-3px);
     }
@@ -670,151 +574,6 @@
       box-shadow: 0 16px 40px rgba(0,107,117,0.35);
     }
     .stat-number { font-size: 2.6rem; font-weight: 800; font-family: var(--font-heading); }
-
-    /* ==================== PRAYER BANNER ==================== */
-    /* ==================== TREE ==================== */
-    .tree-container {
-      background: var(--cream);
-      border-radius: 24px;
-      padding: 2rem;
-      border: 1px solid var(--border-light);
-      max-width: 900px;
-
-      margin: 0 auto;
-    }
-    .tree-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1.2rem;
-      background: var(--white);
-      border-radius: 14px;
-      cursor: pointer;
-      transition: var(--transition);
-      border: 1px solid var(--border-light);
-      margin-bottom: 0.3rem;
-    }
-    .tree-header:hover { 
-      background: var(--teal-pale); 
-      border-color: var(--teal);
-      transform: translateX(4px);
-    }
-    .tree-icon { 
-      color: var(--teal); 
-      transition: transform 0.3s ease;
-      font-size: 0.85rem;
-    }
-    .tree-icon.expanded { transform: rotate(90deg); }
-    .tree-children {
-      margin-left: 2rem;
-      padding-left: 1rem;
-      border-left: 2px solid var(--teal);
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease;
-    }
-    .tree-children.open { max-height: 1200px; }
-    .tree-leaf {
-      padding: 0.6rem 1rem;
-      margin: 0.3rem 0;
-      background: var(--white);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1px solid var(--border-light);
-      font-size: 0.9rem;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-    .tree-leaf:hover {
-      transform: translateX(6px);
-      border-color: var(--teal-light);
-    }
-
-    /* ==================== DOCUMENTS ==================== */
-    .doc-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: var(--transition);
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow);
-    }
-    .doc-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--teal-light);
-    }
-    .file-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 12px;
-      border-radius: 20px;
-      font-size: 0.91rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .file-pdf { background: #dc2626; color: white; }
-    .file-word { background: #2563eb; color: white; }
-    .doc-tab-btn {
-      padding: 0.55rem 1.5rem;
-      border-radius: 50px;
-      border: 1px solid var(--border-light);
-      background: var(--white);
-      cursor: pointer;
-      transition: var(--transition);
-      font-weight: 500;
-      font-size: 0.85rem;
-    }
-    .doc-tab-btn.active, .doc-tab-btn:hover {
-      background: var(--teal);
-      color: var(--white);
-      border-color: var(--teal);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,107,117,0.2);
-    }
-
-    /* ==================== CONTACT ==================== */
-    .contact-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      background: #fff;
-    
-      overflow: hidden;
-      display: flex;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-hover);
-      border: 1px solid var(--border-light);
-    }
-    .contact-info {
-      background: linear-gradient(145deg, var(--teal), var(--teal-dark));
-      padding: 2.5rem;
-      flex: 1 1 35%;
-      color: white;
-    }
-    .contact-info h3 { color: white; font-size: 1.8rem; }
-    .contact-info i { margin-right: 0.5rem; color: var(--cream); }
-    .contact-form {
-      padding: 2.5rem;
-      flex: 1 1 55%;
-      background: var(--white);
-    }
-    .contact-form input, .contact-form textarea {
-      width: 100%;
-      padding: 0.85rem 1.2rem;
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      font-family: var(--font-body);
-      transition: var(--transition);
-      margin-bottom: 1rem;
-      font-size: 1rem;
-    }
-    .contact-form input:focus, .contact-form textarea:focus {
-      border-color: var(--teal);
-      outline: none;
-      box-shadow: 0 0 0 4px rgba(0,107,117,0.08);
-    }
 
     /* ==================== MODAL ==================== */
     .modal-overlay {
@@ -881,14 +640,10 @@
     @media (max-width: 768px) {
       .quick-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-content h1 { font-size: 2.2rem; }
-      .grid-3 { grid-template-columns: 1fr; }
       .leaders-showcase { grid-template-columns: 1fr; }
       .desktop-nav { display: none; }
       .hamburger-btn { display: block; }
-      .contact-wrap { flex-direction: column; }
-      .contact-info, .contact-form { flex: 1 1 100%; }
       .section-header h2 { font-size: 2rem; }
-      .tree-children { margin-left: 0.5rem; }
       .leader-photo { width: 130px; height: 130px; }
       .hero { min-height: 70vh; }
     }
@@ -900,7 +655,244 @@
       .section-padding { padding: 3rem 1rem; }
       .leader-photo { width: 120px; height: 120px; }
       .leader-card-content { padding: 1.5rem 1rem 1.2rem; }
-      .dept-card { padding: 1.2rem 0.8rem; }
+    }
+
+    /* Warm editorial treatment inspired by the leadership reference */
+    :root {
+      --teal: #111111;
+      --teal-dark: #000000;
+      --teal-darker: #111111;
+      --teal-light: #444444;
+      --teal-pale: #ffffff;
+      --cream: #ffffff;
+      --warm-beige: #f5f5f5;
+      --charcoal: #111111;
+      --taupe: #444444;
+      --text-dark: #111111;
+      --text-body: #222222;
+      --text-muted: #555555;
+      --border-light: #dddddd;
+      --shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.12);
+      --radius: 3px;
+      --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+    body { background: #ffffff; color: var(--text-body); }
+    .hero {
+      min-height: 480px;
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 3rem;
+      background: #fff;
+      text-align: left;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      background: none;
+    }
+    .hero::after { display: none; }
+    .hero-content {
+      width: 100%;
+      max-width: 1050px;
+      display: grid;
+      grid-template-columns: minmax(250px, .9fr) minmax(300px, 1.1fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      color: var(--text-dark);
+    }
+    .hero-portrait {
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-portrait::before {
+      content: '';
+      position: absolute;
+      width: min(78%, 310px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #eeeeee;
+    }
+    .hero-portrait img {
+      position: relative;
+      z-index: 1;
+      width: min(82%, 320px);
+      height: 320px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      filter: brightness(1.04) saturate(.88);
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-content .hero-eyebrow {
+      margin: 0 0 .8rem;
+      color: var(--teal-dark);
+      font: 700 .72rem/1.3 var(--font-body);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      animation: none;
+      opacity: 1;
+    }
+    .hero-content h1 {
+      color: var(--text-dark);
+      font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+      line-height: 1.02;
+      animation: none;
+      opacity: 1;
+    }
+    .hero-content h1 span { color: var(--teal-dark); }
+    .hero-copy > p:not(.hero-eyebrow) {
+      max-width: 490px;
+      margin-top: 1.1rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      animation: none;
+      opacity: 1;
+    }
+    .hero .btn-group { justify-content: flex-start; animation: none; opacity: 1; }
+    .hero .btn-primary {
+      background: var(--teal);
+      color: white;
+      border-radius: 2px;
+    }
+    .hero .btn-outline {
+      color: var(--teal-dark);
+      border: 1px solid var(--teal);
+      border-radius: 2px;
+    }
+    .hero .btn-outline:hover { background: var(--teal); color: white; }
+    .quick-links { background: #ffffff; border-color: var(--border-light); }
+    .quick-link {
+      padding: 1.1rem;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      box-shadow: none;
+    }
+    .quick-link i, .quick-link svg { color: var(--teal); }
+    .quick-link:hover { color: var(--teal-dark); box-shadow: var(--shadow); }
+    .search-section { background: #ffffff !important; }
+    .section-padding { padding: 4.5rem 1.5rem; background: #ffffff !important; }
+    .section-header .badge {
+      background: #ffffff;
+      color: var(--teal-dark);
+      border-radius: 2px;
+      border: 1px solid var(--border-light);
+    }
+    .section-header h2 { font-size: clamp(2.2rem, 3.5vw, 3rem); }
+    .section-header .underline {
+      width: 52px;
+      height: 2px;
+      background: #111111;
+      border-radius: 0;
+    }
+    .leaders-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1100px;
+      gap: 1.25rem;
+    }
+    .leader-profile-card {
+      display: grid;
+      grid-template-columns: minmax(120px, .78fr) minmax(0, 1.4fr);
+      align-items: stretch;
+      min-height: 270px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      box-shadow: 0 5px 15px rgba(48, 41, 28, .06);
+    }
+    .leader-profile-card::before { display: none; }
+    .leader-profile-card:hover {
+      transform: translateY(-4px);
+      border-color: #aaaaaa;
+      box-shadow: var(--shadow-hover);
+    }
+    .leader-photo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 1rem;
+      background: radial-gradient(circle at 50% 45%, #eeeeee 0 42%, #ffffff 42.5%);
+    }
+    .leader-photo {
+      width: min(100%, 158px);
+      height: 180px;
+      border: 0;
+      border-radius: 50%;
+      box-shadow: none;
+      filter: saturate(.82);
+    }
+    .leader-profile-card:hover .leader-photo { box-shadow: none; }
+    .leader-badge {
+      bottom: 1.05rem;
+      padding: .3rem .55rem;
+      color: #fff;
+      background: var(--teal-dark);
+      border-radius: 2px;
+      font-size: .6rem;
+    }
+    .leader-card-content { padding: 1.4rem 1.25rem; }
+    .leader-card-content .leader-name { font-size: 1.45rem; line-height: 1.05; }
+    .leader-card-content .leader-role { color: var(--teal-dark); font-size: .68rem; }
+    .leader-card-content .leader-bio-text { font-size: .78rem; }
+    .leader-focus-tag {
+      background: #f5f5f5;
+      border-color: #dddddd;
+      border-radius: 2px;
+      color: var(--teal-dark);
+    }
+    .leader-contact-btn { border-radius: 2px; }
+    .leader-contact-btn.whatsapp { background: #222222; }
+    .leader-contact-btn.call { background: #000000; }
+    .leader-contact-btn.email { background: #555555; }
+    .leader-profile-btn {
+      background: var(--text-dark);
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .leader-profile-btn:hover { background: var(--teal-dark); }
+    .officer-card {
+      background: #fff;
+      border-color: var(--border-light);
+      border-radius: 2px;
+      box-shadow: 0 5px 15px rgba(48, 41, 28, .05);
+    }
+    .stat-card { background: linear-gradient(145deg, #222222, #000000); border-radius: 2px; }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+    }
+    .modal-header { background: linear-gradient(145deg, #222222, #000000); }
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        margin: 1rem;
+        padding: 2rem 1.25rem;
+      }
+      .hero::before { background: none; }
+      .hero-content { grid-template-columns: 1fr; gap: 1rem; }
+      .hero-portrait { min-height: 230px; }
+      .hero-portrait img { width: 245px; height: 245px; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p:not(.hero-eyebrow) { margin-left: auto; margin-right: auto; }
+      .hero .btn-group { justify-content: center; }
+      .leaders-showcase { grid-template-columns: 1fr; max-width: 600px; }
+      .section-padding > div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media (max-width: 480px) {
+      .section-padding { padding: 3.5rem 1rem; }
+      .leader-profile-card { grid-template-columns: minmax(95px, .7fr) minmax(0, 1.3fr); }
+      .leader-photo-wrap { padding: .65rem; }
+      .leader-photo { height: 140px; }
+      .leader-card-content { padding: 1rem .85rem; }
+      .leader-card-content .leader-name { font-size: 1.2rem; }
+      .leader-contact-btn { padding: .4rem .55rem; }
     }
   </style>
 </head>
@@ -987,26 +979,56 @@
     </div>
   </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <h1>Meet the dedicated leaders serving the Kisii University SDA Church through spiritual guidance, ministry, and service.</h1>
-    <div class="btn-group">
-      <a href="#leadership-directory" class="btn-primary"><i class="fas fa-users"></i> Meet Our Leaders</a>
-      <a href="#documents" class="btn-outline"><i class="fas fa-folder-open"></i> Documents</a>
+
+
+ <!-- ===== HERO ===== -->
+  <section class="hero hero-page" role="banner">
+    <div class="hero-content">
+      <div class="hero-portrait">
+        <img src="images/leaders/pastor.jpeg" alt="Pastor Clifford Ratemo">
+      </div>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Kisii University SDA Church · Leadership</p>
+        <h1 class="hero-title">Meet the people who serve our church</h1>
+        <p>Get to know the pastors, elders, and ministry leaders guiding our campus community with faith and care.</p>
+        <div class="btn-group">
+          <a href="#leadership-directory" class="btn-primary">
+            <i class="fas fa-users" aria-hidden="true"></i> Meet Our Leaders
+          </a>
+          <a href="pdfs/KSUSDA CHURCH LEADERS 2026.docx" class="btn-outline" target="_blank" rel="noopener">
+            <i class="fas fa-list" aria-hidden="true"></i> View Leadership List
+          </a>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+<!-- QUICK LINKS --> 
+<section class="quick-links"> 
+  <div class="quick-grid"> 
+    <a href="#pastors-section" class="quick-link fade-in-scale">
+      <svg class="link-icon" xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span>Pastoral Team</span>
+    </a> 
+
+    <a href="#elders-section" class="quick-link fade-in-scale stagger-1">
+      <svg class="link-icon" xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+      <span>Elders</span>
+    </a> 
+
+  </div> 
 </section>
 
-<!-- QUICK LINKS -->
-<section class="quick-links">
-  <div class="quick-grid">
-    <a href="#pastors-section" class="quick-link fade-in-scale"><i class="fas fa-praying-hands"></i><span>Pastoral Team</span></a>
-    <a href="#elders-section" class="quick-link fade-in-scale stagger-1"><i class="fas fa-star"></i><span>Elders</span></a>
-    <a href="#departments-section" class="quick-link fade-in-scale stagger-2"><i class="fas fa-chalkboard-user"></i><span>Departments</span></a>
-    <a href="#deacons-section" class="quick-link fade-in-scale stagger-3"><i class="fas fa-hands-helping"></i><span>Deacons</span></a>
-  </div>
-</section>
 
 <!-- SEARCH & FILTER -->
 <section id="leadership-directory" class="search-section" style="background:#eaf4f3;">
@@ -1019,7 +1041,6 @@
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="pastors">Pastors</button>
       <button class="filter-btn" data-filter="elders">Elders</button>
-      <button class="filter-btn" data-filter="departments">Departments</button>
     </div>
   </div>
 </section>
@@ -1061,96 +1082,6 @@
     <div class="underline"></div>
   </div>
   <div class="leaders-showcase" id="elders-cards"></div>
-</section>
-
-<!-- DEPARTMENTS -->
-<section id="departments-section" class="section-padding" style="background: var(--cream);">
-  <div class="section-header fade-in-up">
-    <span class="badge"><i class="fas fa-chalkboard-user"></i> Ministry Areas</span>
-    <h2>Departmental Ministries</h2>
-    <div class="underline"></div>
-  </div>
-  <div class="grid-3" id="dept-cards"></div>
-</section>
-
-<!-- DEACONS & DEACONESSES -->
-<section id="deacons-section" class="section-padding" style="background: #eef3eb;">
-  <div class="section-header fade-in-up">
-    <span class="badge"><i class="fas fa-hands-helping"></i> Service Corps</span>
-    <h2>Deacons & Deaconesses</h2>
-    <div class="underline"></div>
-  </div>
-  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
-    <div style="background:var(--white);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border-light);box-shadow:var(--shadow);" class="fade-in-left">
-      <h3 style="color:var(--teal);font-family:var(--font-heading);border-bottom:2px solid var(--border-light);padding-bottom:0.75rem;margin-bottom:1rem;"><i class="fas fa-tools"></i> Deacons Corps</h3>
-      <div id="deacons-list" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
-    </div>
-    <div style="background:var(--white);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border-light);box-shadow:var(--shadow);" class="fade-in-right">
-      <h3 style="color:var(--teal);font-family:var(--font-heading);border-bottom:2px solid var(--border-light);padding-bottom:0.75rem;margin-bottom:1rem;"><i class="fas fa-hands-helping"></i> Deaconesses Corps</h3>
-      <div id="deaconesses-list" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
-    </div>
-  </div>
-</section>
-
-<!-- INTERACTIVE TREE -->
-<section class="section-padding" style="background:#e8eff0;">
-  <div class="section-header fade-in-up">
-    <span class="badge"><i class="fas fa-sitemap"></i> Organization</span>
-    <h2>Leadership Structure</h2>
-    <div class="underline"></div>
-    <p style="color:var(--text-muted);margin-top:0.5rem;">Click to explore the organizational hierarchy</p>
-  </div>
-  <div class="tree-container fade-in-up" id="interactiveTree"></div>
-</section>
-
-<!-- DOCUMENTS -->
-<section id="documents" class="section-padding" style="background:var(--off-white);margin-bottom:2rem;">
-  <div class="section-header fade-in-up">
-    <span class="badge"><i class="fas fa-folder-open"></i> Resources</span>
-    <h2>Documents Repository</h2>
-    <div class="underline"></div>
-  </div>
-  <div style="max-width:1200px;margin:0 auto;">
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin-bottom:2rem;" class="fade-in-up">
-      <button class="doc-tab-btn active" data-doc-cat="all">All</button>
-      <button class="doc-tab-btn" data-doc-cat="governance">Governance</button>
-      <button class="doc-tab-btn" data-doc-cat="ministry">Ministry Reports</button>
-      <button class="doc-tab-btn" data-doc-cat="forms">Forms</button>
-    </div>
-    <div class="grid-3" id="documentsGrid"></div>
-    <div style="background:var(--cream);padding:1.5rem;margin-top:2rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;border:1px solid var(--border-light);" class="fade-in-up">
-      <div style="text-align:center;"><i class="fas fa-file-alt" style="font-size:1.8rem;color:var(--teal);"></i><div style="font-size:2rem;font-weight:700;color:var(--teal-dark);" id="docCount">0</div><small style="color:var(--text-muted);">Documents</small></div>
-      <div style="text-align:center;"><i class="fas fa-download" style="font-size:1.8rem;color:var(--teal);"></i><div style="font-size:2rem;font-weight:700;color:var(--teal-dark);" id="downloadCount">0</div><small style="color:var(--text-muted);">Downloads</small></div>
-    </div>
-  </div>
-</section>
-
-
-
-<!-- CONTACT -->
-<section class="section-padding" style="background:#f0e8dc;">
-  <div class="contact-wrap fade-in-up">
-    <div class="contact-info">
-      <i class="fas fa-church" style="font-size:2.5rem;display:block;margin-bottom:1rem;"></i>
-      <h3>Leadership Office</h3>
-      <p>Kisii University SDA Church, Kisii, Kenya</p>
-      <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;">
-        <p><i class="fas fa-envelope"></i> leadership@kisiiunisda.org</p>
-        <p><i class="fas fa-phone-alt"></i> +254 712 345 678</p>
-        <p><i class="fas fa-clock"></i> Mon-Fri: 9am - 4pm</p>
-      </div>
-    </div>
-    <div class="contact-form">
-      <h4 style="font-family:var(--font-heading);font-size:1.6rem;color:var(--teal-dark);">Connect With Us</h4>
-      <p style="color:var(--text-muted);margin-bottom:1rem;">Need prayer or spiritual guidance? Reach out to our leadership team.</p>
-      <form>
-        <input type="text" placeholder="Your name">
-        <input type="email" placeholder="Email address">
-        <textarea rows="3" placeholder="Message..."></textarea>
-        <button type="button" style="background:var(--teal);color:white;border:none;padding:0.85rem 2.5rem;border-radius:50px;font-weight:600;cursor:pointer;transition:var(--transition);font-size:1rem;">Send Message</button>
-      </form>
-    </div>
-  </div>
 </section>
 
 <!-- MODAL -->
@@ -1202,7 +1133,7 @@
 <script>
   // ==================== DATA ====================
   const pastorsData = [
-    { name: "Pr. Dr. Clifford Ratemo", position: "Pastor", bio: "Pastor Clifford Ratemo holds a Master's Degree in Theology from the University of Eastern Africa, Baraton, Kenya. He is passionate about preaching God's Word, nurturing spiritual growth, and serving the church with Christ-centered leadership.", focus: "Vision casting, theological education", email: "pastor.clifford@kisiiunisda.org", phone: "+254722778179", img: "../images/leaders/pastor.jpeg", whatsapp: "254722778179" },
+    { name: "Pr. Dr. Clifford Ratemo", position: "Pastor", bio: "Pastor Clifford Ratemo holds a Master's Degree in Theology from the University of Eastern Africa, Baraton, Kenya. He is passionate about preaching God's Word, nurturing spiritual growth, and serving the church with Christ-centered leadership.", focus: "Vision casting, theological education", email: "pastor.clifford@kisiiunisda.org", phone: "+254722778179", img: "images/leaders/pastor.jpeg", whatsapp: "254722778179" },
     { name: "Pr. Dr. John Yambo", position: "Associate Pastor", bio: "Master of Arts in Pastoral Counseling. Certified Christian counselor dedicated to holistic ministry.", focus: "Discipleship, pastoral counseling", email: "john.yambo@kisiiunisda.org", phone: "+254711223344", img: "../images/leaders/pastor_john.jpg", whatsapp: "254711223344" },
     { name: "Pr. David Omondi", position: "Assistant Pastor", bio: "Bachelor of Theology. Dynamic youth speaker and mentor for campus ministry.", focus: "Youth & campus ministry", email: "david.omondi@kisiiunisda.org", phone: "+254700990112", img: "../images/leaders/pastor_david.jpg", whatsapp: "254700990112" }
   ];
@@ -1217,41 +1148,6 @@
     { name: "Elder Joel Nyamweya", position: "Elder", bio: "Voice of Prophecy coordinator managing correspondence courses.", focus: "Voice of Prophecy", email: "joel.nyamweya@kisiiunisda.org", phone: "+254748988195", img: "images/leaders/jpel.jpeg", whatsapp: "254748988195" }
   ];
 
-  const departmentsData = [
-    { name: "Development", leader: "Bro. Kennedy Walucho", desc: "Church development and growth initiatives.", icon: "fas fa-chart-line" },
-    { name: "Stewardship", leader: "Bro. Kiuki Andrew", desc: "Financial stewardship and management.", icon: "fas fa-hand-holding-usd" },
-    { name: "Public Address", leader: "Bro. Fredrick Maranga", desc: "Public speaking and communication.", icon: "fas fa-microphone-alt" },
-    { name: "Pianist", leader: "Bro. Phinneas Matwere", desc: "Piano ministry and worship leadership.", icon: "fas fa-music" },
-    { name: "Publishing", leader: "Bro. Kevin Kibet", desc: "Church publication and communication.", icon: "fas fa-book" },
-    { name: "Religious Liberty", leader: "Bro. Orenge Wilfred", desc: "Religious freedom advocacy.", icon: "fas fa-scale-balanced" },
-    { name: "Family Life", leader: "Elder Davis Ong'ombe", desc: "Marriage & family enrichment.", icon: "fas fa-home" },
-    { name: "Education", leader: "Bro. Ouma Vincet", desc: "Church educational initiatives.", icon: "fas fa-graduation-cap" },
-    { name: "Health Ministries", leader: "Bro. Misiani Moffat", desc: "Wellness and health evangelism.", icon: "fas fa-heartbeat" },
-    { name: "Communication", leader: "Bro. Davis Omari", desc: "Media & digital outreach.", icon: "fas fa-bullhorn" },
-    { name: "Music Ministry", leader: "Mary Kemunto", desc: "Worship and choir coordination.", icon: "fas fa-church" },
-    { name: "Personal Ministry", leader: "Bro. Richard Okoth", desc: "Individual spiritual guidance.", icon: "fas fa-user-friends" }
-  ];
-
-  const deaconsData = [
-    { name: "Mamalwa Michael", position: "Head Deacon", duties: "Coordinates maintenance, logistics, member welfare" },
-    { name: "Godwill Mahlon", position: "Deacon", duties: "Ushering & communion setup" },
-    { name: "Slyvester Owaki", position: "Deacon", duties: "Facilities & security" },
-    { name: "Hillstone Rolex", position: "Deacon", duties: "Technical & media support" },
-    { name: "Meshack Jimmy", position: "Deacon", duties: "Facilities & Security" },
-    { name: "George Otieno", position: "Deacon", duties: "Assists with logistics and member support" },
-    { name: "Sabbath Okello", position: "Deacon", duties: "Assists with ushering and communion setup" }
-  ];
-
-  const deaconessesData = [
-    { name: "Violet Jill", position: "Head Deaconess", duties: "Leads women welfare, baptism preparation" },
-    { name: "Ayana Kerubo", position: "Deaconess", duties: "Hospitality & sanctuary care" },
-    { name: "Movinter Obiny", position: "Deaconess", duties: "Visitation & prayer support" },
-    { name: "Faith Rioba", position: "Deaconess", duties: "Women's mentorship" },
-    { name: "Faridah Momanyi", position: "Deaconess", duties: "Community outreach" },
-    { name: "Miriam Maangi", position: "Deaconess", duties: "Assists with hospitality and sanctuary care" },
-    { name: "Dorcas Akinyi", position: "Deaconess", duties: "Assists with visitation and prayer support" }
-  ];
-
   const treasurerData = [
     { name: "Bro. Zifion Ndege", position: "Church Treasurer", email: "zifion.ndege@kisiiunisda.org", phone: "+254712345678", img: "images/leaders/treasurer.jpg" },
     { name: "Sis. Grace Akinyi", position: "Assistant Treasurer", email: "grace.akinyi@kisiiunisda.org", phone: "+254723456789", img: "images/leaders/asst_treasurer.jpg" }
@@ -1262,19 +1158,12 @@
     { name: "Sis. Faridah Momanyi", position: "Assistant Church Clerk", email: "faridah.momanyi@kisiiunisda.org", img: "images/leaders/faridah.jpg" }
   ];
 
-  const documents = [
-    { id: 1, name: "Church Constitution & Bylaws", category: "governance", date: "2024-01-15", size: "1.2 MB", icon: "fas fa-gavel", fileType: "pdf", filePath: "pdfs/constitution.pdf", description: "Official governing document outlining church structure." },
-    { id: 2, name: "KSUSDA Leadership List", category: "governance", date: "2024-02-10", size: "850 KB", icon: "fas fa-book", fileType: "pdf", filePath: "pdfs/KSUSDA CHURCH LEADERS 2026.docx", description: "Comprehensive guide for church elders." },
-    { id: 3, name: "Leadership Directory 2026", category: "forms", date: "2024-03-05", size: "320 KB", icon: "fas fa-file-alt", fileType: "docx", filePath: "pdfs/leadership-directory.docx", description: "Official list of all church leadership positions." },
-    { id: 4, name: "Annual Ministry Report 2025", category: "ministry", date: "2025-01-20", size: "2.4 MB", icon: "fas fa-chart-line", fileType: "docx", filePath: "pdfs/ministry-report.docx", description: "Comprehensive report of all ministry activities." }
-  ];
-
   // ==================== RENDER FUNCTIONS ====================
   function renderPastors() {
     document.getElementById('pastoral-cards').innerHTML = pastorsData.map((p, i) => `
       <div class="leader-profile-card fade-in-up stagger-${(i % 12) + 1}" data-category="pastors">
         <div class="leader-photo-wrap">
-          <img src="${p.img}" class="leader-photo" onerror="this.src='https://ui-avatars.com/api/?name=${p.name.replace(/ /g,'+')}&background=006B75&color=fff&size=160'">
+          <img src="${p.img}" class="leader-photo" alt="${p.name}" onerror="this.src='https://ui-avatars.com/api/?name=${p.name.replace(/ /g,'+')}&background=006B75&color=fff&size=160'">
           <span class="leader-badge">${p.position}</span>
         </div>
         <div class="leader-card-content">
@@ -1297,7 +1186,7 @@
     document.getElementById('elders-cards').innerHTML = eldersData.map((e, i) => `
       <div class="leader-profile-card fade-in-up stagger-${(i % 12) + 1}" data-category="elders">
         <div class="leader-photo-wrap">
-          <img src="${e.img}" class="leader-photo" onerror="this.src='https://ui-avatars.com/api/?name=${e.name.replace(/ /g,'+')}&background=006B75&color=fff&size=160'">
+          <img src="${e.img}" class="leader-photo" alt="${e.name}" onerror="this.src='https://ui-avatars.com/api/?name=${e.name.replace(/ /g,'+')}&background=006B75&color=fff&size=160'">
           <span class="leader-badge">${e.position}</span>
         </div>
         <div class="leader-card-content">
@@ -1312,43 +1201,6 @@
           </div>
           <button class="leader-profile-btn" onclick='openModal(${JSON.stringify(e).replace(/'/g, "&#39;")})'><i class="fas fa-user-circle"></i> View Full Profile</button>
         </div>
-      </div>
-    `).join('');
-  }
-
-  function renderDepartments() {
-    document.getElementById('dept-cards').innerHTML = departmentsData.map((d, i) => `
-      <div class="dept-card fade-in-up stagger-${(i % 12) + 1}" data-category="departments">
-        <i class="${d.icon} dept-icon"></i>
-        <h3>${d.name}</h3>
-        <p class="dept-leader">${d.leader}</p>
-        <p class="dept-desc">${d.desc}</p>
-      </div>
-    `).join('');
-  }
-
-  function renderDeacons() {
-    document.getElementById('deacons-list').innerHTML = deaconsData.map(d => `
-      <div class="deacon-card">
-        <div class="deacon-info">
-          <span class="deacon-name">${d.name}</span> 
-          <span class="deacon-pos">• ${d.position}</span>
-          <div class="deacon-duties"><i class="fas fa-tasks"></i> ${d.duties}</div>
-        </div>
-        <i class="fas fa-tools deacon-icon"></i>
-      </div>
-    `).join('');
-  }
-
-  function renderDeaconesses() {
-    document.getElementById('deaconesses-list').innerHTML = deaconessesData.map(d => `
-      <div class="deacon-card">
-        <div class="deacon-info">
-          <span class="deacon-name">${d.name}</span> 
-          <span class="deacon-pos">• ${d.position}</span>
-          <div class="deacon-duties"><i class="fas fa-heart"></i> ${d.duties}</div>
-        </div>
-        <i class="fas fa-heart deacon-icon"></i>
       </div>
     `).join('');
   }
@@ -1401,95 +1253,6 @@
     `;
   }
 
-  let downloadCount = 0;
-  function renderDocuments(category = 'all') {
-    const grid = document.getElementById('documentsGrid');
-    const filtered = category === 'all' ? documents : documents.filter(d => d.category === category);
-    document.getElementById('docCount').innerText = filtered.length;
-    grid.innerHTML = filtered.map((d, i) => `
-      <div class="doc-card fade-in-up stagger-${(i % 12) + 1}">
-        <div style="display:flex;align-items:flex-start;gap:1rem;">
-          <div style="font-size:2rem;color:var(--teal);"><i class="${d.icon}"></i></div>
-          <div style="flex:1;">
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-              <h3 style="font-weight:700;color:var(--text-dark);font-size:1.7rem;">${d.name}</h3>
-              <span class="file-badge ${d.fileType === 'pdf' ? 'file-pdf' : 'file-word'}"><i class="fas ${d.fileType === 'pdf' ? 'fa-file-pdf' : 'fa-file-word'}"></i> ${d.fileType.toUpperCase()}</span>
-            </div>
-            <p style="color:var(--text-muted);font-size:1rem;margin:0.3rem 0;">${d.description}</p>
-            <div style="display:flex;gap:1rem;font-size:0.85rem;color:var(--text-muted);">
-              <span><i class="far fa-calendar-alt"></i> ${d.date}</span>
-              <span><i class="fas fa-database"></i> ${d.size}</span>
-            </div>
-            <button onclick="downloadDoc('${d.filePath}','${d.name}')" style="margin-top:0.75rem;background:var(--teal);color:white;border:none;padding:0.45rem 1.2rem;border-radius:30px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:var(--transition);"><i class="fas fa-download"></i> Download</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function downloadDoc(path, name) {
-    if (!path) return alert('File not available.');
-    const link = document.createElement('a');
-    link.href = path;
-    link.download = name.replace(/\s/g, '_') + (path.endsWith('.pdf') ? '.pdf' : '.docx');
-    document.body.appendChild(link); link.click(); document.body.removeChild(link);
-    downloadCount++; document.getElementById('downloadCount').innerText = downloadCount;
-  }
-
-  // Tree
-  function buildTree() {
-    document.getElementById('interactiveTree').innerHTML = `
-      <div class="tree-node">
-        <div class="tree-header" onclick="toggleNode(this)">
-          <i class="fas fa-chevron-right tree-icon"></i>
-          <i class="fas fa-church" style="color:var(--teal);"></i>
-          <strong>Senior Leadership</strong>
-        </div>
-        <div class="tree-children">
-          ${pastorsData.map(p => `<div class="tree-leaf"><i class="fas fa-user-circle"></i> ${p.name} - ${p.position}</div>`).join('')}
-        </div>
-      </div>
-      <div class="tree-node">
-        <div class="tree-header" onclick="toggleNode(this)">
-          <i class="fas fa-chevron-right tree-icon"></i>
-          <i class="fas fa-users" style="color:var(--teal);"></i>
-          <strong>Elders Board</strong>
-        </div>
-        <div class="tree-children">
-          ${eldersData.map(e => `<div class="tree-leaf"><i class="fas fa-star"></i> ${e.name} - ${e.position}</div>`).join('')}
-        </div>
-      </div>
-      <div class="tree-node">
-        <div class="tree-header" onclick="toggleNode(this)">
-          <i class="fas fa-chevron-right tree-icon"></i>
-          <i class="fas fa-chalkboard-user" style="color:var(--teal);"></i>
-          <strong>Departments</strong>
-        </div>
-        <div class="tree-children">
-          ${departmentsData.map(d => `<div class="tree-leaf"><i class="${d.icon}"></i> ${d.name} - ${d.leader}</div>`).join('')}
-        </div>
-      </div>
-      <div class="tree-node">
-        <div class="tree-header" onclick="toggleNode(this)">
-          <i class="fas fa-chevron-right tree-icon"></i>
-          <i class="fas fa-hands-helping" style="color:var(--teal);"></i>
-          <strong>Deacon & Deaconess Corps</strong>
-        </div>
-        <div class="tree-children">
-          ${deaconsData.map(d => `<div class="tree-leaf"><i class="fas fa-tools"></i> ${d.position}: ${d.name}</div>`).join('')}
-          ${deaconessesData.map(d => `<div class="tree-leaf"><i class="fas fa-heart"></i> ${d.position}: ${d.name}</div>`).join('')}
-        </div>
-      </div>
-    `;
-  }
-
-  window.toggleNode = function(header) {
-    const icon = header.querySelector('.tree-icon');
-    const children = header.nextElementSibling;
-    children.classList.toggle('open');
-    icon.classList.toggle('expanded');
-  };
-
   // Modal
   function openModal(leader) {
     document.getElementById('modalImage').src = leader.img || 'https://ui-avatars.com/api/?name='+encodeURIComponent(leader.name)+'&background=006B75&color=fff&size=110';
@@ -1514,7 +1277,7 @@
   let currentFilter = 'all';
   function filterAndSearch() {
     const term = searchInput.value.toLowerCase();
-    document.querySelectorAll('#pastoral-cards > div, #elders-cards > div, #dept-cards > div').forEach(card => {
+    document.querySelectorAll('#pastoral-cards > div, #elders-cards > div').forEach(card => {
       const cat = card.getAttribute('data-category');
       const text = card.innerText.toLowerCase();
       card.style.display = (currentFilter === 'all' || cat === currentFilter) && text.includes(term) ? 'block' : 'none';
@@ -1524,22 +1287,6 @@
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => { filterBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; filterAndSearch(); });
   });
-
-  // Document tabs
-  document.querySelectorAll('.doc-tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.doc-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderDocuments(btn.dataset.docCat);
-    });
-  });
-
-  // Stats animation
-  function animateCounter(id, target) {
-    let current = 0;
-    const inc = Math.ceil(target / 40);
-    const timer = setInterval(() => { current += inc; if (current >= target) { document.getElementById(id).innerText = target; clearInterval(timer); } else { document.getElementById(id).innerText = current; } }, 25);
-  }
 
   // ==================== SCROLL ANIMATIONS (Intersection Observer) ====================
   function setupScrollAnimations() {
@@ -1583,18 +1330,8 @@
   // INIT
   renderPastors();
   renderElders();
-  renderDepartments();
-  renderDeacons();
-  renderDeaconesses();
   renderClerks();
   renderTreasurers();
-  renderDocuments('all');
-  buildTree();
-  animateCounter('stat-pastors', pastorsData.length);
-  animateCounter('stat-elders', eldersData.length);
-  animateCounter('stat-dept', departmentsData.length);
-  animateCounter('stat-deacons', deaconsData.length);
-  animateCounter('stat-deaconesses', deaconessesData.length);
   
   // Setup animations after a brief delay to ensure DOM is ready
   setTimeout(() => {

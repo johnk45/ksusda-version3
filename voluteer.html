@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/styles.css">
 
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 
   
 
@@ -23,8 +24,8 @@
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #fff; color: #212121; overflow-x: hidden; }
-    h1, h2, h3, h4, h5 { font-weight: 500; letter-spacing: -0.02em; }
+    body { font-family: "Roboto", Arial, Helvetica, sans-serif; background: #fff; color: #212121; overflow-x: hidden;font-size:1.15rem;line-height:1.55; }
+    h1, h2, h3, h4, h5 { font-weight: 500; letter-spacing: -0.02em;font-family:"Montserrat",Arial,sans-serif;font-weight:700; }
     section { padding: 4.5rem 0; }
     .bg-light-gray { background: #F5F5F5; }
     .bg-charcoal { background: #212121; color: #f5f5f5; }
@@ -51,15 +52,15 @@
     .slider-btn.prev { left: 20px; }
     .slider-btn.next { right: 20px; }
     .slider-indicators { position: absolute; bottom: 30px; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; gap: 14px; }
-    .slider-indicators span { width: 12px; height: 12px; border-radius: 20px; background: rgba(255,255,255,0.4); transition: 0.3s; cursor: pointer; }
-    .slider-indicators span.active { background: #fff; width: 30px; }
+    .slider-indicators button { width: 12px; height: 12px; border: 0; border-radius: 20px; background: rgba(255,255,255,0.4); transition: 0.3s; cursor: pointer; }
+    .slider-indicators button.active { background: #fff; width: 30px; }
 
     /* Ken burns (slow zoom) */
     .ken-burns { animation: kenZoom 16s infinite alternate ease-in-out; }
     @keyframes kenZoom { 0% { transform: scale(1); } 100% { transform: scale(1.12); } }
 
     /* cards */
-    .ministry-card { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,0.04); transition: all 0.3s cubic-bezier(0.2, 0, 0, 1); height: 100%; border: 1px solid #f0f0f0; }
+    .ministry-card { overflow: hidden; background: #fff; box-shadow: 0 6px 22px rgba(0,0,0,0.04); transition: all 0.3s cubic-bezier(0.2, 0, 0, 1); height: 100%; border: 1px solid #f0f0f0; }
     .ministry-card:hover { transform: translateY(-12px); box-shadow: 0 24px 44px rgba(0,0,0,0.08); }
     .ministry-card img { transition: transform 0.5s; width: 100%; height: 200px; object-fit: cover; }
     .ministry-card:hover img { transform: scale(1.08); }
@@ -109,6 +110,268 @@
       section { padding: 3rem 0; }
       .timeline-line { height: 24px; }
       .alt-block img { height: 200px; }
+    }
+
+    :root {
+      --vol-ink: #17212b;
+      --vol-muted: #68727d;
+      --vol-red: #a0183b;
+      --vol-navy: #142131;
+      --vol-soft: #f6f7f8;
+      --vol-line: #e7e9ec;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #fff;
+      color: var(--vol-ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--vol-ink);
+      font-family: var(--font-heading);
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+    section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+    .container { max-width: 1140px; }
+    .bg-light-gray { background: var(--vol-soft); }
+    .bg-charcoal { background: var(--vol-navy) !important; color: #fff; }
+    .text-charcoal { color: var(--vol-red) !important; }
+    .text-medium-gray { color: var(--vol-muted) !important; }
+
+    .site-header.header-solid,
+    .site-header.scrolled {
+      position: relative;
+      background: #fff;
+      box-shadow: none;
+      border-bottom: 1px solid var(--vol-line);
+    }
+    body.has-solid-header { padding-top: 0 !important; }
+    .header-top {
+      max-width: 1140px;
+      padding: 0.7rem 1.25rem 0.4rem;
+    }
+    .header-logo a { color: var(--vol-ink); }
+    .header-logo .sda-logo-img { filter: brightness(0); }
+    .header-logo .logo-text { color: var(--vol-ink); }
+    .giving-pill { background: var(--vol-red); }
+    .giving-pill:hover { background: #81132f; }
+    .header-social-icons a,
+    .desktop-nav > .nav-item > a,
+    .nav-icon-btn { color: var(--vol-ink); }
+    .desktop-nav > .nav-item > a { font-size: 0.76rem; padding: 0.8rem 0.7rem; }
+    .desktop-nav > .nav-item > a:hover { color: var(--vol-red); }
+    .header-nav {
+      max-width: 1140px;
+      border-top: 1px solid #f1f2f3;
+    }
+    .nav-icon-btn:hover { background: rgba(20, 33, 49, 0.07); }
+
+    .hero-slider {
+      height: clamp(500px, 68vh, 680px);
+      min-height: 500px;
+      margin-top: 0;
+      background: var(--vol-navy);
+    }
+    .hero-slide .overlay {
+      background: linear-gradient(180deg, rgba(12, 27, 47, 0.48), rgba(12, 27, 47, 0.76));
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 2rem 1.5rem;
+    }
+    .hero-brandmark {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .hero-brandmark img { width: 38px; height: 38px; object-fit: contain; }
+    .hero-content h1 {
+      margin: 0;
+      color: #fff !important;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 500;
+      line-height: 1.02;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.25) !important;
+    }
+    .hero-content p {
+      max-width: 590px;
+      margin: 0.8rem auto 1.4rem;
+      color: rgba(255,255,255,0.86);
+      font-size: clamp(0.95rem, 1.7vw, 1.15rem);
+    }
+    .hero-content .btn-charcoal,
+    .btn-charcoal {
+      border: 1px solid var(--vol-red);
+      background: var(--vol-red);
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero-content .btn-charcoal:hover,
+    .btn-charcoal:hover { background: #81132f; border-color: #81132f; color: #fff; }
+    .slider-btn {
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,0.65);
+      background: rgba(14,29,48,0.35);
+    }
+    .slider-btn:hover { background: var(--vol-red); }
+    .slider-indicators { gap: 9px; }
+    .slider-indicators span { width: 8px; height: 8px; }
+    .slider-indicators span.active { width: 24px; background: #df9bab; }
+
+    .volunteer-intro { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+    .volunteer-intro h2,
+    .volunteer-opportunities h2,
+    .volunteer-process h2,
+    .volunteer-testimonials h2,
+    .volunteer-faq h2 {
+      font-size: clamp(2.25rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+    .volunteer-intro .lead { color: var(--vol-muted); font-size: 1rem; }
+    .volunteer-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .volunteer-photo-grid img {
+      width: 100%;
+      height: clamp(135px, 18vw, 205px);
+      object-fit: cover;
+      border-radius: 0;
+    }
+    .volunteer-intro .row > div:last-child .row { margin-top: 2rem !important; }
+    .volunteer-intro .row > div:last-child .row p { color: var(--vol-ink); font-size: 0.88rem; }
+
+    .volunteer-opportunities { background: #fff; }
+    .volunteer-opportunities .ministry-card {
+      border: 1px solid var(--vol-line);
+      border-top: 3px solid var(--vol-red);
+      border-radius: 0;
+      box-shadow: 0 8px 26px rgba(23,33,43,0.045);
+    }
+    .volunteer-opportunities .ministry-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(23,33,43,0.09);
+    }
+    .volunteer-opportunities .ministry-card img { height: 205px; }
+    .volunteer-opportunities .ministry-card h5 { font-size: 1.45rem; }
+    .volunteer-opportunities .ministry-card .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .volunteer-opportunities .ministry-card .program-support-link {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+    .btn-outline-charcoal {
+      border-color: var(--vol-red);
+      color: var(--vol-red);
+    }
+    .btn-outline-charcoal:hover { background: var(--vol-red); color: #fff; }
+
+    .volunteer-stories { padding: 0; }
+    .volunteer-stories .alt-block { padding: 2.5rem 0; border-color: var(--vol-line); }
+    .volunteer-stories .alt-block:first-child {
+      position: relative;
+      margin: 0 auto 2.5rem;
+      padding: 3.5rem 2rem;
+      border: 0;
+      background: var(--vol-red);
+      color: #fff;
+    }
+    .volunteer-stories .alt-block:first-child h3,
+    .volunteer-stories .alt-block:first-child p { color: #fff !important; }
+    .volunteer-stories .alt-block:first-child .btn {
+      border-color: #fff;
+      color: #fff;
+    }
+    .volunteer-stories .alt-block img { border-radius: 0; }
+    .volunteer-process { background: var(--vol-soft); }
+    .volunteer-process .timeline-step > span {
+      background: var(--vol-red) !important;
+      box-shadow: 0 8px 20px rgba(160,24,59,0.18);
+    }
+    .timeline-line { background: #d7dbe0; }
+    .volunteer-requirements img { border-radius: 0 !important; }
+    .volunteer-requirements h3 { font-size: 2.25rem; }
+    .volunteer-requirements li { padding: 0.35rem 0; color: var(--vol-muted); }
+    .volunteer-stats { background: var(--vol-red) !important; }
+    .volunteer-stats p { color: rgba(255,255,255,0.82); }
+    .volunteer-testimonials .testimonial-card {
+      border-radius: 0;
+      border-top: 3px solid var(--vol-red);
+      box-shadow: 0 12px 35px rgba(23,33,43,0.07);
+    }
+    .volunteer-testimonials .testimonial-card img { border: 3px solid #f2dce2; }
+    .volunteer-faq { background: var(--vol-soft) !important; }
+    .volunteer-faq .accordion-item {
+      border: 1px solid var(--vol-line);
+      border-radius: 0;
+      background: #fff;
+    }
+    .volunteer-faq .accordion-button:not(.collapsed) {
+      color: var(--vol-red);
+      background: #fbf3f5;
+      box-shadow: none;
+    }
+    #register { background: var(--vol-soft); }
+    #register > .container > .row > div > img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      border-radius: 0 !important;
+    }
+    .glass-form {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border: 1px solid var(--vol-line);
+      border-radius: 0;
+      background: #fff;
+      box-shadow: 0 14px 40px rgba(23,33,43,0.06);
+    }
+    .glass-form h3 { font-size: 2rem; }
+    .glass-form .form-control,
+    .glass-form .form-select { border-radius: 0; padding: 0.75rem 0.9rem; }
+    .glass-form .form-control:focus,
+    .glass-form .form-select:focus {
+      border-color: var(--vol-red);
+      box-shadow: 0 0 0 0.2rem rgba(160,24,59,0.12);
+    }
+    .volunteer-cta {
+      overflow: hidden;
+      padding: clamp(4rem, 8vw, 6rem) 0;
+      background: linear-gradient(90deg, rgba(160,24,59,0.96), rgba(160,24,59,0.8)), url('images/ksuda.jpeg') center / cover no-repeat;
+    }
+    .volunteer-cta h2 { color: #fff; font-family: var(--font-heading); }
+    .volunteer-cta p { color: rgba(255,255,255,0.82); }
+    .volunteer-cta .btn-outline-light:hover { background: #fff; color: var(--vol-navy); }
+    footer { background: #111c2a !important; }
+    .back-top { background: var(--vol-red); }
+    .back-top:hover { background: #81132f; }
+
+    @media (max-width: 768px) {
+      .hero-slider { height: 76vh; min-height: 470px; }
+      .header-top { padding: 0.65rem 1rem; }
+      .header-nav { padding: 0 1rem; }
+      .volunteer-photo-grid img { height: 150px; }
+      .volunteer-stories .alt-block:first-child { padding: 2rem 1rem; }
+      #register > .container > .row > div > img { min-height: 260px; max-height: 320px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -196,22 +459,42 @@
 <button id="backTopBtn" class="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <!-- HERO SLIDER -->
-<section class="hero-slider" id="heroSlider" style="position:relative;">
-  <div class="hero-slide active ken-burns" style="background-image: url('https://i.pinimg.com/736x/42/f1/92/42f1923d74e92071899707bb01801fbd.jpg');">
+<section class="hero-slider" id="heroSlider" aria-label="Volunteer opportunities">
+  <div class="hero-slide active ken-burns" style="background-image: url('images/church/church choir.jpeg');">
     <div class="overlay"></div>
-    <div class="hero-content"><h1 style="color:white;text-shadow: 0 4px 2px rgb(13, 13, 13);"></h1>Serve God Through Service</h1><p>Become part of a team making a difference in God's work.</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Become a Volunteer</a></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Serve God Through Service</h1>
+      <p>Become part of a team making a difference in God's work.</p>
+      <a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Become a Volunteer</a>
+    </div>
   </div>
-  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/35/78/61/35786173e3fec7d7026151736c1df05b.jpg');">
+  <div class="hero-slide ken-burns" style="background-image: url('images/church audotorium.jpg');">
     <div class="overlay"></div>
-    <div class="hero-content"><h1 style="color:white;text-shadow: 0 4px 2px rgb(13, 13, 13);">Your Gifts Matter</h1><p>Every talent can be used to glorify God and bless others.</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Join Today</a></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Your Gifts Matter</h1>
+      <p>Every talent can be used to glorify God and bless others.</p>
+      <a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Join Today</a>
+    </div>
   </div>
-  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/0b/cc/68/0bcc68cfd4cc0984a0d7c311d6645938.jpg');">
+  <div class="hero-slide ken-burns" style="background-image: url('images/ksuda.jpeg');">
     <div class="overlay"></div>
-    <div class="hero-content"><h1 style="color:white;text-shadow: 0 4px 2px rgb(13, 13, 13);"></h1>Impact Lives</h1><p>Share Christ's love through acts of service.</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Start Serving</a></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Impact Lives</h1>
+      <p>Share Christ's love through acts of service.</p>
+      <a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Start Serving</a>
+    </div>
   </div>
-  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/df/ca/e3/dfcae3e024072d937d7798c77daacec4.jpg');">
+  <div class="hero-slide ken-burns" style="background-image: url('images/pagephoto/cross.webp');">
     <div class="overlay"></div>
-    <div class="hero-content"><h1 style="color:white;text-shadow: 0 4px 2px rgb(13, 13, 13);"></h1>Together We Build God's Kingdom</h1><p>Serve alongside passionate believers.</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Apply Now</a></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Together We Build God's Kingdom</h1>
+      <p>Serve alongside passionate believers.</p>
+      <a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Apply Now</a>
+    </div>
   </div>
   <button class="slider-btn prev" id="prevSlide" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
   <button class="slider-btn next" id="nextSlide" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
@@ -219,13 +502,20 @@
 </section>
 
 <!-- 1. Introduction -->
-<section class="bg-white" data-aos="fade-up">
+<section class="bg-white volunteer-intro" data-aos="fade-up">
   <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-6" data-aos="fade-right"><img src="https://i.pinimg.com/736x/9a/a3/9f/9aa39f8508528233016dc5254b45c733.jpg" alt="Volunteer serving" class="img-fluid rounded-4 shadow-sm" style="width:100%;height:360px;object-fit:cover;"></div>
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="volunteer-photo-grid">
+          <img src="images/church/church choir.jpeg" alt="KSUSDA members serving together">
+          <img src="images/church audotorium.jpg" alt="Church sanctuary prepared for worship">
+          <img src="images/ksuda.jpeg" alt="Church community gathered">
+          <img src="images/pagephoto/cross.webp" alt="Cross on a hillside">
+        </div>
+      </div>
       <div class="col-lg-6" data-aos="fade-left">
         <h2 class="display-5 fw-semibold">Why Volunteer?</h2>
-        <p class="text-medium-gray fs-5">Serving in the church is a beautiful way to grow in faith, connect with others, and discover the purpose God has for you. Your time and talents can change lives.</p>
+        <p class="text-medium-gray fs-5 lead">Serving in the church is a beautiful way to grow in faith, connect with others, and discover the purpose God has for you. Your time and talents can change lives.</p>
         <div class="row mt-4 g-4">
           <div class="col-4 text-center"><i class="bi bi-heart fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Serve God</p></div>
           <div class="col-4 text-center"><i class="bi bi-people fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Build Community</p></div>
@@ -237,26 +527,97 @@
 </section>
 
 <!-- 2. Opportunities -->
-<section class="bg-light-gray" data-aos="fade-up">
+<section class="bg-light-gray volunteer-opportunities" data-aos="fade-up">
   <div class="container">
-    <h2 class="display-5 fw-semibold text-center mb-5">Find Your Ministry</h2>
+    <h2 class="display-5 fw-semibold text-center mb-3">Volunteer Programs You Can Support</h2>
+    <p class="text-medium-gray text-center mb-5">Choose a practical way to serve. Select a program to add it to your volunteer application.</p>
     <div class="row g-4">
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50"><div class="ministry-card"><img src="https://i.pinimg.com/1200x/74/a0/8c/74a08c895c716cbeff13d4e650e25fe6.jpg" alt="Media"><div class="card-body"><h5>Media Team</h5><p class="text-medium-gray">The Media Ministry uses technology and creativity to spread the gospel beyond the church walls. From live streaming and photography to sound management, graphic design, and multimedia presentations, the team ensures that every worship service and church event is communicated clearly and professionally. By serving in this ministry, you help reach both in-person and online audiences with the message of Christ.</p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4 py-1">Learn More</a></div></div></div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80"><div class="ministry-card"><img src="https://i.pinimg.com/1200x/bc/0f/23/bc0f23f88d9896d5aba414169dbc51d2.jpg" alt="Worship"><div class="card-body"><h5>Chorister Team</h5><p class="text-medium-gray">The Chorister Team leads the congregation in meaningful praise and worship through hymns, scripture songs, and spiritual music. By guiding worship with reverence, enthusiasm, and unity, the team helps prepare hearts to receive God's Word and creates an atmosphere of joyful worship.</p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4 py-1">Learn More</a></div></div></div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="110"><div class="ministry-card"><img src="https://i.pinimg.com/1200x/50/ca/1b/50ca1bb49f9bf64ca7b2459179fb0662.jpg" alt="Children"><div class="card-body"><h5>Possiblity Ministry</h5><p class="text-medium-gray">The Possibility Ministry is dedicated to serving and supporting individuals with physical disabilities and other special needs, ensuring they feel welcomed, valued, and fully included in every aspect of church life. Through compassionate care, accessibility, fellowship, and spiritual encouragement, the ministry reflects Christ's love by creating a church where everyone belongs and can grow in faith.</p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4 py-1">Learn More</a></div></div></div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="140"><div class="ministry-card"><img src="https://i.pinimg.com/1200x/ac/34/2b/ac342be4e2f6803b19174465950fb9a0.jpg" alt="Youth"><div class="card-body"><h5>End Time Heralds</h5><p class="text-medium-gray">Join the End Time Heralds and minister through inspiring Seventh-day Adventist hymns and gospel music. Whether you're a first-year student or continuing student, you're welcome to worship, fellowship, and share the hope of Christ's soon return through song.</p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4 py-1">Learn More</a></div></div></div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="170"><div class="ministry-card"><img src="https://i.pinimg.com/736x/57/0c/e3/570ce394db5b1fb3b18dfe7c46f18002.jpg" alt="Hospitality"><div class="card-body"><h5>Welfare Programs</h5><p class="text-medium-gray">The Welfare Ministry reflects Christ's love by caring for the needs of church members and the community through practical support, encouragement, and acts of kindness. Whether assisting those in need, visiting the sick, or organizing welfare initiatives, we strive to be the hands and feet of Jesus. Join us in making a difference through compassionate service.</p>
-
-<p><i>"Carry each other's burdens, and in this way you will fulfill the law of Christ." — Galatians 6:2 (NIV)</i></p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4 py-1">Learn More</a></div></div></div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200"><div class="ministry-card"><img src="https://i.pinimg.com/1200x/6a/3e/81/6a3e81fd364b13898981710da7ebd0a2.jpg" alt="Prayer"><div class="card-body"><h5>Prayer Ministry</h5><p class="text-medium-gray">The Prayer Band is a ministry devoted to seeking God's presence through faithful prayer and intercession. We pray for the church, students, families, and the community, believing that God hears and answers every sincere prayer. Join us as we grow in faith and uphold one another before the throne of grace.</p>
-
-<p><i>"Devote yourselves to prayer, being watchful and thankful." — Colossians 4:2 (NIV)</i></p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4 py-1">Learn More</a></div></div></div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/736x/57/0c/e3/570ce394db5b1fb3b18dfe7c46f18002.jpg" alt="">
+          <div class="card-body">
+            <h5>Hospital and Home Visitation</h5>
+            <p class="text-medium-gray">Visit patients, older adults, and homebound neighbors with conversation, prayer, encouragement, and practical support, coordinated with families and care teams.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Hospital and Home Visitation">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/1200x/50/ca/1b/50ca1bb49f9bf64ca7b2459179fb0662.jpg" alt="">
+          <div class="card-body">
+            <h5>Community Medical Awareness</h5>
+            <p class="text-medium-gray">Help organize health talks, wellness education, and community screening events. Volunteers can welcome guests and assist with event logistics.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Community Medical Awareness">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="110">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/1200x/ac/34/2b/ac342be4e2f6803b19174465950fb9a0.jpg" alt="">
+          <div class="card-body">
+            <h5>Home Repair and Clean-up Crew</h5>
+            <p class="text-medium-gray">Join supervised teams for simple home repairs, yard work, painting, and neighborhood clean-ups that make homes safer and communities more welcoming.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Home Repair and Clean-up Crew">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="140">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/1200x/bc/0f/23/bc0f23f88d9896d5aba414169dbc51d2.jpg" alt="">
+          <div class="card-body">
+            <h5>Church Feeding Programs</h5>
+            <p class="text-medium-gray">Plan, prepare, and serve meals at church gatherings and outreach events. Help with food preparation, serving, and kitchen clean-up.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Church Feeding Programs">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="170">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/736x/57/0c/e3/570ce394db5b1fb3b18dfe7c46f18002.jpg" alt="">
+          <div class="card-body">
+            <h5>Community Food Donation</h5>
+            <p class="text-medium-gray">Support food drives by collecting, sorting, packing, and distributing donations to local households in partnership with community leaders.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Community Food Donation">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/1200x/74/a0/8c/74a08c895c716cbeff13d4e650e25fe6.jpg" alt="">
+          <div class="card-body">
+            <h5>Career Mentorship</h5>
+            <p class="text-medium-gray">Share your experience through career conversations, study guidance, CV reviews, interview practice, and encouragement for students and young adults.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Career Mentorship">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="230">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/1200x/50/ca/1b/50ca1bb49f9bf64ca7b2459179fb0662.jpg" alt="">
+          <div class="card-body">
+            <h5>Youth Tutoring and Study Support</h5>
+            <p class="text-medium-gray">Encourage young people through homework help, study groups, reading practice, and positive faith-centered mentorship.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Youth Tutoring and Study Support">Support this program</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="260">
+        <div class="ministry-card">
+          <img src="https://i.pinimg.com/1200x/6a/3e/81/6a3e81fd364b13898981710da7ebd0a2.jpg" alt="">
+          <div class="card-body">
+            <h5>Outreach Event and Welcome Team</h5>
+            <p class="text-medium-gray">Welcome guests, prepare event spaces, assist with sound and media, and help church and community events run smoothly.</p>
+            <a href="#register" class="btn btn-outline-charcoal rounded-pill px-4 py-1 program-support-link" data-program="Outreach Event and Welcome Team">Support this program</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 3. Alternate blocks -->
-<section class="bg-white" data-aos="fade-up">
+<section class="bg-white volunteer-stories" data-aos="fade-up">
   <div class="container">
     <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/35/ef/fa/35effa8afa6b54110bfa1ac44e522c4d.jpg" alt="Serve"></div><div class="col-md-6"><h3>Serve with Passion</h3><p class="text-medium-gray">God has uniquely gifted each of us to serve His kingdom and bless others. Discover your calling, use your talents with joy, and let your service bring glory to God and hope to those around you.</p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4">Get involved</a></div></div>
     <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/d1/59/99/d1599932462ef96d1c03d579264ac657.jpg" alt="Grow"></div><div class="col-md-6"><h3>Serving In Church</h3><p class="text-medium-gray">Serving in the church is more than fulfilling a responsibility—it is an opportunity to worship God through your gifts and make a difference in the lives of others. Join a ministry, grow in faith, and become part of God's mission to share His love with the world.</p><a href="#" class="btn btn-outline-charcoal rounded-pill px-4">Explore</a></div></div>
@@ -269,7 +630,7 @@
 </section>
 
 <!-- 4. Timeline -->
-<section class="bg-light-gray" data-aos="fade-up">
+<section class="bg-light-gray volunteer-process" data-aos="fade-up">
   <div class="container">
     <h2 class="display-5 fw-semibold text-center mb-5">Volunteer Process</h2>
     <div class="row justify-content-center text-center">
@@ -282,17 +643,17 @@
 </section>
 
 <!-- 5. Requirements -->
-<section class="bg-white" data-aos="fade-up">
+<section class="bg-white volunteer-requirements" data-aos="fade-up">
   <div class="container"><div class="row g-5 align-items-center"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/e7/f3/c8/e7f3c8bbdcdd02e837def8be4264ab2e.jpg" class="img-fluid rounded-4" alt="prayer"></div><div class="col-md-6"><h3>Volunteer Requirements</h3><ul class="list-unstyled fs-5"><li><i class="bi bi-check-lg text-charcoal me-2"></i>Love serving God</li><li><i class="bi bi-check-lg text-charcoal me-2"></i>Team player</li><li><i class="bi bi-check-lg text-charcoal me-2"></i>Positive attitude</li><li><i class="bi bi-check-lg text-charcoal me-2"></i>Willing to learn</li><li><i class="bi bi-check-lg text-charcoal me-2"></i>Commitment</li><li><i class="bi bi-check-lg text-charcoal me-2"></i>Respect church values</li></ul></div></div></div>
 </section>
 
 <!-- 6. Stats -->
-<section class="bg-charcoal text-white" data-aos="zoom-in">
+<section class="bg-charcoal text-white volunteer-stats" data-aos="zoom-in">
   <div class="container"><div class="row text-center g-4"><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="200">0</span><p class="fw-light">Active Volunteers</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="15">0</span><p class="fw-light">Ministries</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="1200">0</span><p class="fw-light">Hours Served</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="500">0</span><p class="fw-light">Lives Impacted</p></div></div></div>
 </section>
 
 <!-- 7. Testimonials -->
-<section class="bg-white" data-aos="fade-up">
+<section class="bg-white volunteer-testimonials" data-aos="fade-up">
   <div class="container"><h2 class="display-5 fw-semibold text-center mb-4">What Volunteers Say</h2>
     <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
       <div class="carousel-inner">
@@ -306,7 +667,7 @@
 
 
 <!-- 9. FAQ -->
-<section class="bg-white" data-aos="fade-up">
+<section class="bg-white volunteer-faq" data-aos="fade-up">
   <div class="container"><h2 class="display-5 fw-semibold text-center mb-4">FAQ</h2><div class="accordion" id="faqAccordion">
     <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq1">Do I need experience?</button></h2><div id="faq1" class="accordion-collapse collapse"><div class="accordion-body">No, we provide training for every ministry.</div></div></div>
     <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">How much time is required?</button></h2><div id="faq2" class="accordion-collapse collapse"><div class="accordion-body">It varies per ministry—usually 2–4 hours per week.</div></div></div>
@@ -318,13 +679,56 @@
 
 <!-- 10. Form -->
 <section class="bg-light-gray" id="register" data-aos="fade-up">
-  <div class="container"><div class="row g-5 align-items-center"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/f0/e5/d1/f0e5d110635832c547b38bbcd532eb83.jpg" class="img-fluid rounded-4" alt="volunteer form"></div><div class="col-md-6"><div class="glass-form"><h3 class="mb-3">Volunteer Registration</h3><form id="volForm"><div class="mb-3"><input type="text" class="form-control" placeholder="Full Name" required></div><div class="mb-3"><input type="email" class="form-control" placeholder="Email" required></div><div class="mb-3"><input type="tel" class="form-control" placeholder="Phone"></div><div class="mb-3"><input type="number" class="form-control" placeholder="Age"></div><div class="mb-3"><select class="form-select"><option>Gender</option><option>Male</option><option>Female</option></select></div></div><div class="mb-3"><select class="form-select"><option>Ministry Interest</option><option>Media</option><option>Chorister</option><option>Children</option><option>ETH</option><option>Donate</option></select></div><div class="mb-3"><input type="text" class="form-control" placeholder="Availability"></div><div class="mb-3"><textarea class="form-control" rows="2" placeholder="Skills / Experience"></textarea></div><div class="mb-3"><textarea class="form-control" rows="2" placeholder="Why do you want to volunteer?"></textarea></div><div class="mb-3 form-check"><input type="checkbox" class="form-check-input" id="policyCheck"><label for="policyCheck" class="form-check-label">I agree to church volunteer policies.</label></div><button type="submit" class="btn btn-charcoal w-100 py-2 rounded-pill">Submit Application</button></form></div></div></div></div>
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-md-6">
+        <img src="images/church/church choir.jpeg" class="img-fluid" alt="KSUSDA members serving together">
+      </div>
+      <div class="col-md-6">
+        <div class="glass-form">
+          <h3 class="mb-3">Volunteer Registration</h3>
+          <form id="volForm">
+            <div class="mb-3"><input type="text" class="form-control" name="name" placeholder="Full Name" aria-label="Full name" required></div>
+            <div class="mb-3"><input type="email" class="form-control" name="email" placeholder="Email" aria-label="Email" required></div>
+            <div class="row g-3">
+              <div class="col-sm-6 mb-3"><input type="tel" class="form-control" name="phone" placeholder="Phone" aria-label="Phone"></div>
+              <div class="col-sm-6 mb-3"><input type="number" class="form-control" name="age" placeholder="Age" aria-label="Age" min="13"></div>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-6 mb-3">
+                <select class="form-select" name="gender" aria-label="Gender">
+                  <option value="">Gender</option><option>Male</option><option>Female</option>
+                </select>
+              </div>
+              <div class="col-sm-6 mb-3">
+                <select class="form-select" id="volunteerProgram" name="ministry" aria-label="Volunteer program">
+                  <option value="">Select a volunteer program</option>
+                  <option>Hospital and Home Visitation</option>
+                  <option>Community Medical Awareness</option>
+                  <option>Home Repair and Clean-up Crew</option>
+                  <option>Church Feeding Programs</option>
+                  <option>Community Food Donation</option>
+                  <option>Career Mentorship</option>
+                  <option>Youth Tutoring and Study Support</option>
+                  <option>Outreach Event and Welcome Team</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3"><input type="text" class="form-control" name="availability" placeholder="Availability" aria-label="Availability"></div>
+            <div class="mb-3"><textarea class="form-control" name="skills" rows="2" placeholder="Skills / Experience" aria-label="Skills and experience"></textarea></div>
+            <div class="mb-3"><textarea class="form-control" name="motivation" rows="2" placeholder="Why do you want to volunteer?" aria-label="Why do you want to volunteer?"></textarea></div>
+            <div class="mb-3 form-check"><input type="checkbox" class="form-check-input" id="policyCheck" required><label for="policyCheck" class="form-check-label">I agree to church volunteer policies.</label></div>
+            <button type="submit" class="btn btn-charcoal w-100 py-2 rounded-pill">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 11. CTA -->
-<section class="position-relative" style="background-image:url('https://i.pinimg.com/1200x/e4/a3/4b/e4a34b8fb6f8ab539184f255dff6d74e.jpg');background-size:cover;background-position:center;padding:6rem 0;" data-aos="zoom-out">
-  <div class="position-absolute inset-0" style="background:rgba(33,33,33,0.6);inset:0;"></div>
-  <div class="container position-relative text-center text-white"><h2 class="display-4 fw-semibold">Ready to Serve?</h2><p class="fs-4 mb-4">God has placed a gift in you—use it to bless others.</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill me-3">Become a Volunteer</a><a href="#" class="btn btn-outline-light btn-lg px-5 py-2 rounded-pill">Contact Ministry Leader</a></div>
+<section class="position-relative volunteer-cta" data-aos="fade-up">
+  <div class="container position-relative text-center text-white"><h2 class="display-4 fw-semibold">Ready to Serve?</h2><p class="fs-4 mb-4">God has placed a gift in you—use it to bless others.</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill me-3">Become a Volunteer</a><a href="mailto:volunteer@ksusda.church" class="btn btn-outline-light btn-lg px-5 py-2 rounded-pill">Contact Ministry Leader</a></div>
 </section>
 
 <!-- Footer -->
@@ -339,19 +743,33 @@
   AOS.init({ once: true, duration: 800, easing: 'ease-out', offset: 40 });
 
   // Hero slider
-  let slides = document.querySelectorAll('.hero-slide');
-  let current = 0; let total = slides.length;
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  let current = 0;
+  const total = slides.length;
   const indicators = document.getElementById('sliderIndicators');
-  for (let i = 0; i < total; i++) { let dot = document.createElement('span'); dot.dataset.index = i; indicators.appendChild(dot); }
-  const dots = indicators.querySelectorAll('span');
-  function showSlide(index) { slides.forEach((s, i) => { s.classList.toggle('active', i === index); dots[i].classList.toggle('active', i === index); }); }
-  function nextSlide() { current = (current + 1) % total; showSlide(current); }
-  function prevSlide() { current = (current - 1 + total) % total; showSlide(current); }
-  document.getElementById('nextSlide').addEventListener('click', prevSlide); // swapped for direction
-  document.getElementById('prevSlide').addEventListener('click', nextSlide);
-  dots.forEach((dot, i) => dot.addEventListener('click', () => { current = i; showSlide(current); }));
-  setInterval(nextSlide, 4000);
-  showSlide(0);
+  if (total && indicators) {
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Show volunteer slide ${i + 1}`);
+      indicators.appendChild(dot);
+    }
+    const dots = Array.from(indicators.querySelectorAll('button'));
+
+    function showSlide(index) {
+      current = (index + total) % total;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('active', slideIndex === current);
+        dots[slideIndex].classList.toggle('active', slideIndex === current);
+      });
+    }
+
+    document.getElementById('nextSlide').addEventListener('click', () => showSlide(current + 1));
+    document.getElementById('prevSlide').addEventListener('click', () => showSlide(current - 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+    window.setInterval(() => showSlide(current + 1), 4000);
+    showSlide(current);
+  }
 
   // Counter animation
   const counters = document.querySelectorAll('.counter');
@@ -373,6 +791,13 @@
 
   // Gallery lightbox (simplified)
   document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', function() { const img = this.querySelector('img'); if(img) window.open(img.src, '_blank'); }));
+
+  const volunteerProgram = document.getElementById('volunteerProgram');
+  document.querySelectorAll('.program-support-link').forEach(link => {
+    link.addEventListener('click', () => {
+      volunteerProgram.value = link.dataset.program;
+    });
+  });
 
   // simple form validation
   document.getElementById('volForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Thank you for your interest! We will contact you soon.'); });

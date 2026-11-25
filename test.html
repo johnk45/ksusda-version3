@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        /* Reset & Typography */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Hero Section (Dark & Atmospheric) */
+.church-hero {
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1725036077349-c25c6a111c8e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D') no-repeat center center/cover;
+  min-height: 85vh;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.75); /* Dark tint over the hero image */
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Minimalist Navbar */
+.church-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.nav-links a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  margin-right: 32px;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* Center Hero Typography */
+.hero-content {
+  margin: auto 0;
+  max-width: 650px;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 35px;
+  line-height: 1.5;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-nav {
+  background: #ffffff;
+  color: #0A0A0A;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #0A0A0A;
+  margin-right: 16px;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+/* Content Grid Section (Clean & White) */
+.church-content {
+  background-color: #ffffff;
+  padding: 100px 0;
+  color: #0A0A0A;
+}
+
+.content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 60px;
+}
+
+/* Cards Structure matching BRIX layouts */
+.church-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.church-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image-wrapper {
+  width: 100%;
+  height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.card-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.church-card:hover .card-image-wrapper img {
+  transform: scale(1.03);
+}
+
+.card-body h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.card-body p {
+  color: #4A5568;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  color: #0A0A0A;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Mobile Responsiveness Rules */
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2.8rem; }
+  .church-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+
+
+
+/* Base Layout Settings */
+.program-section {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  padding: 100px 24px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.program-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.program-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sub-badge {
+  color: #818CF8;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.program-header h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+/* Master Bento Grid Configuration */
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Structural Card Setup */
+.program-card {
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden; /* Crucial for controlling the photo actions */
+  display: flex;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.card-info {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+}
+
+/* Image Panels Configuration */
+.card-image-panel {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.card-image-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- ASYMMETRIC VARIATIONS --- */
+
+/* 1. Sunday: Side-by-Side Split Reveal */
+.card-featured {
+  grid-column: span 2;
+}
+.card-featured .card-info {
+  width: 55%;
+}
+.card-featured .card-image-panel {
+  width: 45%;
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%); /* Stylized diagonal edge cut */
+}
+.card-featured:hover .card-image-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); /* Straightens out on hover */
+}
+
+/* 2. Tuesday: Full Photographic Layer Underlay */
+.card-tall {
+  grid-row: span 2;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.card-tall .card-image-panel.is-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.card-tall .card-image-panel.is-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80%;
+  background: linear-gradient(to top, #171717 20%, rgba(23,23,23,0) 100%); /* Fades image out behind text */
+  z-index: 2;
+}
+.relative-content {
+  margin-top: auto;
+}
+
+/* 3. Friday: Bottom Slipping Drawer Layout */
+.card-wide {
+  grid-column: span 3;
+  flex-direction: row;
+  align-items: center;
+}
+.card-wide .card-info {
+  width: 50%;
+}
+.card-wide .card-image-panel.is-bottom {
+  width: 50%;
+  height: 120%;
+  transform: translateY(15px) rotate(2deg); /* Slightly skewed resting state */
+  border-radius: 16px;
+}
+.card-wide:hover .card-image-panel.is-bottom {
+  transform: translateY(0px) rotate(0deg) scale(1.04); /* Straightens and rises up on hover */
+}
+
+/* Global Hover Image Zoom */
+.program-card:hover .card-image-panel img {
+  transform: scale(1.08);
+}
+.program-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Small Typography Styling */
+.card-tag {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.tag-primary { background: #4F46E5; }
+.tag-accent { background: #0EA5E9; }
+
+.card-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.time-badge, .loc-badge {
+  font-size: 0.85rem;
+  color: #94A3B8;
+}
+
+.program-card h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+.card-featured h3 { font-size: 2rem; }
+
+.program-card p {
+  color: #94A3B8;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.program-link {
+  margin-top: auto;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Fluid Mobile Layout Reflows */
+@media (max-width: 1024px) {
+  .program-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-wide { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+  .program-grid { grid-template-columns: 1fr; }
+  .card-featured, .card-wide, .card-tall { grid-column: span 1; flex-direction: column; }
+  .card-featured .card-info, .card-featured .card-image-panel, 
+  .card-wide .card-info, .card-wide .card-image-panel { width: 100%; }
+  .card-featured .card-image-panel { clip-path: none; height: 200px; }
+  .card-wide .card-image-panel.is-bottom { transform: none; height: 200px; }
+}
+
+
+.swipe-wrapper {
+  position: relative;
+  height: 60px; /* Match your text line height */
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+.swipe-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: white;
+  
+  /* Initial state: Hidden completely off-screen to the left */
+  transform: translateX(-100vw); 
+  
+  /* Total animation time is 12 seconds, repeating infinitely */
+  animation: leftSwipe 12s infinite ease-in-out;
+}
+
+/* Unique backgrounds for each text segment */
+.item-1 { background-color: #3b82f6; animation-delay: 0s; }
+.item-2 { background-color: #10b981; animation-delay: 4s; } /* 12s / 3 items = 4s delay */
+.item-3 { background-color: #8b5cf6; animation-delay: 8s; }
+
+@keyframes leftSwipe {
+  0% {
+    transform: translateX(-100vw); /* Start off-screen left */
+  }
+  8% {
+    transform: translateX(0); /* Quick slide in to the center/resting position */
+  }
+  33% {
+    transform: translateX(0); /* Stay completely still in the middle */
+  }
+  41% {
+    transform: translateX(-100vw); /* Slide back out to the left */
+  }
+  100% {
+    transform: translateX(-100vw); /* Stay off-screen while others animate */
+  }
+}
+
+
+    </style>
+</body>
+</html>
+<!-- Hero Section (Welcome to our home) -->
+<header class="church-hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-container">
+    <nav class="church-nav">
+      <div class="logo">⛪ Church X</div>
+      <div class="nav-links">
+        <a href="#">Home</a><a href="#">About</a><a href="#">Connect</a><a href="#">Sermons</a>
+      </div>
+      <a href="#" class="btn btn-nav">Get In Touch</a>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Welcome to our home</h1>
+      <p>In our church we trust in the strength of God's love and trust Jesus.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">Plan Your Visit</a>
+        <a href="#" class="btn btn-secondary">Watch Live</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Content Section (Get Involved Grid) -->
+<section class="church-content">
+  <div class="content-container">
+    <div class="section-header">
+      <h2>Get involved in our movement</h2>
+    </div>
+
+    <div class="church-grid">
+      <!-- Card 1 -->
+      <div class="church-card">
+        <div class="card-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1725036077349-c25c6a111c8e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Group">
+        </div>
+        <div class="card-body">
+          <h3>Young Adult Group Reunion</h3>
+          <p>Connect with peers, share stories, and grow deeper in faith together every Tuesday night.</p>
+          <a href="#" class="card-link">More Information &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="church-card">
+        <div class="card-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1725036077349-c25c6a111c8e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Youth">
+        </div>
+        <div class="card-body">
+          <h3>Youth Group Gathering</h3>
+          <p>A high-energy environment built specifically for high schoolers to build strong friendships.</p>
+          <a href="#" class="card-link">More Information &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="program-section">
+  <div class="program-container">
+    
+    <!-- Section Header -->
+    <div class="program-header">
+      <span class="sub-badge">What's Happening</span>
+      <h2>Weekly Program Schedule</h2>
+    </div>
+
+    <!-- The Schedule Grid -->
+    <div class="program-grid">
+      
+      <!-- Card 1: Sunday (Large Split Grid Card) -->
+      <div class="program-card card-featured">
+        <div class="card-info">
+          <div class="card-tag tag-primary">Sunday</div>
+          <div class="card-meta">
+            <span class="time-badge">⏱ 09:00 AM & 11:00 AM</span>
+          </div>
+          <h3>Sunday Worship Experience</h3>
+          <p>A transformative morning gathering filled with live worship, authentic community updates, and a powerful message.</p>
+          <a href="#" class="program-link">Stream Online &rarr;</a>
+        </div>
+        <!-- Interactive Image Window -->
+        <div class="card-image-panel">
+          <img src="https://images.unsplash.com/photo-1635848057198-722f51baaa24?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Sunday Worship">
+        </div>
+      </div>
+
+      <!-- Card 2: Tuesday (Image Background Fade Card) -->
+      <div class="program-card card-tall">
+        <div class="card-image-panel is-bg">
+          <img src="https://images.unsplash.com/photo-1635848057198-722f51baaa24?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Young Adults">
+        </div>
+        <div class="card-info relative-content">
+          <div class="card-tag">Tuesday</div>
+          <div class="card-meta"><span class="time-badge">⏱ 07:00 PM</span></div>
+          <h3>Young Adult Reunion</h3>
+          <p>An authentic mid-week environment built for college students and young professionals.</p>
+          <a href="#" class="program-link">Join a Circle</a>
+        </div>
+      </div>
+
+      <!-- Card 3: Wednesday (Clean Minimal Text Grid) -->
+      <div class="program-card">
+        <div class="card-info">
+          <div class="card-tag">Wednesday</div>
+          <div class="card-meta"><span class="time-badge">⏱ 06:30 PM</span></div>
+          <h3>Midweek Prayer</h3>
+          <p>Refuel your faith halfway through the busy week with group scripture exploration and quiet reflection spaces.</p>
+          <a href="#" class="program-link">View Studies</a>
+        </div>
+      </div>
+
+      <!-- Card 4: Friday (Wide Bottom Image Showcase) -->
+      <div class="program-card card-wide">
+        <div class="card-info">
+          <div class="card-tag tag-accent">Friday</div>
+          <div class="card-meta">
+            <span class="time-badge">⏱ 06:00 PM</span>
+            <span class="loc-badge">📍 Youth Lounge</span>
+          </div>
+          <h3>Youth Night Hangout</h3>
+          <p>A safe, dynamic space for high schoolers featuring interactive gaming areas, panel discussions, and music sets.</p>
+          <a href="#" class="program-link">Pre-Register Kids</a>
+        </div>
+        <!-- Bottom Slipping Photo panel -->
+        <div class="card-image-panel is-bottom">
+          <img src="https://unsplash.com" alt="Youth Gathering">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<div class="swipe-wrapper">
+  <div class="swipe-text item-1">First text phrase with background</div>
+  <div class="swipe-text item-2">Second text phrase arrives next</div>
+  <div class="swipe-text item-3">Third text phrase cycles through</div>
+</div>

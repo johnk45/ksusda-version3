@@ -7,7 +7,8 @@
   <title>Articles & Insights — Kisii University SDA Church</title>
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* ========================================
        ARTICLES PAGE — MODERN TEAL + CREAM + CHARCOAL
@@ -68,7 +69,7 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: var(--font-body);
+      font-family: "Roboto", Arial, Helvetica, sans-serif;
       background-color: var(--body-bg);
       color: var(--text-body);
       scroll-behavior: smooth;
@@ -78,7 +79,7 @@
       transition: var(--transition-theme);
     }
     h1, h2, h3, h4, .heading-font {
-      font-family: var(--font-heading);
+   font-family: "Montserrat", Arial, sans-serif; 
       font-weight: 700;
       color: var(--text-dark);
       letter-spacing: -0.01em;
@@ -201,7 +202,7 @@
       color: white;
       padding: 0.5rem 1.8rem;
       border-radius: 60px;
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 2.5px;
       text-transform: uppercase;
@@ -241,7 +242,7 @@
     /* ==================== SEARCH BAR IN HERO ==================== */
     .hero-search {
       margin-top: 2.5rem;
-      max-width: 640px;
+      max-width: 700px;
       margin-left: auto;
       margin-right: auto;
       animation: heroFadeIn 1.2s ease 0.8s forwards;
@@ -267,7 +268,7 @@
     .hero-search .search-box i {
       color: rgba(255,255,255,0.7);
       font-size: 1.1rem;
-      margin-right: 0.75rem;
+      margin-right: 0.85rem;
       flex-shrink: 0;
     }
     .hero-search .search-box input {
@@ -275,7 +276,7 @@
       background: transparent;
       border: none;
       color: white;
-      font-size: 1rem;
+      font-size: 1.1rem;
       padding: 0.7rem 0;
       outline: none;
       font-family: var(--font-body);
@@ -327,7 +328,7 @@
       color: var(--teal-dark);
       padding: 0.4rem 1.4rem;
       border-radius: 60px;
-      font-size: 0.72rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -357,7 +358,7 @@
     }
     .topics-label {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -378,7 +379,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 50px;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--text-body);
       cursor: pointer;
@@ -387,7 +388,7 @@
       white-space: nowrap;
     }
     .topic-pill i {
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       color: var(--teal);
       transition: color 0.3s ease;
     }
@@ -433,9 +434,9 @@
     /* ==================== ARTICLE CARDS GRID ==================== */
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
       gap: 2.5rem;
-      max-width: 1200px;
+      max-width: 1300px;
       margin: 0 auto;
     }
     .article-card {
@@ -801,6 +802,465 @@
         padding: 0.35rem 0.85rem;
       }
     }
+
+    /* Reference-style blog grid layout */
+    .theme-toggle,
+    .hero-search,
+    .topics-section,
+    .category-filter,
+    .newsletter-section,
+    .cookie-banner {
+      display: none !important;
+    }
+
+    body {
+      background: #fff;
+    }
+
+    .site-header.header-solid {
+      height: 86px;
+      background: #161c20;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-top {
+      height: 30px;
+      padding: 3px 18px 0;
+      max-width: 1400px;
+    }
+    .header-logo .sda-logo-img {
+      height: 23px;
+    }
+    .header-logo .logo-text {
+      display: none;
+    }
+    .header-right-top {
+      display: none;
+    }
+    .header-nav {
+      height: 56px;
+      max-width: 1400px;
+      padding: 0 18px;
+      justify-content: space-between;
+    }
+    .desktop-nav {
+      display: flex;
+    }
+    .desktop-nav > .nav-item > a {
+      padding: 0.7rem 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .nav-actions {
+      display: flex;
+    }
+    .nav-actions .hamburger-btn {
+      display: none;
+    }
+
+    .articles-hero {
+      min-height: 230px;
+      height: 230px;
+      padding-top: 86px;
+      margin-top: 0;
+      background-position: center 44%;
+    }
+    .articles-hero .hero-overlay {
+      background: linear-gradient(rgba(7,21,31,0.72), rgba(7,21,31,0.72));
+    }
+    .articles-hero::after {
+      display: none;
+    }
+    .hero-content {
+      max-width: 1400px;
+    }
+    .hero-content h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 32px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .hero-breadcrumb {
+      display: block;
+      margin-top: 7px;
+      color: rgba(255,255,255,0.72);
+      font-size: 11px;
+    }
+    .hero-breadcrumb b {
+      color: rgba(255,255,255,0.55);
+      font-weight: 400;
+    }
+    .hero-content h1 span {
+      color: #fff;
+    }
+    .hero-content p {
+      display: none;
+    }
+
+    body > section[style] {
+      background: #fff !important;
+      padding: 48px 18px 42px !important;
+      font-size:1.1rem;
+    }
+    .articles-grid {
+      max-width: 1100px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .blog-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1100px) 260px;
+      gap: 24px;
+      align-items: start;
+    }
+    .blog-main {
+      min-width: 0;
+    }
+    .blog-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sidebar-card {
+      background: #fff;
+      border: 1px solid #e8ecee;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+      padding: 18px;
+    }
+    .sidebar-card h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #252b2f;
+      font-size: 12px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef1f2;
+      font-size:1.5rem;
+    }
+    .sidebar-search {
+      display: flex;
+      border: 1px solid #dfe4e7;
+      height: 38px;
+    }
+    .sidebar-search input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 0 11px;
+      color: #555;
+      font-size: 16px;
+    }
+    .sidebar-search button {
+      width: 38px;
+      border: 0;
+      background: #fff;
+      color: #7b878e;
+      cursor: pointer;
+    }
+    .sidebar-tabs {
+      display: flex;
+      gap: 16px;
+      margin: -4px 0 12px;
+      font-size: 12px;
+      color: #9aa3a8;
+    }
+    .sidebar-tabs button {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: inherit;
+      padding: 0 0 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .sidebar-tabs button.active {
+      color: #0879ad;
+      border-bottom-color: #0879ad;
+    }
+    .recent-list,
+    .category-list,
+    .latest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .recent-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 9px;
+      align-items: start;
+      text-decoration: none;
+      color: #333;
+    }
+    .recent-item img {
+      width: 64px;
+      height: 50px;
+      object-fit: cover;
+    }
+    .recent-item span {
+      display: block;
+      font-size: 12px;
+      color: #9aa3a8;
+      margin-bottom: 3px;
+    }
+    .recent-item strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .social-grid a {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .social-grid a:nth-child(1) { background: #3b5998; }
+    .social-grid a:nth-child(2) { background: #55acee; }
+    .social-grid a:nth-child(3) { background: #dd4b39; }
+    .social-grid a:nth-child(4) { background: #1769ff; }
+    .category-list button {
+      border: 0;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f2f3;
+      color: #555;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .category-list button span {
+      color: #0879ad;
+      font-size: 15px;
+    }
+    .latest-list a {
+      color: #555;
+      text-decoration: none;
+      font-size: 15px;
+      line-height: 1.45;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0f2f3;
+    }
+    .sidebar-subscribe {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sidebar-subscribe input {
+      height: 36px;
+      border: 1px solid #dfe4e7;
+      padding: 0 10px;
+      outline: 0;
+      font-size: 10px;
+    }
+    .sidebar-subscribe button {
+      height: 36px;
+      border: 0;
+      background: #0879ad;
+      color: #fff;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .article-card {
+      border: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+    .article-card:hover {
+      transform: none;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+    }
+    .article-card .card-icon-corner {
+      display: none;
+    }
+    .article-image {
+      height: 170px;
+    }
+    .article-content {
+      padding: 16px 16px 18px;
+    }
+    .article-content .article-meta {
+      margin: 0 0 8px;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .article-content .article-meta span:nth-child(2) {
+      display: none;
+    }
+    .article-content .article-meta i {
+      font-size: 14px;
+    }
+    .article-content h3 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.35;
+      min-height: 40px;
+      margin: 0 0 6px;
+      color: #202020;
+      font-weight: 700;
+    }
+    .article-card:hover .article-content h3 {
+      color: #202020;
+    }
+    .article-content p {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #777;
+    }
+    .article-footer,
+    .articles-end {
+      display: none !important;
+    }
+    .load-more-wrap {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pagination-arrow,
+    .pagination-page {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #dfe4e7;
+      border-radius: 50%;
+      background: #fff;
+      color: #6f7d85;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight:300;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pagination-page.active,
+    .pagination-page:hover,
+    .pagination-arrow:hover {
+      background: #0879ad;
+      border-color: #0879ad;
+      color: #fff;
+    }
+    .pagination-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .pagination-arrow:disabled:hover {
+      background: #fff;
+      border-color: #dfe4e7;
+      color: #6f7d85;
+    }
+    .load-more-btn {
+      min-width: 36px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #dfe4e7;
+      background: #fff;
+      color: #8a969e;
+      font-size: 0;
+      box-shadow: none;
+    }
+    .load-more-btn i {
+      display: none;
+    }
+    .load-more-btn,
+    .articles-end { display: none !important; }
+
+    .site-footer {
+      background: #1b2b39;
+      color: rgba(255,255,255,0.75);
+      padding-top: 24px;
+    }
+    .site-footer .container {
+      max-width: 1400px;
+      padding: 0 18px;
+    }
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      align-items: start;
+      gap: 18px;
+      padding-bottom: 18px;
+    }
+    .footer-info h4 {
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .footer-info p,
+    .footer-info a,
+    .footer-social a {
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    .footer-social {
+      margin-top: 4px;
+    }
+    .footer-sda-logo img {
+      height: 36px;
+    }
+    .footer-bottom {
+      font-size: 9px;
+      padding: 8px 0;
+    }
+
+    @media (max-width: 600px) {
+      .blog-layout {
+        grid-template-columns: 1fr;
+      }
+      .blog-sidebar {
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .articles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 360px;
+      }
+      .site-header.header-solid {
+        height: 72px;
+      }
+      .header-top {
+        height: 24px;
+      }
+      .header-nav {
+        height: 48px;
+      }
+      .desktop-nav > .nav-item:nth-child(n+4) {
+        display: none;
+      }
+      .articles-hero {
+        min-height: 210px;
+        height: 210px;
+        padding-top: 72px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -813,7 +1273,7 @@
   <header class="site-header header-solid" role="banner">
     <div class="header-top">
       <div class="header-logo">
-        <a href="index.html" aria-label="Kisii University SDA Church Home">
+        <a href="../../UPGRADED KSUSDA WEBSITE/index.php" aria-label="Kisii University SDA Church Home">
           <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
@@ -834,27 +1294,25 @@
             <a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a>
           </div>
         </div>
-        <div class="nav-item"><a href="events.html">Calendar</a></div>
+        <div class="nav-item"><a href="events.php">Calendar</a></div>
         <div class="nav-item">
-          <a href="ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
+          <a href="../../UPGRADED KSUSDA WEBSITE/ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
-            <a href="ministries/community-outreach.html">Community Outreach</a><a href="ministries/health.html">Health Ministry</a><a href="ministries/youth-and-children.html">Youth &amp; Children</a><a href="ministries/bible-studies.html">Bible Studies</a><a href="ministries/evangelism.html">Evangelism</a>
-            <a href="ministries/new-zion.html">New Zion</a>
-            <a href="ministries/christ-messengers.html">Christ Messengers</a>
-            <a href="ministries/first-fruits.html">First Fruits</a>
-            <a href="ministries/the-sentinels.html">The Sentinels</a>
-            <a href="ministries/hom.html">HOM — Hands On Mission</a>
+          <a href="../../UPGRADED KSUSDA WEBSITE/ministries/health.html">Health Ministry</a>
+            <a href="../../UPGRADED KSUSDA WEBSITE/ministries/new-zion.html">New Zion</a>
+            <a href="../../UPGRADED KSUSDA WEBSITE/ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../../UPGRADED KSUSDA WEBSITE/ministries/first-fruits.html">First Fruits</a>
           </div>
         </div>
-        <div class="nav-item"><a href="../../giving.html">Online Giving</a></div>
-        <div class="nav-item"><a href="/contact.html">Contact Us</a></div>
+        <div class="nav-item"><a href="../../UPGRADED KSUSDA WEBSITE/giving.html">Online Giving</a></div>
+        <div class="nav-item"><a href="../../UPGRADED KSUSDA WEBSITE/contact.html">Contact Us</a></div>
       </div>
       <div class="nav-actions">
         <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
         <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
       </div>
       <div class="header-search-inline" role="search">
-        <form action="search.html" method="get"><input type="text" name="s" placeholder="Search..." aria-label="Search"><button type="submit" aria-label="Search">🔍</button></form>
+        <form action="../../UPGRADED KSUSDA WEBSITE/search.html" method="get"><input type="text" name="s" placeholder="Search..." aria-label="Search"><button type="submit" aria-label="Search">🔍</button></form>
       </div>
     </nav>
   </header>
@@ -862,25 +1320,25 @@
   <nav class="slide-menu" role="navigation" aria-label="Mobile Navigation">
     <div class="menu-header"><button class="menu-close-btn" aria-label="Close Menu">&times;</button></div>
     <div class="menu-search"><form action="search.html" method="get"><input type="text" name="s" placeholder="Search..." aria-label="Search"><button type="submit" aria-label="Search">🔍</button></form></div>
-    <div class="menu-giving"><a href="giving.html" class="giving-pill">❤️ Giving</a></div>
+    <div class="menu-giving"><a href="../../UPGRADED KSUSDA WEBSITE/giving.html" class="giving-pill">❤️ Giving</a></div>
     <div class="menu-nav">
       <div class="menu-nav-item">
-        <div class="menu-nav-link"><a href="about/index.html" style="color:inherit;text-decoration:none;flex:1;">About Us</a><button class="menu-chevron" aria-label="Expand About Us submenu">▼</button></div>
-        <div class="menu-submenu"><a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a></div>
+        <div class="menu-nav-link"><a href="../../UPGRADED KSUSDA WEBSITE/about/index.html" style="color:inherit;text-decoration:none;flex:1;">About Us</a><button class="menu-chevron" aria-label="Expand About Us submenu">▼</button></div>
+        <div class="menu-submenu"><a href="../../UPGRADED KSUSDA WEBSITE//giving.html">Giving</a><a href="about/history.html">History</a><a href="../../UPGRADED KSUSDA WEBSITE/about/in-the-news.html">In the News</a><a href="../../UPGRADED KSUSDA WEBSITE/about/our-pastor.html">Our Pastor</a><a href="../../UPGRADED KSUSDA WEBSITE/about/what-sda-believe.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="../../UPGRADED KSUSDA WEBSITE/about/schools.html">Schools &amp; Education</a><a href="../../UPGRADED KSUSDA WEBSITE/about/nearby-churches.html">Nearby SDA Churches</a></div>
       </div>
-      <div class="menu-nav-item"><a href="events.html" class="menu-nav-link">Calendar</a></div>
+      <div class="menu-nav-item"><a href="events.php" class="menu-nav-link">Calendar</a></div>
       <div class="menu-nav-item">
         <div class="menu-nav-link"><a href="ministries/index.html" style="color:inherit;text-decoration:none;flex:1;">Ministries</a><button class="menu-chevron" aria-label="Expand Ministries submenu">▼</button></div>
-        <div class="menu-submenu"><a href="ministries/community-outreach.html">Community Outreach</a><a href="ministries/health.html">Health Ministry</a><a href="ministries/youth-and-children.html">Youth &amp; Children</a><a href="ministries/bible-studies.html">Bible Studies</a><a href="ministries/evangelism.html">Evangelism</a>
+        <div class="menu-submenu">
+          <a href="ministries/health.html">Health Ministry</a>
           <a href="ministries/new-zion.html">New Zion</a>
           <a href="ministries/christ-messengers.html">Christ Messengers</a>
           <a href="ministries/first-fruits.html">First Fruits</a>
-          <a href="ministries/the-sentinels.html">The Sentinels</a>
-          <a href="ministries/hom.html">HOM — Hands On Mission</a></div>
+          
       </div>
       <div class="menu-nav-item"><a href="../giving.html" class="menu-nav-link">Online Giving</a></div>
       <div class="menu-nav-item"><a href="contact.html" class="menu-nav-link">Contact Us</a></div>
-      <div class="menu-nav-item"><a href="announcements.html" class="menu-nav-link">Announcements</a></div>
+      <div class="menu-nav-item"><a href="announcements.php" class="menu-nav-link">Announcements</a></div>
       <div class="menu-nav-item"><a href="livestream.html" class="menu-nav-link">Livestream</a></div>
       <div class="menu-nav-item"><a href="bulletin.html" class="menu-nav-link">Bulletin</a></div>
       <div class="menu-nav-item"><a href="/food.html" class="menu-nav-link">Food Assistance</a></div>
@@ -895,8 +1353,8 @@
 <section class="articles-hero">
   <div class="hero-overlay"></div>
   <div class="hero-content">
-   
-    <h1>Faith, Life & <span>Real Talk</span> for Campus & Beyond</h1>
+    <h1>Blog Grid</h1>
+    <div class="hero-breadcrumb"><span>Home</span><b>&nbsp;&nbsp;›&nbsp;&nbsp;</b><span>Blog Grid</span></div>
     <p>Honest conversations about anxiety, loneliness, purpose, purity, and finding God in the everyday. Explore articles written for real life.</p>
     <div class="hero-search">
       <div class="search-box">
@@ -921,6 +1379,8 @@
 
 <!-- ==================== ARTICLE GRID ==================== -->
 <section style="background: var(--section-alt-bg); padding: 3rem 1.5rem 5rem; transition: var(--transition-theme);">
+  <div class="blog-layout">
+    <main class="blog-main">
   <!-- Category Filter -->
   <div class="category-filter fade-in-up">
     <button class="category-btn active" data-category="all">All Articles</button>
@@ -943,14 +1403,58 @@
     <p style="color:var(--text-muted); font-size:0.9rem;">Try adjusting your search or filter to find what you're looking for.</p>
   </div>
 
-  <!-- Load More Button -->
-  <div class="load-more-wrap">
+  <!-- Pagination -->
+  <div class="load-more-wrap" id="paginationControls">
     <button class="load-more-btn" id="loadMoreBtn">
       <i class="fas fa-chevron-down"></i> Load More Articles
     </button>
     <p class="articles-end" id="articlesEnd">
       <i class="fas fa-check-circle" style="color:var(--teal);"></i> You've reached the end — all articles loaded.
     </p>
+  </div>
+    </main>
+    <aside class="blog-sidebar" aria-label="Blog sidebar">
+      <section class="sidebar-card">
+        <h3>Search</h3>
+        <div class="sidebar-search">
+          <input type="search" id="sidebarSearchInput" placeholder="Search stories..." aria-label="Search stories">
+          <button type="button" id="sidebarSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3>Recent Stories</h3>
+        <div class="recent-list" id="recentStories"></div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3>Follow Us</h3>
+        <div class="social-grid">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> Twitter</a>
+          <a href="mailto:info@kisiiuniversitysdachurch.org"><i class="fas fa-envelope"></i> Email</a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3>Categories</h3>
+        <div class="category-list" id="sidebarCategories"></div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3>Latest</h3>
+        <div class="latest-list" id="latestStories"></div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3>Subscribe</h3>
+        <form class="sidebar-subscribe" id="sidebarSubscribe">
+          <input type="email" placeholder="Enter your email" required aria-label="Email address">
+          <button type="submit">Subscribe for updates</button>
+        </form>
+      </section>
+    </aside>
   </div>
 </section>
 
@@ -966,7 +1470,7 @@
     </form>
   </div>
 </section>
-<script src="/js/main.js"></script>
+<script src="../js/main.js"></script>
 <!-- ==================== FOOTER ==================== -->
 <footer class="site-footer" role="contentinfo">
   <div class="container">
@@ -994,7 +1498,7 @@
     <div class="cookie-buttons"><button class="cookie-accept">Accept</button><button class="cookie-reject">Reject</button></div>
   </div>
 </div>
-<script src="js/main.js"></script>
+<script src="../js/main.js"></script>
 
 <script>
   // ==================== THEME TOGGLE ====================
@@ -1087,7 +1591,7 @@
       date: "March 15, 2026",
       readTime: "8 min read",
       image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80",
-      link: "articles/dealing-with-anxiety.html"
+      link: "../../UPGRADED KSUSDA WEBSITE/article/how-to-deal-with-axiety.html"
     },
     {
       id: 2,
@@ -1099,7 +1603,7 @@
       date: "March 12, 2026",
       readTime: "6 min read",
       image: "https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=600&q=80",
-      link: "/article/lonely-in-campus.html"
+      link: "../../UPGRADED KSUSDA WEBSITE/article/lonely-in-campus.html"
     },
     {
       id: 3,
@@ -1111,7 +1615,7 @@
       date: "March 10, 2026",
       readTime: "7 min read",
       image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
-      link: "/article/burn-out.html"
+      link: "../../UPGRADED KSUSDA WEBSITE/article/burn-out.html"
     },
     {
       id: 4,
@@ -1135,7 +1639,7 @@
       date: "March 5, 2026",
       readTime: "8 min read",
       image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80",
-      link: "/article/dating.html"
+      link: "../../UPGRADED KSUSDA WEBSITE/article/dating.html"
     },
     {
       id: 6,
@@ -1356,7 +1860,7 @@
   ];
 
   // ==================== STATE ====================
-  const ITEMS_PER_PAGE = 6;
+  const ITEMS_PER_PAGE = 9;
   let currentPage = 1;
   let currentFilter = 'all';
   let currentSearch = '';
@@ -1400,20 +1904,17 @@
 
   // ==================== RENDER ARTICLES ====================
   function renderArticles(reset = false) {
-    if (reset) {
-      grid.innerHTML = '';
-      displayedArticles = [];
-    }
+    grid.innerHTML = '';
+    displayedArticles = [];
 
-    const startIndex = displayedArticles.length;
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     const endIndex = startIndex + ITEMS_PER_PAGE;
     const newArticles = filteredArticles.slice(startIndex, endIndex);
 
     if (newArticles.length === 0 && displayedArticles.length === 0) {
       grid.style.display = 'none';
       noResults.style.display = 'block';
-      loadMoreBtn.classList.add('hidden');
-      articlesEnd.classList.remove('visible');
+      document.getElementById('paginationControls').innerHTML = '';
       updateSearchStats();
       return;
     }
@@ -1450,17 +1951,43 @@
       displayedArticles.push(article);
     });
 
-    // Update load more button visibility
-    if (displayedArticles.length >= filteredArticles.length) {
-      loadMoreBtn.classList.add('hidden');
-      articlesEnd.classList.add('visible');
-    } else {
-      loadMoreBtn.classList.remove('hidden');
-      articlesEnd.classList.remove('visible');
+    updateSearchStats();
+    renderPagination();
+    observeNewElements();
+  }
+
+  function renderPagination() {
+    const pagination = document.getElementById('paginationControls');
+    const totalPages = Math.max(1, Math.ceil(filteredArticles.length / ITEMS_PER_PAGE));
+
+    if (totalPages <= 1) {
+      pagination.innerHTML = '';
+      return;
     }
 
-    updateSearchStats();
-    observeNewElements();
+    let html = `
+      <button class="pagination-arrow" data-page="${currentPage - 1}" aria-label="Previous page" ${currentPage === 1 ? 'disabled' : ''}>‹</button>
+    `;
+
+    for (let page = 1; page <= totalPages; page++) {
+      html += `<button class="pagination-page ${page === currentPage ? 'active' : ''}" data-page="${page}" aria-label="Page ${page}">${page}</button>`;
+    }
+
+    html += `
+      <button class="pagination-arrow" data-page="${currentPage + 1}" aria-label="Next page" ${currentPage === totalPages ? 'disabled' : ''}>›</button>
+    `;
+    pagination.innerHTML = html;
+
+    pagination.querySelectorAll('[data-page]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (button.disabled) return;
+        const page = Number(button.dataset.page);
+        if (page < 1 || page > totalPages) return;
+        currentPage = page;
+        renderArticles(true);
+        document.getElementById('articlesGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
   }
 
   // ==================== TOGGLE LIKE/SAVE ====================
@@ -1477,12 +2004,6 @@
       icon.className = 'far fa-heart';
     }
   }
-
-  // ==================== LOAD MORE ====================
-  loadMoreBtn.addEventListener('click', () => {
-    currentPage++;
-    renderArticles(false);
-  });
 
   // ==================== CATEGORY FILTER ====================
   categoryBtns.forEach(btn => {
@@ -1554,6 +2075,68 @@
   }
 
   // ==================== INIT ====================
+  function renderSidebar() {
+    const recent = document.getElementById('recentStories');
+    const latest = document.getElementById('latestStories');
+    const categories = document.getElementById('sidebarCategories');
+
+    recent.innerHTML = articles.slice(0, 5).map(article => `
+      <a class="recent-item" href="${article.link}">
+        <img src="${article.image}" alt="">
+        <div>
+          <span>${article.date}</span>
+          <strong>${article.title}</strong>
+        </div>
+      </a>
+    `).join('');
+
+    latest.innerHTML = articles.slice(0, 5).map(article => `
+      <a href="${article.link}">
+        ${article.title}
+      </a>
+    `).join('');
+
+    const categoryCounts = articles.reduce((counts, article) => {
+      counts[article.categoryLabel] = (counts[article.categoryLabel] || 0) + 1;
+      return counts;
+    }, {});
+
+    categories.innerHTML = Object.entries(categoryCounts).map(([label, count]) => `
+      <button type="button" data-category-label="${label}">
+        ${label}<span>${count}</span>
+      </button>
+    `).join('');
+
+    categories.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        const label = button.dataset.categoryLabel;
+        const matchingArticle = articles.find(article => article.categoryLabel === label);
+        if (!matchingArticle) return;
+        const filterButton = document.querySelector(`.category-btn[data-category="${matchingArticle.category}"]`);
+        if (filterButton) filterButton.click();
+      });
+    });
+  }
+
+  const sidebarSearchInput = document.getElementById('sidebarSearchInput');
+  const sidebarSearchBtn = document.getElementById('sidebarSearchBtn');
+  function runSidebarSearch() {
+    currentSearch = sidebarSearchInput.value;
+    applyFilters();
+    document.getElementById('articlesGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  sidebarSearchBtn.addEventListener('click', runSidebarSearch);
+  sidebarSearchInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') runSidebarSearch();
+  });
+
+  document.getElementById('sidebarSubscribe').addEventListener('submit', event => {
+    event.preventDefault();
+    event.currentTarget.reset();
+    alert('Thank you for subscribing!');
+  });
+
+  renderSidebar();
   renderTopics();
   applyFilters();
   

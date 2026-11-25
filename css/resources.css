@@ -159,7 +159,7 @@
 
 .resources-page .like-btn {
   background: none;
-  border: 2px solid var(--secondary);
+  border: 2px solid teal;
   color: var(--secondary);
   padding: 8px 20px;
   border-radius: 50px;
@@ -264,7 +264,7 @@
 }
 
 .resources-page .submit-btn {
-  background-color: var(--secondary);
+  background-color: teal;
   color: white;
   border: none;
   padding: 12px 30px;
@@ -276,7 +276,7 @@
 }
 
 .resources-page .submit-btn:hover {
-  background-color: #2980b9;
+  background-color: rgb(8, 79, 79);
 }
 
 .resources-page .comments-list {
@@ -289,7 +289,7 @@
   padding: 20px;
   margin-bottom: 20px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  border-left: 3px solid var(--secondary);
+  border-left: 3px solid teal;
 }
 
 .resources-page .comment-header {
@@ -359,7 +359,7 @@
 }
 
 .resources-page .sermon-link:hover {
-  color: var(--secondary);
+  color: teal;
 }
 
 .resources-page .sermon-date {
@@ -597,7 +597,7 @@
 }
 
 .resources-page .download-btn:hover {
-  background: #2980b9;
+  background: #0d5979;
   color: var(--white);
 }
 
@@ -897,12 +897,12 @@
 /* Ellen G. White Quotes Carousel */
 .resources-page .ellen-white-widget {
   background: linear-gradient(135deg, #f5f7fa 0%, #e8f1f7 100%);
-  border-left: 5px solid #8b5cf6;
+  border-left: 5px solid teal;
   position: relative;
 }
 
 .resources-page .ellen-white-widget .widget-title {
-  color: #8b5cf6;
+  color: teal;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -936,7 +936,7 @@
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  border-left: 4px solid #8b5cf6;
+  border-left: 4px solid teal;
 }
 
 .resources-page .egw-quote p {
@@ -951,7 +951,7 @@
 .resources-page .egw-quote footer {
   font-family: var(--font-body);
   font-size: 0.85rem;
-  color: #8b5cf6;
+  color: teal;
   font-weight: 600;
   display: block;
   text-align: right;
@@ -971,7 +971,7 @@
 }
 
 .resources-page .carousel-btn {
-  background: #8b5cf6;
+  background: teal;
   border: none;
   color: white;
   width: 36px;
@@ -986,7 +986,7 @@
 }
 
 .resources-page .carousel-btn:hover {
-  background: #7c3aed;
+  background: teal;
   transform: scale(1.1);
 }
 
@@ -997,7 +997,7 @@
 .resources-page .quote-counter {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  color: #8b5cf6;
+  color: teal;
   font-weight: 600;
   min-width: 50px;
   text-align: center;
@@ -1068,7 +1068,7 @@
 .egw-quotes-section .egw-quote footer {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  color: #8b5cf6;
+  color: teal;
   font-weight: 600;
   display: block;
   text-align: center;
@@ -1083,7 +1083,7 @@
 }
 
 .egw-quotes-section .carousel-btn {
-  background: #8b5cf6;
+  background: teal;
   border: none;
   color: white;
   width: 44px;
@@ -1099,7 +1099,7 @@
 }
 
 .egw-quotes-section .carousel-btn:hover {
-  background: #7c3aed;
+  background: teal;
   transform: scale(1.12);
   box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
 }
@@ -1111,7 +1111,7 @@
 .egw-quotes-section .quote-counter {
   font-family: var(--font-body);
   font-size: 1rem;
-  color: #8b5cf6;
+  color: #aaa;
   font-weight: 700;
   min-width: 60px;
   text-align: center;
@@ -1148,7 +1148,7 @@
 }
 
 .blog-post .post-meta i {
-  color: #8b5cf6;
+  color: teal;
   margin-right: 5px;
 }
 
@@ -1176,7 +1176,7 @@
 }
 
 .blog-post .post-content a {
-  color: #8b5cf6;
+  color: teal;
   text-decoration: none;
   font-weight: 600;
 }
@@ -1187,7 +1187,7 @@
 
 .blog-post .scripture-box {
   background: #f0f8ff;
-  border-left: 5px solid #8b5cf6;
+  border-left: 5px solid teal;
   padding: 20px;
   margin: 25px 0;
   border-radius: 4px;
@@ -1215,8 +1215,8 @@
 
 .blog-post .like-btn {
   background: #f0f0f0;
-  border: 2px solid #8b5cf6;
-  color: #8b5cf6;
+  border: 2px solid teal;
+  color: rgb(10, 62, 62);
   padding: 8px 16px;
   border-radius: 25px;
   cursor: pointer;
@@ -1225,12 +1225,12 @@
 }
 
 .blog-post .like-btn:hover {
-  background: #8b5cf6;
+  background: teal;
   color: white;
 }
 
 .blog-post .like-btn.liked {
-  background: #8b5cf6;
+  background: rgb(6, 73, 73);
   color: white;
 }
 
@@ -1259,7 +1259,7 @@
 }
 
 .blog-post .share-btn:hover {
-  background: #8b5cf6;
+  background: teal;
   color: white;
 }
 
