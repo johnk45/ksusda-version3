@@ -163,13 +163,13 @@
        
        BACKEND ENDPOINT STRUCTURE:
        
-       POST /api/mpesa/stkpush
+       POST giving-backend-php/api/stkpush.php
        {
-         "phone": "254712345678",
+         "phoneNumber": "254712345678",
          "amount": 1000,
          "accountReference": "KUSDA-TITHE",
          "transactionDesc": "Tithe & Offerings - Kisii University SDA Church",
-         "donations": [
+         "offerings": [
            { "name": "Tithe", "amount": 500 },
            { "name": "Church Budget", "amount": 500 }
          ]
@@ -178,14 +178,13 @@
        RESPONSE:
        {
          "success": true,
-         "CheckoutRequestID": "ws_CO_DMZ_123456789_...",
-         "MerchantRequestID": "12345-67890-1",
-         "ResponseDescription": "Success. Request accepted for processing"
+         "data": {
+           "checkoutRequestId": "ws_CO_DMZ_123456789_..."
+         }
        }
        
        Then poll for completion:
-       POST /api/mpesa/query
-       { "CheckoutRequestID": "ws_CO_DMZ_123456789_..." }
+       GET giving-backend-php/api/status.php?id=ws_CO_DMZ_123456789_...
        
        SAFARICOM DARAJA API SETUP:
        1. Register at https://developer.safaricom.co.ke
@@ -202,15 +201,14 @@
     var transDesc = 'Tithe & Offerings - Kisii University SDA Church';
 
     var payload = {
-      phone: phone,
+      phoneNumber: phone,
       amount: Math.ceil(amount),
       accountReference: accountRef,
       transactionDesc: transDesc,
-      donations: donations
+      offerings: donations
     };
 
-    // ── PRODUCTION: Replace this URL with your backend endpoint ──
-    var API_URL = '/api/mpesa/stkpush';
+    var API_URL = 'giving-backend-php/api/stkpush.php';
 
     fetch(API_URL, {
       method: 'POST',
@@ -222,17 +220,15 @@
       return res.json();
     })
     .then(function (data) {
-      if (data.success) {
-        // Start polling for result
-        pollSTKResult(data.CheckoutRequestID, phone, amount);
+      if (data.success && data.data && data.data.checkoutRequestId) {
+        pollSTKResult(data.data.checkoutRequestId, phone, amount);
       } else {
         showSTKError(data.message || 'STK push request failed. Please try again.');
       }
     })
     .catch(function (err) {
       console.error('STK Push Error:', err);
-      // DEMO MODE: simulate STK push for testing
-      simulateSTKPush(phone, amount);
+      showSTKError('Could not send the payment request. Please try again or contact the church treasurer.');
     });
   }
 
@@ -249,40 +245,25 @@
         return;
       }
 
-      fetch('/api/mpesa/query', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ CheckoutRequestID: checkoutId })
+      fetch('giving-backend-php/api/status.php?id=' + encodeURIComponent(checkoutId))
+      .then(function (res) {
+        if (!res.ok) throw new Error('Status check failed: ' + res.status);
+        return res.json();
       })
-      .then(function (res) { return res.json(); })
       .then(function (data) {
-        if (data.ResultCode === '0' || data.ResultCode === 0) {
+        var result = data.data || {};
+        if (result.ResultCode === '0' || result.ResultCode === 0) {
           clearInterval(pollInterval);
-          showSTKSuccess(phone, amount, data.MpesaReceiptNumber || '');
-        } else if (data.ResultCode && data.ResultCode !== '0') {
+          showSTKSuccess(phone, amount, result.mpesaReceiptNumber || '');
+        } else if (result.ResultCode !== undefined && result.ResultCode !== null && result.ResultCode !== '0' && result.ResultCode !== 0) {
           clearInterval(pollInterval);
-          showSTKError(data.ResultDesc || 'Transaction was cancelled or failed.');
+          showSTKError(result.ResultDesc || 'Transaction was cancelled or failed.');
         }
         // Otherwise keep polling
       })
       .catch(function () {
         // Network error during poll, continue
       });
-    }, 3000);
-  }
-
-  // ─── DEMO: Simulated STK Push (remove in production) ───
-  function simulateSTKPush(phone, amount) {
-    modalBody.innerHTML =
-      '<div class="modal-status">' +
-        '<div class="spinner"></div>' +
-        '<p style="font-weight:600;color:#333">⚠️ Demo Mode</p>' +
-        '<p>Backend not connected. Simulating STK push to <strong>+' + phone + '</strong>…</p>' +
-        '<p style="font-size:0.78rem;color:#888">In production, connect your Safaricom Daraja API backend.</p>' +
-      '</div>';
-
-    setTimeout(function () {
-      showSTKSuccess(phone, amount, 'DEMO' + Date.now().toString().slice(-8));
     }, 3000);
   }
 

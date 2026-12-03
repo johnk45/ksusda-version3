@@ -15,196 +15,7 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
-  <style>
-    :root {
-      --ink: #17212b;
-      --muted: #78818a;
-      --red: #e51d43;
-      --navy: #101b25;
-      --paper: #fff;
-      --soft: #f7f8f9;
-      --content: 1110px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    strong, b { font-weight: 500; }
-    h1, h2, h3 { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; }
-    .whatsapp-float { position: fixed; z-index: 20; right: 24px; bottom: 24px; display: grid; width: 58px; height: 58px; place-items: center; color: #fff; background: #25d366; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.24); transition: background .2s ease, transform .2s ease; }
-    .whatsapp-float:hover { background: #1ebe5d; transform: translateY(-3px); }
-    .whatsapp-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
-
-    .topline {
-      height: 24px;
-      color: #78818a;
-      background: #f6f7f8;
-      font-size: 1rem;
-    }
-    .topline .container, .topline-left, .topline-right {
-      display: flex;
-      align-items: center;
-      height: 100%;
-    }
-    .topline .container { justify-content: space-between; }
-    .topline-left, .topline-right { gap: 18px; }
-    .topline b { color: var(--red); }
-
-    .navbar {
-      position: relative;
-      z-index: 2;
-      height: 76px;
-      background: #fff;
-    }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-    .brand { display: inline-flex; align-items: center; gap: 8px; font: 800 20px/1.2 "Montserrat", Arial, sans-serif; letter-spacing: -.8px; }
-    .brand-mark { width: 31px; height: 30px; color: var(--red); }
-    .brand span span { color: var(--red); }
-    .nav-links { display: flex; align-items: center; gap: 27px; padding: 0; margin: 0; list-style: none; }
-    .nav-links a { font-size: 1rem; font-weight: 500; text-transform: uppercase; }
-    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--red); }
-    .nav-cta, .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 0 19px;
-      color: #fff;
-      background: var(--red);
-      border: 0;
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: .45px;
-      text-transform: uppercase;
-      transition: background .2s ease, transform .2s ease;
-    }
-    .nav-cta:hover, .button:hover { background: #bd1535; transform: translateY(-1px); }
-    .menu-toggle { display: none; }
-    button { font: inherit; }
-
-    
-   
-   
-
-    .departments-hero {
-  position: relative;
-  padding: 80px 0 72px;
-  color: #fff;
-  background: linear-gradient(90deg, rgba(16,27,37,.9), rgba(16,27,37,.45)),
-    url("../images/ksuda.jpeg") center 48% / cover no-repeat;
-}
-.departments-hero .eyebrow { color: #ffb6c4; }
-.departments-hero h1 { max-width: 720px; margin: 0; font-size: clamp(36px, 6vw, 62px); line-height: 1.08; }
-.departments-hero p { max-width: 620px; margin: 18px 0 0; color: #e4e9ed; }
-.departments-page { padding: 76px 0 90px; background: #f7f8f9; }
-.departments-heading { max-width: 670px; margin: 0 auto 38px; text-align: center; }
-.departments-heading p { color: var(--muted); }
-.department-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.department-item { align-self: start; background: #fff; border: 1px solid #e5e9ec; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,27,37,.04); }
-.department-item summary { display: flex; align-items: center; gap: 14px; padding: 19px 20px; cursor: pointer; list-style: none; font: 700 15px "Montserrat", sans-serif; }
-.department-item summary::-webkit-details-marker { display: none; }
-.department-item summary::after { content: "+"; margin-left: auto; color: var(--red); font: 400 24px "Roboto", sans-serif; }
-.department-item[open] summary::after { content: "−"; }
-.department-number { color: var(--red); font-size: 13px; letter-spacing: 1px; }
-.department-item p { padding: 0 20px 20px 53px; margin: 0; color: var(--muted); line-height: 1.75; }
-.department-item[open] { border-color: #f0b5c1; }
-@media (max-width: 650px) {
-  .department-list { grid-template-columns: 1fr; }
-  .departments-page { padding: 56px 0; }
-}
-
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-
-    @media (max-width: 900px) {
-      .topline { display: none; }
-      .navbar { height: 66px; }
-      .menu-toggle {
-        display: block;
-        padding: 9px 12px;
-        color: var(--ink);
-        background: transparent;
-        border: 1px solid #e5e7e9;
-        font-size: 1rem;
-        font-weight: 500;
-      }
-      .nav-links {
-        position: absolute;
-        top: 66px;
-        right: 0;
-        left: 0;
-        display: none;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 24px 18px;
-        background: #fff;
-        box-shadow: 0 12px 18px rgba(0,0,0,.1);
-      }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links li { padding: 11px 0; border-bottom: 1px solid #f0f1f2; }
-      .nav-cta { margin-top: 10px; }
-      .container { width: min(100% - 36px, var(--content)); }
-      .page-hero, .hero-content { min-height: 250px; }
-      .intro { padding: 60px 0; }
-      .intro-grid, .sector-grid, .project-layout { grid-template-columns: 1fr; gap: 34px; }
-      .core-values { padding: 60px 0; }
-      .core-values-grid { grid-template-columns: 1fr 1fr; }
-      .intro-photo, .intro-photo img { min-height: 300px; height: 300px; }
-      .intro-copy { padding: 0; }
-      .stats { padding: 32px 0; }
-      .stats-grid { grid-template-columns: 1fr 1fr; row-gap: 27px; }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat strong { font-size: 29px; }
-      .sectors { padding: 60px 0; }
-      .sector-grid { gap: 27px; }
-      .projects { padding-bottom: 60px; }
-      .project-card, .project-card img { min-height: 245px; height: 245px; }
-      .project-copy { max-width: 500px; }
-      .project-cta, .cta-content { min-height: 320px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-      .footer-nav { flex-wrap: wrap; gap: 8px 20px; padding: 0 10px 20px; }
-      .footer-nav a { padding-top: 13px; }
-    }
-    @media (max-width: 460px) {
-      .breadcrumbs { right: 18px; font-size: 1rem; }
-      .project-cards { grid-template-columns: 1fr; }
-      .core-values-grid { grid-template-columns: 1fr; }
-      .core-value-card { min-height: 0; }
-      .project-card, .project-card img { height: 300px; }
-      .sector-list { column-gap: 18px; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .gallery img { height: 80px; }
-      .whatsapp-float { right: 17px; bottom: 17px; width: 54px; height: 54px; }
-    }
-    .team-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-    .team-card img { height: 260px; }
-  .team-card img{filter: saturate(.88) contrast(1.03); }
-
-
-  .departments-page { padding: 70px 0 90px; background: #f7f6f2; }
-.departments-heading { max-width: 700px; margin: 0 auto 38px; text-align: center; }
-.departments-heading p { color: var(--muted); }
-.department-list { max-width: 850px; margin: auto; }
-.department-item { margin: 12px 0; background: #fff; border: 1px solid #e8e6e0; border-radius: 6px; }
-.department-item summary { padding: 19px 22px; cursor: pointer; font: 700 16px "Montserrat", sans-serif; }
-.department-item summary::marker { color: var(--red); }
-.department-item p { padding: 0 22px 18px; margin: 0; color: var(--muted); }
-.department-item[open] { border-left: 4px solid var(--red); }
-  </style>
+  
 </head>
 <body>
  
@@ -290,45 +101,67 @@
     </nav>
   </header>
 
-  <main>
+  
    
 
-    
-   <main>
-  <section class="departments-hero" aria-labelledby="page-title">
+
+       
+  <section class="section worldwide-section" style="background:white;">
     <div class="container">
-      <span class="eyebrow">Kisii University SDA Church</span>
-      <h1 id="page-title">Find your place.<br>Make a difference.</h1>
-      <p>Discover the ministries that help our church worship, grow in faith, care for one another, and serve the community.</p>
+      <h2 class="section-title">1. STEWARDSHIP MINISTRIES DEPARTMENT</h2>
+      <p>
+        The Stewardship Department of the Kisii University Seventh-day Adventist Church inspires and equips members to faithfully manage everything God entrusts to them—including their time, talents, health, and finances. Rooted in the belief that God owns all things, the department promotes daily discipleship, responsible living, and faithful returning of tithes and offerings to support local ministry and global mission.
+      </p>
+ <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Stewardship
+    </div>
+  </section>
+  <section class="section worldwide-section">
+    <div class="container">
+      <h2 class="section-title">2. EVANGELISM MINISTRIES DEPARTMENT</h2>
+      <p>
+        In this department, the Seventh-day Adventist Church mobilizes, trains, and equips members to share the everlasting gospel of Jesus Christ within their local communities and beyond. Through personal witnessing, Bible studies, public campaigns, and community outreach, the Evangelism Department helps win souls for God's kingdom and nurture new believers into active church fellowship.
+      </p>
+      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Evangelism
+    </div>
+  </section>
+  <section class="section worldwide-section" style="background:white;">
+    <div class="container">
+      <h2 class="section-title">3. HEALTH MINISTRIES DEPARTMENT</h2>
+      <p>
+        In this department, the Seventh-day Adventist Church promotes physical, mental, and spiritual well-being as essential parts of Christian living. Through health seminars, wellness screenings, nutrition education, and community outreach, the Health Ministries Department empowers members and neighbors to honor God with their bodies and embrace a balanced, healthful lifestyle.
+      </p>
+      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Health Ministry in KSUSDA Church
     </div>
   </section>
 
-  <section class="departments-page">
+  <section class="section worldwide-section">
     <div class="container">
-      <header class="departments-heading">
-        <span class="eyebrow">Our Ministries</span>
-        <h2>There’s a place for you at KSUSDA</h2>
-        <p>Explore a department below to learn what it does and how you can get involved.</p>
-      </header>
-
-      <div class="department-list">
-        <details class="department-item"><summary><span class="department-number">01</span>Sabbath School</summary><p>Study the Bible, share faith, and build friendships through welcoming weekly classes.</p></details>
-        <details class="department-item"><summary><span class="department-number">02</span>Youth &amp; Campus Ministries</summary><p>Encourage students and young adults through fellowship, discipleship, and faith-centered activities.</p></details>
-        <details class="department-item"><summary><span class="department-number">03</span>Personal Ministries &amp; Outreach</summary><p>Share Christ’s love through community service, visitation, and outreach programs.</p></details>
-        <details class="department-item"><summary><span class="department-number">04</span>Music &amp; Worship</summary><p>Help lead the congregation in praise and worship through music and service.</p></details>
-        <details class="department-item"><summary><span class="department-number">05</span>Children’s Ministries</summary><p>Help children learn about Jesus in a caring, welcoming, and age-appropriate environment.</p></details>
-        <details class="department-item"><summary><span class="department-number">06</span>Women’s Ministries</summary><p>Foster spiritual growth, fellowship, and service among women in the church and community.</p></details>
-        <details class="department-item"><summary><span class="department-number">07</span>Men’s Ministries</summary><p>Build fellowship and support men in spiritual growth, family life, and service.</p></details>
-        <details class="department-item"><summary><span class="department-number">08</span>Health Ministries</summary><p>Promote healthy living and practical care for the wellbeing of our church community.</p></details>
-        <details class="department-item"><summary><span class="department-number">09</span>Communication &amp; Media</summary><p>Share church news and keep members and visitors connected with KSUSDA programs.</p></details>
-        <details class="department-item"><summary><span class="department-number">10</span>Stewardship</summary><p>Encourage faithful use of our time, talents, resources, and spiritual gifts.</p></details>
-      </div>
+      <h2 class="section-title">4. DECONRY DEPARTMENT</h2>
+      <p>
+        In this department, deacons and deaconesses serve the congregation through practical care, reverence, and support for church operations. From welcoming members, assisting with communion and baptism services, and maintaining church facilities to visiting the sick and helping those in need, the Deaconry Department ensures a warm, orderly, and caring environment for worship and fellowship.
+      </p>
+      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Deconry
+    </div>
+  </section>
+  <section class="section worldwide-section" style="background:white;">
+    <div class="container">
+      <h2 class="section-title">5. MUSIC MINISTRIES DEPARTMENT</h2>
+      <p>
+        In this department, the Seventh-day Adventist Church leads the congregation in uplifting, Christ-centered worship through song and instrumental praise. By coordinating choirs, praise teams, and special music for services and outreach events, the Music Department uses the gift of music to glorify God, inspire spiritual growth, and draw hearts closer to Him.
+      </p>
+      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Music & Songs
     </div>
   </section>
 
- 
-  </main>
-
+  <section class="section worldwide-section">
+    <div class="container">
+      <h2 class="section-title">5. NURTURE AND RENTENTION</h2>
+      <p>
+        In this department, the Seventh-day Adventist Church focuses on welcoming, mentoring, and spiritually grounding both new and existing members in Christ. Through discipleship programs, small groups, regular visitation, and compassionate follow-up, the Nurture and Retention Department ensures every member feels valued, supported, and actively connected to the church family.
+      </p>
+      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Nurture And Rentention
+    </div>
+  </section>
  
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer" role="contentinfo">
