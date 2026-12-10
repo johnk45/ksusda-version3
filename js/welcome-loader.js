@@ -5,7 +5,7 @@
     return;
   }
 
-  const hideDelay = 10000;
+  const hideDelay = 3000;
 
   window.setTimeout(() => {
     loader.classList.add('is-hidden');

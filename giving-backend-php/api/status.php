@@ -1,21 +1,44 @@
 <?php
-$checkoutId = $_GET['id'];
-$pdo = new PDO("mysql:host=".DB_HOST.";dbname=".DB_NAME, DB_USER, DB_PASS);
-$stmt = $pdo->prepare("SELECT status, result_code, result_desc, mpesa_receipt_number FROM mpesa_transactions WHERE checkout_request_id = ?");
-$stmt->execute([$checkoutId]);
-$row = $stmt->fetch(PDO::FETCH_ASSOC);
+header('Content-Type: application/json');
+require_once __DIR__ . '/../config.php';
 
-if ($row) {
-    // Mimic Safaricom's response format for your JS
-    $resultCode = ($row['status'] === 'success') ? 0 : ($row['result_code'] ?? 1);
+$checkoutId = $_GET['id'] ?? '';
+if (!$checkoutId) {
+    echo json_encode(['success' => false, 'message' => 'Missing id']);
+    exit;
+}
+
+try {
+    $pdo = new PDO(
+        'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USER, DB_PASS,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    );
+
+    $stmt = $pdo->prepare(
+        "SELECT status, result_code, result_desc, mpesa_receipt
+         FROM mpesa_transactions WHERE checkout_request_id = ?"
+    );
+    $stmt->execute([$checkoutId]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        echo json_encode(['success' => false, 'message' => 'Not found']);
+        exit;
+    }
+
+    $resultCode = ($row['status'] === 'success') ? 0
+                : (($row['status'] === 'failed')  ? ($row['result_code'] ?? 1) : null);
+
     echo json_encode([
         'success' => true,
         'data' => [
-            'ResultCode' => $resultCode,
-            'ResultDesc' => $row['result_desc'] ?? 'Pending',
-            'mpesaReceiptNumber' => $row['mpesa_receipt_number']
-        ]
+            'ResultCode'         => $resultCode,
+            'ResultDesc'         => $row['result_desc'] ?? 'Pending',
+            'mpesaReceiptNumber' => $row['mpesa_receipt'],
+        ],
     ]);
-} else {
-    echo json_encode(['success' => false, 'message' => 'Transaction not found']);
+
+} catch (Throwable $e) {
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }

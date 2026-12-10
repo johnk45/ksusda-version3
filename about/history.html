@@ -8,6 +8,37 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    .page-hero {
+      position: relative;
+      min-height: 320px;
+      color: #fff;
+      background: #253749 url("../images/ksuda.jpeg") center 48% / cover no-repeat;
+    }
+    .page-hero::before, .stats::before, .project-cta::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: rgba(13, 27, 44, .68);
+    }
+    .hero-content { position: relative; z-index: 1; display: flex; align-items: center; min-height: 320px; }
+    .hero-content h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; color:#fff;}
+    .breadcrumbs {
+      position: absolute;
+      right: max(calc((100vw - 1110px) / 2), 24px);
+      bottom: 0;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 11px 17px;
+      color: #fff;
+      background: rgb(10, 117, 117);
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .breadcrumbs span { opacity: .7; }
+  </style>
 
 </head>
 <body>
@@ -184,26 +215,17 @@
   </nav>
 
   <!-- ===== HERO ===== -->
-  <section class="hero hero-page" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1400&q=80');" role="banner">
-    <div class="hero-content">
-      <h1 class="hero-title">Church History</h1>
-      <p class="hero-subtitle">Discover the rich history of Kisii University Seventh-day Adventist Church — from its humble beginnings to a thriving campus ministry.</p>
-       <a href="#history-overview" class="btn btn-teal btn-lg" aria-label="View Church History">View History</a>
-      
-    </div>
-  </section>
+   <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">About KSUSDA</h1></div>
+      <div class="breadcrumbs"><a href="#" style="color:#fff;">Home</a><span>/</span><span style="color:#fff;">About Us</span><span>/</span><span style="color:#fff;">History</span></div>
+    </section>
 
-  <!-- ===== BREADCRUMB ===== -->
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span> <a href="index.html">About Us</a> <span>›</span> History
-    </nav>
-  </div>
-
+  
   <!-- ===== PAGE CONTENT ===== -->
-  <section class="page-content">
-    <div class="page-layout full-width">
-    
+ 
+     <section class="section">
+    <div class="container story-layout">
+      <div class="content-block">
 
       <main class="page-main" role="main">
         <h1>Our Church History</h1>

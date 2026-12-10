@@ -3,7 +3,7 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 // frontend_events.php - Public page for members to view events
-require_once '../UPGRADED KSUSDA WEBSITE/admin/config/database.php';
+require_once 'admin/config/database.php';
 
 if(session_status() == PHP_SESSION_NONE){
     session_start();

@@ -99,6 +99,9 @@
 
   // ─── CONTINUE TO DONATE ───
   continueBtn.addEventListener('click', function () {
+      if (this.disabled) return;
+    this.disabled = true;
+    this.textContent = 'PROCESSING...';
     var donations = gatherDonations();
     if (donations.length === 0) {
       showToast('Please enter at least one offering amount.');

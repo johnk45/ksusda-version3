@@ -8,6 +8,53 @@
   <link rel="stylesheet" href="../css/styles.css">
  <link rel="icon" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    .potluck-layout {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .potluck-content {
+      min-width: 0;
+    }
+
+    .potluck-image {
+      min-height: 280px;
+    }
+
+    @media (max-width: 900px) {
+      .potluck-layout {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+
+      .potluck-image {
+        height: auto !important;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+
+      .potluck-image img {
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .potluck-layout {
+        gap: 1rem !important;
+      }
+
+      .potluck-image,
+      .potluck-image img {
+        aspect-ratio: 4 / 3;
+      }
+
+      .schedule-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -177,31 +224,31 @@
     </div>
   </nav>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero hero-page" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80');" role="banner">
-    <div class="hero-content">
-      <h1 class="hero-title">Potluck &amp; Fellowship</h1>
-    </div>
-  </section>
-
-  <!-- ===== BREADCRUMB ===== -->
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span> <a href="index.html">About Us</a> <span>›</span> Potluck &amp; Fellowship
-    </nav>
-  </div>
+ <!-- ===== HERO ===== -->
+   <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">About Sabbath Worship</h1></div>
+      <div class="breadcrumbs"><a href="#" style="color:#fff;">Home</a><span>/</span><span style="color:#fff;">About Us</span><span>/</span><span style="color:#fff;">Sabbath</span></div>
+    </section>
 
   <!-- ===== PAGE CONTENT ===== -->
-  <section class="page-content">
-    <div class="page-layout">
+ 
+   <section class="page-content">
+    <div class="page-layout full-width">
+    
      
 
-      <main class="page-main" role="main">
-        <h1>Potluck &amp; Fellowship</h1>
-        <p>One of the most beloved traditions in Adventist churches around the world is the fellowship potluck — a communal meal shared after Sabbath worship. At Kisii University SDA Church, our potluck is more than just food; it's a time to strengthen bonds, welcome visitors, and enjoy the gift of community.</p>
-
-        <h2>What Is a Potluck?</h2>
-        <p>A potluck (also called "fellowship lunch") is a communal meal where church members each bring a dish to share. After the Divine Service, we gather in the fellowship area to eat together, catch up with friends, and welcome newcomers. It's a beautiful expression of the Adventist value of community and hospitality.</p>
+      <main class="page-main" role="main" style="width:100%; max-width:none;">
+        <div class="potluck-layout" style="display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,0.75fr);gap:2rem;align-items:start;">
+          <div class="potluck-content">
+            <h1>Potluck &amp; Fellowship</h1>
+            <p>One of the most beloved traditions in Adventist churches around the world is the fellowship potluck — a communal meal shared after Sabbath worship. At Kisii University SDA Church, our potluck is more than just food; it's a time to strengthen bonds, welcome visitors, and enjoy the gift of community.</p>
+            <h2>What Is a Potluck?</h2>
+            <p>A potluck (also called "fellowship lunch") is a communal meal where church members each bring a dish to share. After the Divine Service, we gather in the fellowship area to eat together, catch up with friends, and welcome newcomers. It's a beautiful expression of the Adventist value of community and hospitality.</p>
+          </div>
+          <div class="potluck-image" style="width:100%;height:100%;margin:0;border:none;border-radius:0;overflow:hidden;outline:none;">
+            <img src="https://i.pinimg.com/736x/7c/d0/79/7cd0794dac152aff1430bbca2d537940.jpg" alt="Fellowship Potluck" style="display:block;width:100%;height:100%;object-fit:cover;border:none;border-radius:0;outline:none;">
+          </div>
+        </div>
 
         <h2>Potluck Schedule</h2>
         <div class="schedule-block">

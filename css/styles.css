@@ -208,6 +208,7 @@ body.has-solid-header { padding-top: var(--header-height); }
   text-decoration: none;
   transition: var(--transition);
   white-space: nowrap;
+  text-transform: uppercase;
 }
 .desktop-nav > .nav-item > a:hover { color: rgba(255,255,255,0.7); text-decoration: none; }
 .desktop-nav > .nav-item > a .chevron-down { font-size: 0.65rem; transition: transform 0.2s ease; }
@@ -600,7 +601,7 @@ body.has-solid-header { padding-top: var(--header-height); }
 .findus-map iframe { width: 100%; height: 100%; border: 0; }
 
 /* ========================================
-   SECTIONS
+   css style for about and related pages
    ======================================== */
 .section { padding: 3.5rem 0; background: var(--white); }
 .section-sm { padding: 2rem 0; background: var(--cream); }
@@ -618,6 +619,39 @@ body.has-solid-header { padding-top: var(--header-height); }
   max-width: 700px;
   margin-bottom: 1.5rem;
 }
+
+/* ========================================
+   CONTENT BLOCKS
+   ======================================== */
+     .page-hero {
+      position: relative;
+      min-height: 320px;
+      color: #fff;
+      background: #253749 url("../images/ksuda.jpeg") center 48% / cover no-repeat;
+    }
+    .page-hero::before, .stats::before, .project-cta::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: rgba(13, 27, 44, .68);
+    }
+    .hero-content { position: relative; z-index: 1; display: flex; align-items: center; min-height: 320px; }
+    .hero-content h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; color:#fff;}
+    .breadcrumbs {
+      position: absolute;
+      right: max(calc((100vw - 1110px) / 2), 24px);
+      bottom: 0;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 11px 17px;
+      color: #fff;
+      background: rgb(10, 117, 117);
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .breadcrumbs span { opacity: .7; }
 
 /* Content block */
 .content-block { max-width: 800px; }
@@ -812,14 +846,14 @@ body.has-solid-header { padding-top: var(--header-height); }
 .page-content { padding: 2rem 0 3rem; }
 .page-layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: 1fr 50px;
   gap: 2.5rem;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-.page-main { min-width: 0; }
+.page-main { min-width:0; }
 .page-main h1 { color: var(--text-dark); margin-bottom: 1.5rem; font-size: 2.2rem; }
 .page-main h2 { color: var(--text-dark); margin: 1.5rem 0 0.75rem; font-size: 1.4rem; }
 .page-main h3 { color: var(--text-dark); margin: 1.25rem 0 0.5rem; font-size: 1.2rem; }

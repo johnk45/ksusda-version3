@@ -90,7 +90,7 @@
       text-transform: uppercase;
       transition: background .2s ease, transform .2s ease;
     }
-    .nav-cta:hover, .button:hover { background: #bd1535; transform: translateY(-1px); }
+    .nav-cta:hover, .button:hover { background: #08615e; transform: translateY(-1px); }
     .menu-toggle { display: none; }
     button { font: inherit; }
 
@@ -158,17 +158,82 @@
     .value h3 { margin: 0 0 3px; font-size: 1rem; }
     .value p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
 
+    .ksusda-image-mask {
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 3 / 2;
+      margin: 0 auto;
+      background: url("../images/ksuda.jpeg") center / cover no-repeat;
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Ctext x='300' y='58' text-anchor='middle' font-family='Arial, sans-serif' font-size='66' font-weight='900'%3E%3Ctspan x='300' dy='0'%3EK%3C/tspan%3E%3Ctspan x='300' dy='63'%3ES%3C/tspan%3E%3Ctspan x='300' dy='63'%3EU%3C/tspan%3E%3Ctspan x='300' dy='63'%3ES%3C/tspan%3E%3Ctspan x='300' dy='63'%3ED%3C/tspan%3E%3Ctspan x='300' dy='63'%3EA%3C/tspan%3E%3C/text%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Ctext x='300' y='58' text-anchor='middle' font-family='Arial, sans-serif' font-size='66' font-weight='900'%3E%3Ctspan x='300' dy='0'%3EK%3C/tspan%3E%3Ctspan x='300' dy='63'%3ES%3C/tspan%3E%3Ctspan x='300' dy='63'%3EU%3C/tspan%3E%3Ctspan x='300' dy='63'%3ES%3C/tspan%3E%3Ctspan x='300' dy='63'%3ED%3C/tspan%3E%3Ctspan x='300' dy='63'%3EA%3C/tspan%3E%3C/text%3E%3C/svg%3E");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+
+    @media (max-width: 600px) {
+      .ksusda-image-mask {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Ctext x='300' y='258' text-anchor='middle' font-family='Arial, sans-serif' font-size='108' font-weight='900'%3EKSUSDA%3C/text%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Ctext x='300' y='258' text-anchor='middle' font-family='Arial, sans-serif' font-size='108' font-weight='900'%3EKSUSDA%3C/text%3E%3C/svg%3E");
+      }
+    }
+
+    .story-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .story-layout .ksusda-image-mask { align-self: center; }
+
+    .mission-vision-section { position: relative; overflow: hidden; background: #eaf1ef; }
+    .mission-vision-section::before { position: absolute; inset: 0; content: ""; background: url("../images/ksuda.jpeg") center / cover no-repeat; opacity: .5; }
+    .mission-vision-section .container { position: relative; }
+    .mission-vision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
+    .mission-vision-card { padding: 26px; background: rgba(255,255,255,.88); }
+    .mission-vision-card h3 { margin: 0 0 10px; color: #197268; font-size: 1.35rem; }
+    .mission-vision-card p { margin: 0; }
+    @media (max-width: 600px) {
+      .mission-vision-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    
+    
+    .church-programs-panel > .learn-more-link { position: absolute; top: 24px; right: 24px;  padding: 10px 18px; }
+    .church-programs-panel .section-title { margin-right: 120px; }
+    .church-programs-panel > p { margin: 8px 0 20px; color: var(--muted); }
+    .program-slider-viewport { overflow: hidden; }
+    .program-grid { display: flex; gap: 20px; transition: transform .6s ease; }
+    .program-grid > .program { flex: 0 0 calc((100% - 40px) / 3); }
+    .program-dots { display: flex; justify-content: center; gap: 9px; margin-top: 20px; }
+    .program-dot { width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%; background: #c5cecc; cursor: pointer; }
+    .program-dot[aria-current="true"] { background: teal; transform: scale(1.2); }
+    .program-dot:focus-visible { outline: 2px solid teal; outline-offset: 3px; }
+    .program { position: relative; display: flex; width: 100%; min-height: 360px; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; padding: 72px 82px; overflow: hidden; text-align: center; background: #f3f3f3; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transition: transform .25s ease, filter .25s ease; }
+    .program::before { position: absolute; top: 0; left: 24px; width: 42px; height: 4px; content: "";  }
+    .program:hover { transform: translateY(-6px); filter: drop-shadow(0 16px 18px rgba(18, 63, 67, .16)); }
+    .program strong { flex-shrink: 0; margin-bottom: 11px; color: #121212; font-family: var(--font-heading); font-size: 1.4rem;font-weight:700; }
+    .program span { flex: 0 1 auto; max-width: 100%; color: var(--muted); line-height: 1.55; font-size: 0.92rem; }
+    .program .learn-more-link { flex-shrink: 0; margin-top: 16px; padding: 9px 15px; font-size: .78rem; }
+    .learn-more-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 16px; color: #fff; background: teal; font-size: .82rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
+    .learn-more-link:hover { background: #0e6865; transform: translateY(-2px); }
+    @media (max-width: 900px) { .program-grid > .program { flex-basis: calc((100% - 20px) / 2); } }
+    @media (max-width: 600px) {
+      .church-programs-panel { padding: 24px 18px; }
+      .church-programs-panel > .learn-more-link { position: static; margin: 14px 0 18px; }
+      .church-programs-panel .section-title { margin-right: 0; }
+      .program-grid > .program { flex-basis: 100%; }
+    }
+
     .core-values { padding: 78px 0 84px; background: #f3f5f6; }
     .core-values-heading { max-width: 610px; margin: 0 auto 38px; text-align: center; }
     .core-values-heading .eyebrow { margin-bottom: 8px; }
-    .core-values-heading p { margin: 13px 0 0; color: var(--muted); font-size: 1rem; }
+    .core-values-heading p { margin: 13px 0 0; color: var(--muted); font-size: 1.125rem; }
     .core-values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .core-value-card { min-height: 238px; padding: 29px 24px; background: #fff; border-bottom: 3px solid transparent; box-shadow: 0 10px 30px rgba(16, 27, 37, .06); transition: transform .2s ease, border-color .2s ease; }
+    .core-value-card { min-height: 238px; padding: 20px 20px; background: #fff; border-bottom: 3px solid transparent; box-shadow: 0 10px 30px rgba(16, 27, 37, .06); transition: transform .2s ease, border-color .2s ease; }
     .core-value-card:hover { transform: translateY(-5px); border-bottom-color: var(--red); }
     .core-value-icon { display: grid; width: 52px; height: 52px; margin-bottom: 19px; place-items: center; color: var(--red); background: #fff0f3; border-radius: 50%; }
     .core-value-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-    .core-value-card h3 { margin: 0 0 9px; font-size: 1rem; }
-    .core-value-card p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+    .core-value-card h3 { margin: 0 0 9px; font-size: 1.25rem; }
+    .core-value-card p { margin: 0; color: var(--muted); font-size: 1.125rem; line-height: 1.7; }
 
     .stats {
       position: relative;
@@ -180,18 +245,20 @@
     .stats-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
     .stat { text-align: center; border-right: 1px solid rgba(255,255,255,.25); }
     .stat:last-child { border: 0; }
-    .stat strong { display: block; font: 800 35px/1.1 "Montserrat", Arial, sans-serif; letter-spacing: -1px; }
+    .stat strong { display: block; font: 900 45px/1 "Montserrat", Arial, sans-serif; letter-spacing: -1px; }
     .stat span { display: block; margin-top: 8px; color: #d3d8dc; font-size: 1rem; }
 
     .sectors { padding: 82px 0 73px; }
     .sector-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 62px; align-items: center; }
-    .sector-intro h2 { font-size: 28px; }
-    .sector-intro p { margin: 14px 0 22px; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .sector-intro h2 { font-size: 2.5rem; }
+    .sector-intro h2:hover { font-size: 2.5rem;text-decoration: underline;color:cadetblue;font-weight:700; }
+    .sector-intro p { margin: 14px 0 22px; color: var(--muted); font-size: 1.1rem; line-height: 1.85; }
     .sector-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 31px; row-gap: 21px; }
-    .sector-item h3 { margin: 0 0 6px; font-size: 1rem; }
+    .sector-item h3 { margin: 0 0 6px; font-size: 1.6rem; }
+    .sector-item h3:hover { font-size: 1.6rem;text-decoration: underline;color:cadetblue;font-weight:700; }
     .sector-item p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
 
-    .projects { padding: 0 0 85px; }
+    .projects { padding: 0 0 85px;border-top:1px var(--border-color) }
     .project-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 27px; align-items: center; }
     .project-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .project-card { position: relative; min-height: 280px; overflow: hidden; color: #fff; background: #354352; }
@@ -203,22 +270,22 @@
     .project-info h3 { margin: 4px 0 11px; font-size: 16px; line-height: 1.2; }
     .project-info a { display: inline-flex; padding: 6px 10px; border: 1px solid rgba(255,255,255,.8); font-size: 1rem; font-weight: 500; text-transform: uppercase; }
     .project-copy .eyebrow { margin-bottom: 9px; }
-    .project-copy h2 { font-size: 26px; }
-    .project-copy p { margin: 14px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .project-copy h2 { font-size: 2.5rem; }
+    .project-copy p { margin: 14px 0 0; color: var(--muted); font-size: 1.1rem; line-height: 1.8; }
 
     .team { padding: 76px 0 84px; background: #f5f4f0; }
     .team-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1.2fr) auto; align-items: end; gap: 24px; margin-bottom: 26px; }
     .team-heading h2 { font-size: clamp(25px,3vw,35px); }
-    .team-heading p { max-width: 480px; margin: 0; color: var(--muted); font-size: 1rem; }
+    .team-heading p { max-width: 480px; margin: 0; color: var(--muted); font-size: 1.1rem; }
     .team-heading .button { white-space: nowrap; }
     .team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
     .team-card { background: #fff; }
     .team-card img { width: 100%; height: 300px; object-fit: cover; }
     .team-info { padding: 16px 18px 19px; }
     .team-info h3 { margin: 0; font-size: 20px; font-weight: 700; }
-    .team-info p { margin: 5px 0 0; color: var(--muted); font-size: 1rem; }
+    .team-info p { margin: 5px 0 0; color: var(--muted); font-size: 1.1rem; }
     .team-socials { display: flex; gap: 8px; margin-top: 13px; }
-    .team-socials a { display: grid; width: 30px; height: 30px; place-items: center; color:#000; background: #f0f1f2; border-radius: 50%; font-size: 13px; transition: color .2s ease, background .2s ease, transform .2s ease; }
+    .team-socials a { display: grid; width: 30px; height: 30px; place-items: center; color:#000; background: #f0f1f2; border-radius: 50%; font-size: 1.2rem; transition: color .2s ease, background .2s ease, transform .2s ease; }
     .team-socials a:hover { color: #fff; background: var(--red); transform: translateY(-2px); }
 
     
@@ -232,7 +299,10 @@
     }
     .project-cta::before { background: rgba(14, 27, 40, .65); }
     .cta-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 350px; max-width: 520px; }
-    .cta-content h2 { max-width: 460px; font-size: clamp(28px, 3.6vw, 40px); }
+    .cta-content h2 { max-width: 460px; color: #fff; background: url("../images/church/church\ choir.jpeg") center / cover no-repeat; font-size: clamp(28px, 3.6vw, 40px); }
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+      .cta-content h2 { color: transparent; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    }
     .cta-content p { max-width: 440px; margin: 15px 0 21px; color: #e0e4e6; font-size: 1rem; line-height: 1.85; }
 
     footer { padding: 54px 0 17px; color: #bdc4ca; background: var(--navy); }
@@ -291,7 +361,7 @@
       .container { width: min(100% - 36px, var(--content)); }
       .page-hero, .hero-content { min-height: 250px; }
       .intro { padding: 60px 0; }
-      .intro-grid, .sector-grid, .project-layout { grid-template-columns: 1fr; gap: 28px; }
+      .intro-grid, .sector-grid, .project-layout, .story-layout { grid-template-columns: 1fr; gap: 28px; }
       .core-values { padding: 60px 0; }
       .core-values-grid { grid-template-columns: 1fr 1fr; }
       .sabbath-welcome { min-height: 280px; }
@@ -431,7 +501,7 @@
 
       <!-- ===== WELCOME TEXT ===== -->
   <section class="section">
-    <div class="container">
+    <div class="container story-layout">
       <div class="content-block">
         <p>
       The Kisii University Seventh-day Adventist Church has a rich history rooted in faith, education, and community service. From its humble beginnings as a small group of Adventist students and staff worshipping together on campus, the church has grown into one of the most vibrant congregations in the Kisii region
@@ -440,57 +510,88 @@
 The story of the Kisii University SDA Church begins with the founding of the university itself. As Kisii University established its presence in the Gusii highlands, a small group of Adventist believers — students, faculty, and staff — began gathering for Sabbath worship on campus. Meeting under trees and in borrowed classrooms, they shared a vision: to build a faith community where academic pursuits and spiritual growth went hand in hand.
         </p>
         <details class="about-read-more">
-          <summary><span style="font-weight:700;font-size: 1.2rem;color:teal;">Read more</span></summary>
-        <p>
-          As the university expanded, so did the Adventist community. What started as a handful of faithful members quickly grew into a congregation of hundreds. Through generous giving, volunteer labour, and the blessing of God, the church established a permanent place of worship on the university grounds. The church was officially organized and recognized under the Kenya Lake Conference of the Seventh-day Adventist Church.
-        </p>
-        <p>
-          Being located on a university campus gives our church a unique character. Each academic year brings new students seeking spiritual grounding alongside their studies. The church has become a home away from home for many young Adventists, providing mentorship, Bible study groups, community service opportunities, and lasting friendships.
-        </p>
-        <p>
-          Over the years, the Kisii University SDA Church has made a significant impact beyond the campus walls. Our ministries extend into the surrounding communities through health outreach, food assistance programs, evangelism campaigns, and educational support. We are proud to be part of the worldwide Adventist family, contributing to a global mission of hope and service.
-        </p>
-        <p>Today, the Kisii University SDA Church continues to grow in membership and mission. With plans for expanded facilities, new ministry initiatives, and deeper community engagement, we look to the future with faith and expectation. Our prayer is that every person who walks through our doors — or joins us online — will encounter the love of Jesus and find a place to belong.</p>
+          <summary><span style="font-weight:700;font-size: 1.2rem;color:teal;"><a href="history.html" style="color:teal;text-decoration:underline;">Read more</a></span></summary>
         </details>
       </div>
+      <div class="ksusda-image-mask" role="img" aria-label="KSUSDA church image masked with the KSUSDA name"></div>
     </div>
   </section>
 
 
-     <section class="section worldwide-section">
+     <section class="section worldwide-section mission-vision-section">
     <div class="container">
       <h2 class="section-title">OUR VISION AND OUR MISSION AS KSUSDA</h2>
-      <p>
-        <strong><span style="font-weight: bold;font-size:1.1rem;">Our Mission :</span></strong>To cultivate hearts of gratitude, faithfulness, and joyful stewardship by honoring God with the first and best of all He provides.
-      </p>
-      <p><strong><span style="font-weight: bold;font-size:1.1rem;">Our Vision :</span></strong>To inspire and equip university students to develop a personal relationship with Jesus Christ through Bible study, prayer, fellowship, mentorship, and mission</p>
-      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About Seventh-day Adventists
+      <div class="mission-vision-grid">
+        <article class="mission-vision-card">
+          <h3>Our Mission</h3>
+          <p>To cultivate hearts of gratitude, faithfulness, and joyful stewardship by honoring God with the first and best of all He provides.</p>
+        </article>
+        <article class="mission-vision-card">
+          <h3>Our Vision</h3>
+          <p>To inspire and equip university students to develop a personal relationship with Jesus Christ through Bible study, prayer, fellowship, mentorship, and mission.</p>
+        </article>
+      </div>
+      
     </div>
   </section>
 
 
-  <section class="section worldwide-section" style="background-color: #fff;">
-    <div class="container">
-      <h2 class="section-title">Our Programs on Sabbath</h2>
-      <p>Explore our Programs on sabbath</p>
-      <ul class="sabbath-schedule">
-        <li>
-          <strong>9:00 AM - 10:00 AM</strong>
-          <span>Prayer Meeting</span>
-        </li>
-        <li>
-          <strong>10:00 AM - 11:30 AM</strong>
-          <span>Sabbath School</span>
-        </li>
-        <li>
-          <strong>11:30 AM - 1:00 PM</strong>
-          <span>Divine Worship Service</span>
-        </li>
-        <li>
-          <strong>1:00 PM - 2:00 PM</strong>
-          <span>Fellowship &amp; Potluck</span>
-        </li>
-        
+  <section class="section worldwide-section church-programs" style="background:#fff;">
+    <div class="container church-programs-panel">
+      
+      <h2 class="section-title">Our Programs As Church</h2>
+      <p>Explore our programs on Sabbath</p>
+      <a href="#" class="learn-more-link">VIEW ALL</a>
+      <div class="program-slider-viewport" aria-label="Church programs carousel">
+      <div class="program-grid">
+        <article class="program">
+          <strong>Sabbath Worship</strong>
+          <span>Join us for a spiritually enriching experience every Sabbath, where we come together to worship, learn, and grow in our faith.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+        <article class="program">
+          <strong>Afternoon Prayers</strong>
+          <span>Spend time in prayer and reflection during the afternoon hours.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+        <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+         <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+         <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+         <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+         <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+         <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+         <article class="program">
+          <strong>Gospel Campaign</strong>
+          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
+          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
+        </article>
+      </div>
+      </div>
+      <div class="program-dots" role="group" aria-label="Choose program slide"></div>
     </div>
   </section>
 
@@ -549,12 +650,12 @@ The story of the Kisii University SDA Church begins with the founding of the uni
       <a class="button" href="#contact">Join Our Community</a>
     </div>
     <div class="sector-list">
-      <article class="sector-item"><h3>Worship &amp; Music</h3><p>We gather to praise God through worship, music, and the sharing of His Word.</p></article>
-      <article class="sector-item"><h3>Bible Study</h3><p>We explore Scripture together and grow in our understanding of God’s truth.</p></article>
-      <article class="sector-item"><h3>Youth &amp; Campus</h3><p>We encourage students to build a lasting faith and support one another through university life.</p></article>
-      <article class="sector-item"><h3>Community Outreach</h3><p>We share Christ’s love through practical service and care for our neighbors.</p></article>
-      <article class="sector-item"><h3>Discipleship</h3><p>We help one another grow spiritually through mentorship, fellowship, and prayer.</p></article>
-      <article class="sector-item"><h3>Prayer &amp; Fellowship</h3><p>We make space to pray together, strengthen friendships, and welcome everyone.</p></article>
+      <article class="sector-item"><h3><a href="#yearly-events">Yearly Events</a></h3><p>We gather to praise God through worship, music, and the sharing of His Word.</p></article>
+      <article class="sector-item"><h3><a href="#bible-study">Bible Study</a></h3><p>We explore Scripture together and grow in our understanding of God’s truth.</p></article>
+      <article class="sector-item"><h3><a href="#sign-language-group">Sign Language Group</a></h3><p>We encourage students to build a lasting faith and support one another through university life.</p></article>
+      <article class="sector-item"><h3><a href="#outreaches">Outreaches</a></h3><p>We share Christ’s love through practical service and care for our neighbors.</p></article>
+      <article class="sector-item"><h3><a href="#volunteer">Volunteer</a></h3><p>We help one another grow spiritually through mentorship, fellowship, and prayer.</p></article>
+      <article class="sector-item"><h3><a href="#prayer-fellowship">Prayer &amp; Fellowship</a></h3><p>We make space to pray together, strengthen friendships, and welcome everyone.</p></article>
     
         </div>
       </div>
@@ -564,7 +665,7 @@ The story of the Kisii University SDA Church begins with the founding of the uni
   <div class="container project-layout">
     <div class="project-cards">
       <article class="project-card">
-        <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/4e/f4/8e/4ef48e31fdc3b193352d73703f335b56.jpg" alt="Church community gathering for worship">
+        <img loading="lazy" decoding="async" src="ttps://i.pinimg.com/736x/4e/f4/8e/4ef48e31fdc3b193352d73703f335b56.jpg" alt="Church community gathering for worship">
         <div class="project-info">
           <span>Every Sabbath</span>
           <h3>Worship &amp; Bible Study</h3>
@@ -606,19 +707,19 @@ The story of the Kisii University SDA Church begins with the founding of the uni
         </div>
         <div class="team-grid">
           <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/a4/ce/48/a4ce48774f80b825937ae84758062b12.jpg" alt="Daniel Brooks, managing director">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/17/c5/07/17c5075139357c9358e0de1725a66a49.jpg" alt="Daniel Brooks, managing director">
             <div class="team-info"><h3>Dr. Ratemo</h3><p>Senior Pastor</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Daniel Brooks"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Daniel Brooks"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Daniel Brooks"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
           </article>
           <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/b2/b4/92/b2b49287f9b02eac3496f45a434b6f27.jpg" alt="Julie Wambui, project lead">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/10/f9/6b/10f96b1685dccbca68ba2f6227d2bb7a.jpg" alt="Julie Wambui, project lead">
             <div class="team-info"><h3>Dr. Yambo</h3><p>Associate Pastor</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Maya Patel"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Maya Patel"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Maya Patel"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
           </article>
           <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/49/ae/d1/49aed1c58c0d514a513bd2d9b42e0be2.jpg" alt="Marcus Benson, site manager">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/e6/2e/68/e62e683fe0e8ba3dd27376af81701ad9.jpg" alt="Marcus Benson, site manager">
             <div class="team-info"><h3>Elder Arondo</h3><p>First Elder</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Marcus Lee"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Marcus Lee"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Marcus Lee"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
           </article>
           <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/25/cd/f4/25cdf4caec076d1605c74fb0c5f3f9bb.jpg" alt="Olivia Chen, project architect">
+            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/95/c9/c8/95c9c884914174f96104bacc8ef2eac3.jpg" alt="Olivia Chen, project architect">
             <div class="team-info"><h3>Elder Omosa</h3><p>Second Elder</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Olivia Chen"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Olivia Chen"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Olivia Chen"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
           </article>
         </div>
@@ -686,6 +787,58 @@ The story of the Kisii University SDA Church begins with the founding of the uni
     </div>
   </div>
 
+  <script>
+    (() => {
+      const viewport = document.querySelector('.program-slider-viewport');
+      const track = viewport && viewport.querySelector('.program-grid');
+      const dots = document.querySelector('.program-dots');
+      if (!track || !dots) return;
+
+      const cards = Array.from(track.children);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let page = 0;
+      let pageCount = 0;
+      let timer;
+
+      function visibleCards() {
+        return window.matchMedia('(max-width: 600px)').matches ? 1
+          : window.matchMedia('(max-width: 900px)').matches ? 2 : 3;
+      }
+
+      function render() {
+        const perPage = visibleCards();
+        pageCount = Math.ceil(cards.length / perPage);
+        page = page % pageCount;
+        const card = cards[0];
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        track.style.transform = `translateX(-${page * perPage * (card.getBoundingClientRect().width + gap)}px)`;
+        dots.replaceChildren();
+        for (let index = 0; index < pageCount; index += 1) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'program-dot';
+          dot.setAttribute('aria-label', `Show program group ${index + 1}`);
+          dot.setAttribute('aria-current', String(index === page));
+          dot.addEventListener('click', () => { page = index; render(); restart(); });
+          dots.append(dot);
+        }
+      }
+
+      function restart() {
+        window.clearInterval(timer);
+        if (!reducedMotion.matches && pageCount > 1) {
+          timer = window.setInterval(() => { page = (page + 1) % pageCount; render(); }, 4000);
+        }
+      }
+
+      render();
+      restart();
+      window.addEventListener('resize', () => { render(); restart(); });
+      viewport.addEventListener('mouseenter', () => window.clearInterval(timer));
+      viewport.addEventListener('mouseleave', restart);
+      reducedMotion.addEventListener?.('change', restart);
+    })();
+  </script>
   <script src="../js/main.js"></script>
 </body>
 </html>

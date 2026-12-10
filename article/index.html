@@ -8,13 +8,15 @@
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ 
   <style>
     /* ========================================
        ARTICLES PAGE — MODERN TEAL + CREAM + CHARCOAL
        With Day/Night theme, topics, search, load more
     ======================================== */
     :root {
+     
       /* Light theme (default) */
       --teal: #006B75;
       --teal-dark: #005A63;
@@ -69,17 +71,16 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: "Roboto", Arial, Helvetica, sans-serif;
+      font-family: var(--font-body);
       background-color: var(--body-bg);
       color: var(--text-body);
       scroll-behavior: smooth;
-      font-weight: 400;
       line-height: 1.6;
       overflow-x: hidden;
       transition: var(--transition-theme);
     }
     h1, h2, h3, h4, .heading-font {
-   font-family: "Montserrat", Arial, sans-serif; 
+   font-family: var(--font-heading); 
       font-weight: 700;
       color: var(--text-dark);
       letter-spacing: -0.01em;
@@ -121,47 +122,10 @@
     .stagger-11 { transition-delay: 0.55s; }
     .stagger-12 { transition-delay: 0.6s; }
 
-    /* ==================== THEME SWITCHER ==================== */
-    .theme-toggle {
-      position: fixed;
-      top: 90px;
-      right: 20px;
-      z-index: 9999;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--teal);
-      color: white;
-      border: 2px solid var(--white);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .theme-toggle:hover {
-      transform: scale(1.1) rotate(15deg);
-      box-shadow: 0 8px 30px rgba(0,107,117,0.4);
-    }
-    html[data-theme="dark"] .theme-toggle {
-      background: var(--teal-light);
-      color: #121212;
-    }
-    @media (max-width: 768px) {
-      .theme-toggle {
-        top: 80px;
-        right: 12px;
-        width: 42px;
-        height: 42px;
-        font-size: 1rem;
-      }
-    }
-
+  
     /* ==================== HERO ==================== */
     .articles-hero {
-      min-height: 70vh;
+      min-height: 90vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -183,7 +147,7 @@
       bottom: -2px;
       left: 0;
       right: 0;
-      height: 100px;
+      height: 100vh;
       background: linear-gradient(to top, var(--body-bg), transparent);
       pointer-events: none;
       z-index: 2;
@@ -530,11 +494,11 @@
     }
     .article-content h3 {
       font-size: 1.35rem;
-      line-height: 1.3;
-      margin-bottom: 0.7rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
       color: var(--text-dark);
       transition: color 0.3s ease;
-      font-family:'Poppins',sans-serif;
+      font-family:var(--font-body);
     }
     .article-card:hover .article-content h3 {
       color: var(--teal);
@@ -542,7 +506,7 @@
     .article-content p {
       font-size: 0.9rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1;
       margin-bottom: 1.2rem;
       flex: 1;
     }
@@ -813,52 +777,13 @@
       display: none !important;
     }
 
-    body {
-      background: #fff;
-    }
-
-    .site-header.header-solid {
-      height: 86px;
-      background: #161c20;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .header-top {
-      height: 30px;
-      padding: 3px 18px 0;
-      max-width: 1400px;
-    }
-    .header-logo .sda-logo-img {
-      height: 23px;
-    }
-    .header-logo .logo-text {
-      display: none;
-    }
-    .header-right-top {
-      display: none;
-    }
-    .header-nav {
-      height: 56px;
-      max-width: 1400px;
-      padding: 0 18px;
-      justify-content: space-between;
-    }
-    .desktop-nav {
-      display: flex;
-    }
-    .desktop-nav > .nav-item > a {
-      padding: 0.7rem 0.55rem;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-    .nav-actions {
-      display: flex;
-    }
-    .nav-actions .hamburger-btn {
-      display: none;
-    }
+    
+    
+    
+    
 
     .articles-hero {
-      min-height: 230px;
+      min-height: 350px;
       height: 230px;
       padding-top: 86px;
       margin-top: 0;
@@ -874,7 +799,7 @@
       max-width: 1400px;
     }
     .hero-content h1 {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: var(--font-heading);
       font-size: 32px;
       line-height: 1.2;
       font-weight: 700;
@@ -929,7 +854,7 @@
       padding: 18px;
     }
     .sidebar-card h3 {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: var(--font-heading);
       color: #252b2f;
       font-size: 12px;
       line-height: 1;
@@ -1003,7 +928,7 @@
     }
     .recent-item span {
       display: block;
-      font-size: 12px;
+      font-size: 14px;
       color: #9aa3a8;
       margin-bottom: 3px;
     }
@@ -1054,7 +979,7 @@
       color: #555;
       text-decoration: none;
       font-size: 15px;
-      line-height: 1.45;
+      line-height: 1.3;
       padding-bottom: 8px;
       border-bottom: 1px solid #f0f2f3;
     }
@@ -1068,14 +993,14 @@
       border: 1px solid #dfe4e7;
       padding: 0 10px;
       outline: 0;
-      font-size: 10px;
+      font-size: 15px;
     }
     .sidebar-subscribe button {
       height: 36px;
       border: 0;
       background: #0879ad;
       color: #fff;
-      font-size: 10px;
+      font-size: 15px;
       cursor: pointer;
     }
     .article-card {
@@ -1107,15 +1032,17 @@
     }
     .article-content .article-meta i {
       font-size: 14px;
+      color:#0879ad !important;
     }
     .article-content h3 {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 1.3rem;
-      line-height: 1.35;
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      line-height: 1.1;
       min-height: 40px;
       margin: 0 0 6px;
-      color: #202020;
-      font-weight: 700;
+      color: #121212;
+      font-weight: 600;
+      
     }
     .article-card:hover .article-content h3 {
       color: #202020;
@@ -1126,7 +1053,7 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       margin: 0;
-      font-size: 15px;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: #777;
     }
@@ -1353,8 +1280,8 @@
 <section class="articles-hero">
   <div class="hero-overlay"></div>
   <div class="hero-content">
-    <h1>Blog Grid</h1>
-    <div class="hero-breadcrumb"><span>Home</span><b>&nbsp;&nbsp;›&nbsp;&nbsp;</b><span>Blog Grid</span></div>
+    <h1>KSUSDA BLOGS</h1>
+    <div class="hero-breadcrumb"><span>Home</span><b>&nbsp;&nbsp;›&nbsp;&nbsp;</b><span></span></div>
     <p>Honest conversations about anxiety, loneliness, purpose, purity, and finding God in the everyday. Explore articles written for real life.</p>
     <div class="hero-search">
       <div class="search-box">

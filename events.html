@@ -8,6 +8,35 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+
+  <!-- FullCalendar CSS & JS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+<style>
+  /* FullCalendar Theme Overrides */
+.fc .fc-button-primary {
+    background-color: var(--teal) !important;
+    border-color: var(--teal) !important;
+}
+.fc .fc-button-primary:hover {
+    background-color: var(--teal-dark) !important;
+    border-color: var(--teal-dark) !important;
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+    background-color: var(--teal-darker) !important;
+    border-color: var(--teal-darker) !important;
+}
+.fc-daygrid-event {
+    background-color: var(--teal-light) !important;
+    border-color: var(--teal-light) !important;
+    white-space: normal !important;
+}
+.fc-daygrid-event:hover {
+    background-color: var(--teal) !important;
+    border-color: var(--teal) !important;
+}
+</style>
 </head>
 <body>
 
@@ -107,6 +136,15 @@
     </nav>
   </div>
   </section>
+
+  <section class="container mt-5">
+    <div class="section-title">
+        <h2>Event Calendar</h2>
+        <div class="divider"></div>
+        <p class="text-muted mt-3">Click on a date to see what's happening</p>
+    </div>
+    <div id="calendar" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);"></div>
+</section>
   <!-- ===== CALENDAR SECTION ===== -->
   <section class="section">
     <div class="container">
@@ -325,3 +363,31 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const calendarEl = document.getElementById('calendar');
+    if (calendarEl) {
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,listWeek'
+            },
+            events: 'get_events_json.php', // Points to your new PHP endpoint
+            eventClick: function (info) {
+                // Show event details in an alert or modal
+                const props = info.event.extendedProps;
+                alert(
+                    info.event.title + '\n' +
+                    'Time: ' + props.time + '\n' +
+                    'Venue: ' + props.venue + '\n\n' +
+                    props.description
+                );
+            }
+        });
+        calendar.render();
+    }
+});
+</script>

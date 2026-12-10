@@ -7,6 +7,7 @@
   <!-- Bootstrap 5 + Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <!-- AOS -->
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" /> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -136,34 +137,7 @@
     .text-charcoal { color: var(--vol-red) !important; }
     .text-medium-gray { color: var(--vol-muted) !important; }
 
-    .site-header.header-solid,
-    .site-header.scrolled {
-      position: relative;
-      background: #fff;
-      box-shadow: none;
-      border-bottom: 1px solid var(--vol-line);
-    }
-    body.has-solid-header { padding-top: 0 !important; }
-    .header-top {
-      max-width: 1140px;
-      padding: 0.7rem 1.25rem 0.4rem;
-    }
-    .header-logo a { color: var(--vol-ink); }
-    .header-logo .sda-logo-img { filter: brightness(0); }
-    .header-logo .logo-text { color: var(--vol-ink); }
-    .giving-pill { background: var(--vol-red); }
-    .giving-pill:hover { background: #81132f; }
-    .header-social-icons a,
-    .desktop-nav > .nav-item > a,
-    .nav-icon-btn { color: var(--vol-ink); }
-    .desktop-nav > .nav-item > a { font-size: 0.9rem; padding: 0.8rem 0.7rem;text-transform:uppercase; }
-    .desktop-nav > .nav-item > a:hover { color: var(--vol-red); }
-    .header-nav {
-      max-width: 1140px;
-      border-top: 1px solid #f1f2f3;
-    }
-    .nav-icon-btn:hover { background: rgba(20, 33, 49, 0.07); }
-
+    
     .hero-slider {
       height: clamp(500px, 68vh, 680px);
       min-height: 500px;
@@ -387,22 +361,223 @@
       text-align: center;
       text-transform: uppercase;
     }
+    @media(max-width:768px){
+       .reference-cards{
+         display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    } 
+  }
+     @media(max-width:658px){
+       .reference-cards{
+         display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    } 
+  }
+    
+    /*========================
+    RECENT MISSIONS STYLES
+    ==========================
+    */
+    .recent-mission {
+      width: 100%;
+      overflow: hidden;
+      background: #f7f8f8;
+      font-family: var(--font-body);
+      text-align: center;
+    }
+    .recent-mission h2 {
+      margin-bottom: 0.35rem;
+      color: var(--vol-ink);
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+    }
+    .recent-mission > p {
+      margin: 0 auto 1.8rem;
+      color: var(--vol-muted);
+    }
+    .mission-card {
+      width: min(100% - 32px, 1140px);
+      margin: 0 auto;
+      padding-bottom: 42px;
+    }
+    .missions {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      border:none;
+      outline:none;
+      background: #17212b;
+      box-shadow: 0 10px 28px rgba(23,33,43,.12);
+    }
+    .missions img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .missions:hover img { transform: scale(1.05); }
+    .missions::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(11,22,33,.82) 100%);
+      content: "";
+    }
+    .text-block {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 18px;
+      left: 22px;
+      color: #fff;
+      text-align: left;
+    }
+    .text-block h4 {
+      margin: 0;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .text-block p {
+      margin: 5px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: .92rem;
+    }
+    .mission-card .swiper-pagination-bullet {
+      background: #66727d;
+      opacity: .5;
+    }
+    .mission-card .swiper-pagination-bullet-active {
+      width: 24px;
+      border-radius: 8px;
+      background: var(--vol-red);
+      opacity: 1;
+    }
+    @media (max-width: 560px) {
+      .missions { height: 300px; }
+    }
+
+    .other-departments {
+      padding: 54px 0 38px;
+      background: #fff;
+    }
+    .other-departments-inner {
+      width: min(100% - 32px, 1440px);
+      margin: 0 auto;
+    }
+    .other-departments-heading { margin-bottom: 28px; text-align: center; }
+    .other-departments-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      color: #008f89;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .other-departments-kicker::before,
+    .other-departments-kicker::after {
+      width: clamp(35px, 10vw, 115px);
+      height: 1px;
+      background: #008f89;
+      content: "";
+    }
+    .other-departments-heading h2 {
+      margin: 0 0 7px;
+      color: #103541;
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+    }
+    .other-departments-heading p { margin: 0; color: #536678; font-size: 1rem; }
+    .department-grid {
+      overflow: hidden;
+    }
+    .department-grid .swiper-wrapper { align-items: stretch; }
+    .department-grid .department-card { height: auto; }
+    .department-dots { position: relative; z-index: 2; min-height: 10px; display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 23px; }
+    .department-dots .swiper-pagination-bullet { display: block; width: 10px; height: 10px; margin: 0 !important; border-radius: 50%; background: #056159; opacity: .45; cursor: pointer; }
+    .department-dots .swiper-pagination-bullet-active { background: #008f89; opacity: 1; transform: scale(1.2); }
+    .department-card {
+      display: grid;
+      min-width: 0;
+      min-height: 220px;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      border: 1px solid #e8eef0;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(17, 53, 65, .05);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .department-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 22px rgba(17, 53, 65, .12);
+    }
+    .department-card > img { width: 100%; height: 180px; min-height: 180px; object-fit: cover; }
+    .department-card-content {
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 18px 16px 14px;
+    }
+    .department-card-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      margin-bottom: 9px;
+      border-radius: 50%;
+      background: var(--vol-red);
+      color: #fff;
+      font-size: 1.45rem;
+    }
+    .department-card h3 {
+      margin: 0 0 8px;
+      color: #123543;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .department-card p { margin: 0; color: #526476; font-size: .85rem; line-height: 1.55; }
+    .department-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-bottom: 1px solid #008f89;
+      color: #008f89;
+      font-size: .84rem;
+      font-weight: 800;
+    }
+    .department-card:focus-visible { outline: 3px solid #008f89; outline-offset: 3px; }
+    @media (max-width: 560px) {
+      .other-departments { padding: 42px 0 30px; }
+      .department-card { min-height: 190px; }
+      .department-card > img { min-height: 190px; }
+      .department-card-content { padding: 15px 13px 12px; }
+    }
 
 
 .testimonials { padding: 75px 0 80px; color: #121121; background: #f3f3f3; }
     .testimonials-head { margin-bottom: 26px; }
     .testimonials .section-label { background: rgba(255,73,41,.12); }
     .testimonials h2 { max-width: 540px; }
-    .testimonials-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
-    .testimonials-grid::-webkit-scrollbar { display: none; }
-    .testimonials-page { display: grid; flex: 0 0 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; scroll-snap-align: start; }
+    .testimonials-grid { overflow: hidden; }
+    .testimonials-grid .swiper-wrapper { align-items: stretch; }
+    .testimonial-card { height: auto; }
     .testimonial-card { min-width: 0; padding: 22px; background: var(--vol-navy); border: 1px solid #383d3c; }
     .testimonial-dots { display: flex; justify-content: center; gap: 9px; margin-top: 23px; }
-    .testimonial-dot { width: 10px; height: 10px; padding: 0; background: red; border: 0; border-radius: 50%; cursor: pointer; transition: background .2s ease, transform .2s ease; }
-    .testimonial-dot[aria-pressed="true"] { background: var(--orange); transform: scale(1.2); }
-    .testimonial-dot:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-    @media (max-width: 560px) { .testimonials-page { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { .testimonials-grid { scroll-behavior: auto; } }
+    .testimonial-dots .swiper-pagination-bullet { width: 10px; height: 10px; margin: 0 !important; background: #a0183b; opacity: .45; }
+    .testimonial-dots .swiper-pagination-bullet-active { background: #a0183b; opacity: 1; transform: scale(1.2); }
     .testimonial-stars { margin-bottom: 13px; color: var(--orange); font-size: 13px; letter-spacing: 2px; }
     .testimonial-card blockquote { margin: 0; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.8; }
     .testimonial-author { display: flex; align-items: center; gap: 11px; margin-top: 18px; }
@@ -422,7 +597,7 @@
     #register > .container > .row > div > img {
       width: 100%;
       height: 100%;
-      min-height: 420px;
+      min-height: 200px;
       object-fit: cover;
       border-radius: 0 !important;
     }
@@ -441,14 +616,7 @@
       border-color: var(--vol-red);
       box-shadow: 0 0 0 0.2rem rgba(160,24,59,0.12);
     }
-    .volunteer-cta {
-      overflow: hidden;
-      padding: clamp(4rem, 8vw, 6rem) 0;
-      background: linear-gradient(90deg, transparent, rgba(160,24,59,0.8)), url('https://i.pinimg.com/736x/25/41/7d/25417d8de1d0ba683d574851598b54f1.jpg') center / cover no-repeat;
-    }
-    .volunteer-cta h2 { color: #fff; font-family: var(--font-heading); }
-    .volunteer-cta p { color: rgba(255,255,255,0.82); }
-    .volunteer-cta .btn-outline-light:hover { background: #fff; color: var(--vol-navy); }
+    
     
     .back-top { background: var(--vol-red); }
     .back-top:hover { background: #81132f; }
@@ -655,7 +823,7 @@
 
 <!-- 6. Stats -->
 <section class="bg-charcoal text-white volunteer-stats" data-aos="zoom-in">
-  <div class="container"><div class="row text-center g-4"><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="200">0</span><p class="fw-light">Active Volunteers</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="15">0</span><p class="fw-light">Ministries</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="1200">0</span><p class="fw-light">Hours Served</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="500">0</span><p class="fw-light">Lives Impacted</p></div></div></div>
+  <div class="container"><div class="row text-center g-4"><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="200">0</span><p class="fw-light">Active Missionaries</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="15">0</span><p class="fw-light">Missions</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="1200">0</span><p class="fw-light">Hours Served</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="500">0</span><p class="fw-light">Lives Impacted</p></div></div></div>
 </section>
 
 
@@ -696,7 +864,7 @@
     <div class="testimonials-head">
       <h2>What People <span class="accent">say.</span></h2>
     </div>
-    <div class="testimonials-grid">
+    <div class="testimonials-grid swiper">
             <article class="testimonial-card">
               <div class="testimonial-stars" aria-label=" 5 out of 5">
 ★★★★★
@@ -770,19 +938,56 @@
               </blockquote>
             </article>
     </div>
-    <div class="testimonial-dots" role="group" aria-label="Choose a testimonial">
-      <button class="testimonial-dot" type="button" aria-label="Show testimonials 1 through 3" aria-pressed="true"></button>
-      <button class="testimonial-dot" type="button" aria-label="Show testimonials 4 through 6" aria-pressed="false"></button>
-    </div>
+    <div class="testimonial-dots swiper-pagination" aria-label="Testimonial pages"></div>
   </div>
 </section>
+
+<!-- Recent Mission -->
+<section class="recent-mission">
+  <h2>Our Recent Mission</h2>
+  <p>Explore our recent missions while doing God's work</p>
+  <div class="mission-card swiper">
+    <div class="swiper-wrapper">
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/e5/ee/94/e5ee947e1f9af3405f4cff908ad0e35d.jpg" alt="Church members at the Vihiga mission">
+        <div class="text-block">
+          <h4>Vihiga Mission</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/14/ad/e9/14ade990512e516dae6437b369f1d06d.jpg" alt="Church group taking part in outreach">
+        <div class="text-block">
+          <h4>Chuka Mission</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/67/4c/18/674c188f5763623d74245353e4695969.jpg" alt="Evangelism team on mission">
+        <div class="text-block">
+          <h4>Baringo Mission</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/736x/39/3d/b7/393db75ba50e9ec42cf6108e7f9bee83.jpg" alt="Mission team gathered together">
+        <div class="text-block">
+          <h4>Kakamega Mission</h4>
+         
+        </div>
+      </article>
+    </div>
+    <div class="swiper-pagination" aria-label="Recent mission pages"></div>
+  </div>
+</section>
+
 
 <!-- 10. Contact -->
 <section class="bg-light-gray" id="contact-evangelism" data-aos="fade-up">
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-md-6">
-        <img src="https://i.pinimg.com/1200x/af/de/b1/afdeb185b3e9de58cc4ccede214e8705.jpg" class="img-fluid" alt="KSUSDA members serving together">
+        <img src="https://i.pinimg.com/1200x/af/de/b1/afdeb185b3e9de58cc4ccede214e8705.jpg" class="img-fluid" alt="KSUSDA members serving together" height="100" width="auto">
       </div>
       <div class="col-md-6">
         <div class="glass-form">
@@ -796,9 +1001,44 @@
   </div>
 </section>
 
-<!-- 11. CTA -->
-<section class="position-relative volunteer-cta" data-aos="fade-up">
-  <div class="container position-relative text-center text-white"><h2 class="display-4 fw-semibold">READY TO SERVE?</h2><p class="fs-4 mb-4">Join us in sharing the gospel and serving our community.</p><a href="#contact-evangelism" class="btn btn-charcoal btn-lg px-5 py-2 rounded-0">Get in Touch</a></div>
+<!-- Other departments -->
+<section class="other-departments" aria-labelledby="other-departments-title">
+  <div class="other-departments-inner">
+    <header class="other-departments-heading">
+      <div class="other-departments-kicker">OUR MINISTRIES</div>
+      <h2 id="other-departments-title">Explore Other Departments</h2>
+      <p>Discover more ministries and departments working together to spread the gospel and serve our university community.</p>
+    </header>
+    <div class="department-grid swiper">
+      <div class="swiper-wrapper">
+      <a class="department-card swiper-slide" href="../ministries/health.html">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Medical volunteers caring for a patient">
+        <span class="department-card-content"><span class="department-card-icon" aria-hidden="true"><i class="bi bi-activity"></i></span><h3>Health Department</h3><p>Healing bodies, sharing Christ, and promoting holistic health.</p><span class="department-card-link">Explore Department <i class="bi bi-arrow-right"></i></span></span>
+      </a>
+      <a class="department-card swiper-slide" href="health.html">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Open Bible on a table">
+        <span class="department-card-content"><span class="department-card-icon" aria-hidden="true"><i class="bi bi-book-half"></i></span><h3>Evangelism Department</h3><p>Growing in God's Word together.</p><span class="department-card-link">Explore Department <i class="bi bi-arrow-right"></i></span></span>
+      </a>
+      <a class="department-card swiper-slide" href="evangelism.html">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1524368638413-1d3c4d2d1f6b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Choir singing together">
+        <span class="department-card-content"><span class="department-card-icon" aria-hidden="true"><i class="bi bi-music-note-beamed"></i></span><h3>Welfare Department</h3><p>Sharing the gospel through music and media.</p><span class="department-card-link">Explore Department <i class="bi bi-arrow-right"></i></span></span>
+      </a>
+      <a class="department-card swiper-slide" href="../ministries/personal-ministry.html">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Church members sharing fellowship">
+        <span class="department-card-content"><span class="department-card-icon" aria-hidden="true"><i class="bi bi-people-fill"></i></span><h3>Personal Ministry Department</h3><p>Reaching individuals with Christ's love.</p><span class="department-card-link">Explore Department <i class="bi bi-arrow-right"></i></span></span>
+      </a>
+      <a class="department-card swiper-slide" href="../ministries/first-fruits.html">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Fresh vegetables gathered for sharing">
+        <span class="department-card-content"><span class="department-card-icon" aria-hidden="true"><i class="bi bi-flower1"></i></span><h3>First Fruit Department</h3><p>Giving our best to God and our community.</p><span class="department-card-link">Explore Department <i class="bi bi-arrow-right"></i></span></span>
+      </a>
+      <a class="department-card swiper-slide" href="../ministries/acts-on-mission.html">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Volunteers working together outdoors">
+        <span class="department-card-content"><span class="department-card-icon" aria-hidden="true"><i class="bi bi-globe2"></i></span><h3>ALO Department</h3><p>Taking the gospel to the world.</p><span class="department-card-link">Explore Department <i class="bi bi-arrow-right"></i></span></span>
+      </a>
+      </div>
+    </div>
+    <div class="department-dots swiper-pagination" aria-label="Department pages"></div>
+  </div>
 </section>
 
  <footer class="site-footer" role="contentinfo">
@@ -834,6 +1074,7 @@
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
   AOS.init({ once: true, duration: 800, easing: 'ease-out', offset: 40 });
 
@@ -898,70 +1139,93 @@
     });
   });
 
-  // Testimonial slider
+  // Testimonial slider: advance three cards per swipe on desktop.
   const testimonialTrack = document.querySelector('.testimonials-grid');
-  const testimonialSection = document.querySelector('.testimonials');
-  const testimonialDots = Array.from(document.querySelectorAll('.testimonial-dot'));
   const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (testimonialTrack && testimonialSection && testimonialDots.length) {
+  if (testimonialTrack && typeof Swiper !== 'undefined') {
     const testimonialCards = Array.from(testimonialTrack.querySelectorAll('.testimonial-card'));
-    const testimonialPages = [];
-    for (let index = 0; index < testimonialCards.length; index += 3) {
-      const page = document.createElement('div');
-      page.className = 'testimonials-page';
-      page.setAttribute('role', 'group');
-      page.setAttribute('aria-label', `Testimonials ${index + 1} through ${Math.min(index + 3, testimonialCards.length)}`);
-      testimonialCards.slice(index, index + 3).forEach(card => page.appendChild(card));
-      testimonialTrack.appendChild(page);
-      testimonialPages.push(page);
-    }
-
-    let testimonialsVisible = !('IntersectionObserver' in window);
-    let testimonialTimer;
-    const updateTestimonialDot = () => {
-      const activeIndex = testimonialTrack.clientWidth
-        ? Math.round(testimonialTrack.scrollLeft / testimonialTrack.clientWidth)
-        : 0;
-      testimonialDots.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === activeIndex)));
-    };
-    const stopTestimonialAutoScroll = () => window.clearInterval(testimonialTimer);
-    const startTestimonialAutoScroll = () => {
-      stopTestimonialAutoScroll();
-      if (testimonialPages.length < 2 || reducedMotionPreference.matches || document.hidden || !testimonialsVisible ||
-          testimonialSection.matches(':hover') || testimonialSection.contains(document.activeElement)) return;
-      testimonialTimer = window.setInterval(() => {
-        const currentPage = Math.round(testimonialTrack.scrollLeft / testimonialTrack.clientWidth);
-        const nextPage = (currentPage + 1) % testimonialPages.length;
-        testimonialTrack.scrollTo({ left: nextPage * testimonialTrack.clientWidth, behavior: 'smooth' });
-      }, 5000);
-    };
-    testimonialDots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        testimonialTrack.scrollTo({
-          left: index * testimonialTrack.clientWidth,
-          behavior: reducedMotionPreference.matches ? 'auto' : 'smooth'
-        });
-      });
+    const testimonialWrapper = document.createElement('div');
+    testimonialWrapper.className = 'swiper-wrapper';
+    testimonialCards.forEach(card => {
+      card.classList.add('swiper-slide');
+      testimonialWrapper.appendChild(card);
     });
-    testimonialTrack.addEventListener('scroll', updateTestimonialDot, { passive: true });
-    window.addEventListener('resize', updateTestimonialDot);
-    testimonialSection.addEventListener('mouseenter', stopTestimonialAutoScroll);
-    testimonialSection.addEventListener('mouseleave', startTestimonialAutoScroll);
-    testimonialSection.addEventListener('focusin', stopTestimonialAutoScroll);
-    testimonialSection.addEventListener('focusout', () => window.setTimeout(startTestimonialAutoScroll, 0));
-    testimonialSection.addEventListener('touchstart', stopTestimonialAutoScroll, { passive: true });
-    testimonialSection.addEventListener('touchend', () => window.setTimeout(startTestimonialAutoScroll, 1000), { passive: true });
-    document.addEventListener('visibilitychange', startTestimonialAutoScroll);
-    reducedMotionPreference.addEventListener('change', startTestimonialAutoScroll);
-    if ('IntersectionObserver' in window) {
-      const testimonialVisibilityObserver = new IntersectionObserver(entries => {
-        testimonialsVisible = entries[0].isIntersecting;
-        startTestimonialAutoScroll();
-      }, { threshold: 0.2 });
-      testimonialVisibilityObserver.observe(testimonialSection);
-    }
-    startTestimonialAutoScroll();
+    testimonialTrack.appendChild(testimonialWrapper);
+    new Swiper(testimonialTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 3,
+      spaceBetween: 16,
+      loop: testimonialCards.length > 3 && testimonialCards.length % 3 === 0,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 5000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: '.testimonial-dots',
+        clickable: true
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 2 },
+        900: { slidesPerView: 3, slidesPerGroup: 3 }
+      }
+    });
+  }
+
+  // Recent mission carousel
+  const missionTrack = document.querySelector('.mission-card');
+  if (missionTrack && typeof Swiper !== 'undefined') {
+    new Swiper(missionTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 1,
+      spaceBetween: 18,
+      loop: missionTrack.querySelectorAll('.missions').length > 3,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: missionTrack.querySelector('.swiper-pagination'),
+        clickable: true
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 1 },
+        900: { slidesPerView: 3, slidesPerGroup: 1 }
+      }
+    });
+  }
+
+  // Department carousel: move three cards per swipe on desktop.
+  const departmentTrack = document.querySelector('.department-grid');
+  if (departmentTrack && typeof Swiper !== 'undefined') {
+    const departmentCards = departmentTrack.querySelectorAll('.department-card');
+    new Swiper(departmentTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 3,
+      spaceBetween: 13,
+      loop: false,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 5000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: '.department-dots',
+        clickable: true,
+        dynamicBullets: false
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 2 },
+        900: { slidesPerView: 3, slidesPerGroup: 3 }
+      }
+    });
   }
     const galleryTrack = document.querySelector(".gallery-track");
     const galleryPages = galleryTrack

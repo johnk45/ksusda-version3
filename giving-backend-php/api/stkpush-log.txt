@@ -1,0 +1,52 @@
+2026-12-04T09:20:04+01:00  FATAL: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'phone_number' in 'field list'
+2026-12-04T09:20:12+01:00  FATAL: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'phone_number' in 'field list'
+2026-12-04T11:43:47+03:00  ROW=1  RAW={
+                    "requestId":"1cd1-46f5-af0b-8e330f1a2ac51028722",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T09:47:43+01:00  FATAL: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '' for key 'checkout_request_id'
+2026-12-04T09:47:53+01:00  FATAL: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '' for key 'checkout_request_id'
+2026-12-04T11:59:18+03:00  ROW=4  RAW={
+                    "requestId":"135b-4679-8ea6-1c3dca88c6a43132704",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T12:01:37+03:00  ROW=5  RAW={
+                    "requestId":"3afb-44d8-a0d4-d78e3fb9afdc1144271",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T12:01:45+03:00  ROW=6  RAW={
+                    "requestId":"3afb-44d8-a0d4-d78e3fb9afdc1144278",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T12:02:30+03:00  ROW=7  RAW={
+                    "requestId":"1cd1-46f5-af0b-8e330f1a2ac51030670",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T12:15:21+03:00  ROW=8  RAW={
+                    "requestId":"8f38-49f8-9be4-b87d691148b43385221",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T12:24:39+03:00  ROW=9  RAW={
+                    "requestId":"ac7b-470b-8df7-23ab3cef38272963789",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
+2026-12-04T12:27:00+03:00  ROW=10  RAW={
+                    "requestId":"1cd1-46f5-af0b-8e330f1a2ac51033076",
+                    "errorCode": "500.001.1001",
+                    "errorMessage": ""
+                }
+              ERR=
