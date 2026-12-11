@@ -4,8 +4,8 @@ define('DB_NAME', 'church_db');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
-define('CONSUMER_KEY', '8ekmg0ow7ib2ng1NY7lXCu3fDKJEg7YZ37wDlCfO2DNhjbZm');
-define('CONSUMER_SECRET', '1AMkGK8vItZfn1xMJOpRPZtXH6ePuqmc4rdNRDjBbLeDzpWbOSzG3gYA9JR4BcKD');
+define('CONSUMER_KEY', '0vWfSQOzGE3VRwXmP4ZA68UHsZcKDLrT75X3LZAOvDULEIbY');
+define('CONSUMER_SECRET', 'SP0wiykn3T2AQhsZUdf5CIcG9PwRc1IhVIGTxPiVwmdS7m00yfpBINdtmuVd7hxP');
 define('SHORTCODE', '174379'); // Sandbox
 define('PASSKEY', 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919');
 

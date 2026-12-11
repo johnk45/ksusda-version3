@@ -97,3 +97,87 @@
     transition-duration: 1ms;
   }
 }
+/*========================
+    RECENT MISSIONS STYLES
+    ==========================
+    */
+    .recent-mission {
+      width: 100%;
+      overflow: hidden;
+      background: #f7f8f8;
+      padding: 4rem 0 1rem;
+      font-family: var(--font-body);
+      text-align: center;
+    }
+    .recent-mission h2 {
+      margin-bottom: 0.35rem;
+      color: #000;
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+    }
+    .recent-mission > p {
+      margin: 0 auto 1.8rem;
+      color: grey;
+    }
+    .mission-card {
+      width: min(100% - 32px, 1140px);
+      margin: 0 auto;
+      padding-bottom: 42px;
+    }
+    .missions {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      border:none;
+      outline:none;
+      background: #17212b;
+      box-shadow: 0 10px 28px rgba(23,33,43,.12);
+    }
+    .missions img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .missions:hover img { transform: scale(1.05); }
+    .missions::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(11,22,33,.82) 100%);
+      content: "";
+    }
+    .text-block {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 18px;
+      left: 22px;
+      color: #fff;
+      text-align: left;
+    }
+    .text-block h4 {
+      margin: 0;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .text-block p {
+      margin: 5px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: .92rem;
+    }
+    .mission-card .swiper-pagination-bullet {
+      background: #66727d;
+      opacity: .5;
+    }
+    .mission-card .swiper-pagination-bullet-active {
+      width: 24px;
+      border-radius: 8px;
+      background: var(--vol-red);
+      opacity: 1;
+    }
+    @media (max-width: 560px) {
+      .missions { height: 300px; }
+    }

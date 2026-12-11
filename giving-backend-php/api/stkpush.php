@@ -48,7 +48,7 @@ try {
     if (empty($tokenRes['access_token'])) throw new Exception('No access token: ' . $tokenRaw);
     $accessToken = $tokenRes['access_token'];
 
-    // 5. Build STK payload
+    // 5. Build STK payload                                    
     date_default_timezone_set('Africa/Nairobi');
     $timestamp = date('YmdHis');
     $password  = base64_encode(SHORTCODE . PASSKEY . $timestamp);

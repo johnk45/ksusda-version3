@@ -267,3 +267,33 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
+
+// Recent mission carousel
+document.addEventListener('DOMContentLoaded', function () {
+  const missionTrack = document.querySelector('.mission-card');
+  if (missionTrack && typeof Swiper !== 'undefined') {
+    const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    new Swiper(missionTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 1,
+      spaceBetween: 18,
+      loop: missionTrack.querySelectorAll('.missions').length > 3,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: missionTrack.querySelector('.swiper-pagination'),
+        clickable: true
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 1 },
+        900: { slidesPerView: 3, slidesPerGroup: 1 }
+      }
+    });
+  }
+});

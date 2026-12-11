@@ -7,9 +7,14 @@
   <title>Kisii University Seventh-day Adventist Church</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/welcome-loader.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <script src="js/welcome-loader.js" defer></script>
   <link rel="icon" type="image/png" href="../images/kisiilogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script> 
   
   <style>
     /* 1. GLOBAL & LAYOUT RESET
@@ -54,7 +59,7 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(10, 25, 48, 0.55), rgba(10, 25, 48, 0.78));
+  background: linear-gradient(180deg, transparent, rgba(10, 25, 48, 0.78));
 }
 
 .homepage-hero > * {
@@ -375,7 +380,7 @@ body {
        WEEKLY PROGRAMS SECTION
        ============================================================ */
     .weekly-programs-section {
-      background: #f5f0e6;
+      background: #f3f3f3;
       padding: 4rem 0 3rem;
       overflow: hidden;
       margin-top:2rem;
@@ -610,6 +615,7 @@ body {
         flex: 0 0 92%;
       }
     }
+    
 
   </style>
 </head>
@@ -835,9 +841,12 @@ body {
   <!-- ===== HERO ===== -->
   <section class="hero homepage-hero">
     <div class="hero-slides" aria-hidden="true">
-      <img class="hero-slide is-active" src="images/church/church choir.jpeg" alt="">
-      <img class="hero-slide" src="images/church audotorium.jpg" alt="">
-      <img class="hero-slide" src="images/pagephoto/cross.webp" alt="">
+      <img class="hero-slide is-active" src="https://i.pinimg.com/1200x/be/e7/50/bee75003bdd4102d4d7e1106f5cf995b.jpg" alt="">
+      <img class="hero-slide" src="https://i.pinimg.com/1200x/a8/cf/8e/a8cf8e00e81bd2128f7c1c8870d00f21.jpg" alt="">
+      <img class="hero-slide" src="https://i.pinimg.com/1200x/cf/6a/60/cf6a60aa0773c5d5b6aca3452b3187d2.jpg" alt="">
+       <img class="hero-slide" src="https://i.pinimg.com/736x/50/cd/b2/50cdb24123896ce3faa0021dcd772407.jpg" alt="">
+         <img class="hero-slide" src="https://i.pinimg.com/1200x/7d/73/91/7d7391a64fbc04302b579316adda1162.jpg" alt="">
+           <img class="hero-slide" src="https://i.pinimg.com/1200x/ab/d7/c4/abd7c492c99f6f09898fdd937d47bf0b.jpg" alt="">
     </div>
     <div class="hero-controls" aria-label="Hero image controls">
       <button class="hero-arrow" type="button" aria-label="Show previous hero image">
@@ -845,7 +854,7 @@ body {
           <path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <span class="hero-slide-status" aria-live="off" aria-atomic="true">Image 1 of 3</span>
+      <span class="hero-slide-status" aria-live="off" aria-atomic="true">Image 1 of 6</span>
       <button class="hero-arrow" type="button" aria-label="Show next hero image">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -991,6 +1000,45 @@ body {
       </div>
     </div>
   </section>
+
+  <!-- Recent Mission -->
+<section class="recent-mission">
+  <h2>Our Ministries</h2>
+  <p>Explore our ministries at KSUSDA</p>
+  <div class="mission-card swiper">
+    <div class="swiper-wrapper">
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/e5/ee/94/e5ee947e1f9af3405f4cff908ad0e35d.jpg" alt="Church members at the Vihiga mission">
+        <div class="text-block">
+          <h4>End Time Heralds</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/14/ad/e9/14ade990512e516dae6437b369f1d06d.jpg" alt="Church group taking part in outreach">
+        <div class="text-block">
+          <h4>Christ Messangers</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/67/4c/18/674c188f5763623d74245353e4695969.jpg" alt="Evangelism team on mission">
+        <div class="text-block">
+          <h4>New Zion</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/736x/39/3d/b7/393db75ba50e9ec42cf6108e7f9bee83.jpg" alt="Mission team gathered together">
+        <div class="text-block">
+          <h4>First Fruit Ministry</h4>
+         
+        </div>
+      </article>
+    </div>
+    <div class="swiper-pagination" aria-label="Recent mission pages"></div>
+  </div>
+</section>
 
   <!-- ===== MISSION STATEMENT ===== -->
   <section class="section">
@@ -1195,6 +1243,7 @@ body {
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script>
     (function () {
@@ -1459,6 +1508,13 @@ body {
 
       restartAutoplay();
     })();
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.AOS) {
+        AOS.init({ once: true, duration: 800 });
+      }
+    });
   </script>
 </body>
 </html>
