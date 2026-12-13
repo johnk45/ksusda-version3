@@ -1842,8 +1842,8 @@ body.has-solid-header { padding-top: var(--header-height); }
   background: rgba(0,107,117,0.04);
 }
 .faq-question h3 {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
   color: var(--text-dark);
   margin: 0;
 }
@@ -1857,7 +1857,7 @@ body.has-solid-header { padding-top: var(--header-height); }
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   transition: background 0.2s ease;
 }
 .faq-item.active .faq-toggle {

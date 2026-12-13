@@ -158,316 +158,10 @@
             background: #004950;
             padding: 6rem 1.5rem 4rem;
         }
-          .cm-hero::before {
-            content: '';
-            position: absolute;
-            inset: -3%;
-            z-index: 0;
-            background: linear-gradient(135deg, rgba(0,73,80,0.82), rgba(117, 0, 99, 0.65)),
-              url('../images/first-fruits/first1.jpeg') center/cover no-repeat;
-            animation: cmHeroZoom 16s ease-in-out infinite alternate;
-            transform-origin: center;
-          }
-          .cm-hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
-          @keyframes cmHeroZoom {
-            from { transform: scale(1); }
-            to { transform: scale(1.08); }
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .cm-hero::before { animation: none; }
-          }
-        .cm-eyebrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.85);
-            margin-bottom: 1rem;
-        }
-        .cm-hero h1 {
-            font-size: clamp(2.4rem, 5.5vw, 3.75rem);
-            color: #fff;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        .cm-lead {
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            color: rgba(255,255,255,0.9);
-            max-width: 560px;
-            margin: 0 auto 1.75rem;
-            line-height: 1.75;
-            font-weight: 300;
-        }
-        .cm-hero-actions {
-            display: flex;
-            gap: 0.85rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 1.75rem;
-        }
-        .cm-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.75rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.92rem;
-            text-decoration: none;
-            transition: all 0.25s ease;
-            font-family: var(--font-body);
-            border: 2px solid transparent;
-        }
-        .cm-btn-primary {
-            background: purple;
-            color: #fff;
-            border-color: var(--cm-teal);
-        }
-        .cm-btn-primary:hover {
-            background: rgb(50, 1, 50);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(233, 228, 234, 0.35);
-        }
-        .cm-btn-outline {
-            background: transparent;
-            color: #fff;
-            border-color: rgba(115, 5, 117, 0.7);
-        }
-        .cm-btn-outline:hover {
-            background: #fff;
-            color:purple;
-        }
-        .cm-hero-social {
-            display: flex;
-            gap: 0.75rem;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-        .cm-hero-social a {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(6px);
-            color: #fff;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.25s ease;
-            opacity: 1;
-            transform: none;
-            animation: none;
-        }
-        .cm-hero-social a:hover {
-            background: #fff;
-            color: purple;
-            transform: translateY(-3px);
-        }
-        .cm-hero-anchors {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem 1.25rem;
-            justify-content: center;
-            font-size: 0.82rem;
-            font-weight: 500;
-        }
-        .cm-hero-anchors a {
-            color: rgba(255,255,255,0.75);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .cm-hero-anchors a:hover { color: #fff; }
-        .cm-scroll-hint {
-            position: absolute;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255,255,255,0.6);
-            font-size: 1.2rem;
-            animation: cmBounce 2s infinite;
-            text-decoration: none;
-        }
-        @keyframes cmBounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(8px); }
-        }
+         
+       
 
-        
-    /* ----- VISION & MISSION : alternating layout, generous padding, soft shadow ----- */
-    .vision-mission-block {
-      padding: 80px 0; /* generous vertical spacing */
-    }
-    .vm-item {
-      display: flex;
-      align-items: center;
-      gap: 3rem;
-      margin-bottom: 80px;
-    }
-    .vm-item:last-child { margin-bottom: 0; }
-    .vm-image {
-      flex: 0 0 48%;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
-    }
-    .vm-image img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .vm-image:hover img { transform: translateX(10px) scale(1.04); }
-    .vm-item.reverse .vm-image:hover img { transform: translateX(-10px) scale(1.04); }
-    @media (prefers-reduced-motion: reduce) {
-      .vm-image img { transition: none; }
-    }
-    .vm-content {
-      flex: 1;
-      padding: 0.5rem 0;
-    }
-    .vm-content h2 {
-      font-size: 2.2rem;
-      color: #0f172a;
-      margin-bottom: 1rem;
-      font-weight: 700;
-    }
-    .vm-content p {
-      color: #334155;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-    .vm-content .badge-teal {
-      display: inline-block;
-      background: purple;
-      color: #fff;
-      padding: 0.3rem 1.2rem;
-      border-radius: 40px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 1rem;
-    }
-    .btn-outline-teal {
-      border: 2px solid #02a698;
-      color: #02a698;
-      background: transparent;
-      padding: 0.5rem 1.8rem;
-      border-radius: 40px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-      transition: 0.2s;
-    }
-    .btn-outline-teal:hover {
-      background: #02a698;
-      color: #fff;
-      border-color: #02a698;
-    }
-    /* alternate row: image right, content left */
-    .vm-item.reverse {
-      flex-direction: row-reverse;
-    }
-
-    /* ----- responsive ----- */
-    @media (max-width: 768px) {
-      .vm-item {
-        flex-direction: column;
-        gap: 1.5rem;
-        margin-bottom: 60px;
-      }
-      .vm-item.reverse {
-        flex-direction: column;
-      }
-      .vm-image { flex: 0 0 100%; }
-      .vm-image img { height: 220px; }
-      .vm-content h2 { font-size: 1.8rem; }
-      .ministry-hero h1 { font-size: 2.4rem; }
-      .desktop-nav { display: none; }
-      .hamburger-btn { display: block; }
-      .header-top { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-    }
-    @media (max-width: 576px) {
-      .vm-image img { height: 180px; }
-      .vm-content p { font-size: 0.95rem; }
-    }
-
-    /* ----- other sections (preserved, minimal) ----- */
-    .vm-box {
-      background: #f8fafc;
-      border-radius: 20px;
-      padding: 1.8rem;
-      text-align: center;
-      height: 100%;
-      border-bottom: 3px solid #02a698;
-      transition: 0.2s;
-    }
-    .vm-box:hover { transform: translateY(-6px); }
-    .vm-box i { font-size: 2.4rem; color: #02a698; margin-bottom: 0.8rem; }
-
-        /* ===== SECTION HEADERS ===== */
-        .cm-section-head {
-            text-align: center;
-            max-width: 640px;
-            margin: 0 auto 3rem;
-        }
-        .cm-label {
-            display: block;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--cm-teal);
-            margin-bottom: 0.6rem;
-        }
-        .cm-section-head h2 {
-            font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-            margin-bottom: 0.6rem;
-        }
-        .cm-section-head p {
-            color: var(--cm-muted);
-            font-size: 1.05rem;
-            margin: 0;
-        }
-
-        /* ===== STICKY NAV ===== */
-        .cm-sticky-nav {
-            position: sticky;
-            top: var(--header-height, 110px);
-            z-index: 100;
-          
-            border-bottom: 1px solid #e8e8e8;
-            padding: 0.65rem 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        .cm-sticky-nav-inner {
-            display: flex;
-            gap: 0.25rem;
-            justify-content: center;
-            min-width: max-content;
-            padding: 0 1rem;
-        }
-        .cm-sticky-nav a {
-            padding: 0.45rem 1rem;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--cm-muted);
-            text-decoration: none;
-            white-space: nowrap;
-            transition: all 0.2s;
-        }
-        .cm-sticky-nav a:hover,
-        .cm-sticky-nav a.active {
-            background: var(--cm-teal);
-            color: #fff;
-        }
+       
         
     
     .ministry-hero h1 {
@@ -611,7 +305,7 @@
     
     /* Footer */
     .site-footer {
-      background: rgb(26, 26, 27);
+    
       color: #94a3b8;
       padding: 3rem 0 1.5rem;
       margin-top: 3rem;
@@ -790,66 +484,9 @@
 }
 
     /* Reference-inspired corporate layout */
-    body { background: #fff; font-family:var(--font-body);}
-    body.has-solid-header { padding-top: 0; }
-    .site-header.header-solid {
-      position: relative;
-      background: #fff !important;
-      box-shadow: none;
-    }
-    .apres-topbar {
-      height: 32px;
-      background: #082d62;
-      color: rgba(255,255,255,.82);
-      font-size: 10px;
-    }
-    .apres-topbar-inner {
-      max-width: 1200px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .apres-topbar a { color: #fff; margin-left: 22px; }
-    .header-top { display: none; }
-    .header-nav {
-      max-width: 1200px;
-      height: 76px;
-      margin: 0 auto;
-      padding: 0 24px;
-      justify-content: space-between;
-     
-    }
-    .reference-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #082d62;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: .08em;
-    }
-    .reference-logo i {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-     color:black;
-      font-size: 22px;
-    }
-    .desktop-nav { margin-left: auto; }
-    .desktop-nav > .nav-item > a {
-      padding: 29px 18px;
-      font-size: 1rem;
-      text-transform: uppercase;
-      color:inherit;
-    }
-    .desktop-nav > .nav-item:first-child > a {
-      background: #d69a32;
-      color: #fff;
-    }
+   
+    
+    
     .nav-actions { margin-left: 8px; }
     .nav-icon-btn { color: #1f3154; }
     .hamburger-btn { display: none; }
@@ -1024,6 +661,46 @@
       text-align: center;
       text-transform: uppercase;
     }
+    /* Core values section */
+    .core-values-section {
+      margin: 48px 0 24px;
+      padding: 64px 24px;
+      background: #f6f7f4;
+      border-top: 4px solid #006b75;
+    }
+    .core-values-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .core-values-heading { margin-bottom: 18px; }
+    .core-values-heading h2 {
+      margin: 0;
+      color: #252525;
+      font: 700 clamp(2rem, 4vw, 3rem)/1.2 Arial, sans-serif;
+    }
+    .core-values-heading p {
+      margin: 8px 0 0;
+      color: #006b75;
+      font: 700 14px/1.5 Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .core-value-copy {
+      max-width: 960px;
+      margin: 0;
+      color: #454545;
+      font: 18px/1.8 Arial, sans-serif;
+    }
+    .core-value-copy + .core-value-copy {
+      margin-top: 12px;
+    }
+    .core-value-copy strong {
+      color: #006b75;
+    }
+    @media (max-width: 700px) {
+      .core-values-section { margin-top: 32px; padding: 44px 20px; }
+      .core-value-copy { font-size: 16px; }
+    }
     /* =========================================
            WELCOME & QUICK LINKS SECTION
            ========================================= */
@@ -1042,11 +719,12 @@
         }
 
         .welcome-content h2 {
-            font-size: 1.7rem;
+            font-size: 2.5rem;
             color: #121121;
             margin-bottom: 15px;
             border-bottom: 1px solid #ddd;
             padding-bottom: 10px;
+            font-weight:800;
         }
 
         .welcome-inner {
@@ -1093,7 +771,7 @@
           margin: 0;
           color: #000;
           font-family: var(--font-heading);
-          font-size: 1.1rem;
+          font-size: 1.8rem;
         }
 
         .quick-links > p {
@@ -1259,86 +937,25 @@
             color: #666;
             line-height: 1.5;
         }
-        .contact-section { padding: 40px 0 48px;max-width:1300px; }
-        .contact-grid {
-            display: grid;
-            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-            align-items: start;
-            gap: clamp(32px, 8vw, 104px);
-            padding-left:25px;
-        }
-        .contact-copy { padding-top: 10px; }
-        .eyebrow {
-            margin: 0 0 8px;
-            color: #121121;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-        .contact-copy h2 { max-width: 390px; margin: 0 0 10px; font-size: clamp(25px, 3vw, 32px); line-height: 1.17; letter-spacing: -.7px; }
-        .intro { max-width: 440px; margin: 0 0 22px; color: var(--muted); font-size: 1rem; line-height: 1.8;font-weight:300;padding:20px; }
-        .contact-list { display: grid; gap: 14px; }
-        .contact-item { display: grid; grid-template-columns: 39px 1fr; align-items: center; gap: 12px;}
-        .contact-item-icon {
-            display: grid;
-            width: 45px;
-            height: 45px;
-            place-items: center;
-            color: #fff;
-            background: #017a6f;
-            box-shadow: 0 5px 12px rgba(216, 50, 44, .16);
-        }
-        .contact-item-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color:white; }
-        .contact-item strong { display: block; margin-bottom: 0.5px; color: #292929; font-size: 1rem;margin-left:0.5rem; }
         
-        .contact-item span, .contact-item a { color: #777; font-size: 0.95rem;margin-left:0.5rem; }
-        .contact-item a:hover { color: #004950; }
-
-        .form-card {
-            padding: 25px 26px 26px;
-            border: 1px solid #f0f0f0;
-            border-radius: 5px;
-            background: #fff;
-            box-shadow: 0 8px 32px rgba(0,0,0,.09);
-        }
-        .form-card h2 { margin: 0 0 17px; font-size: 1.8rem; line-height: 1.3; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
-        .field { display: grid; gap: 5px; }
-        .field-full { grid-column: 1 / -1; }
-        .field label { color: #4b4b4b; font-size: 1rem; font-weight: 600; }
-        .field input, .field textarea {
-            width: 100%;
-            min-width: 0;
-            border: 1px solid #e8e8e8;
-            border-radius: 2px;
-            outline: none;
-            color: #292929;
-            background: #f7f7f7;
-            font-size: 0.95rem;
-            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-        }
-        .field input { height: 34px; padding: 0 10px; }
-        .field textarea { min-height: 78px; padding: 8px 10px; resize: vertical; }
-        .field input:focus, .field textarea:focus { border-color: var(--red); background: #fff; box-shadow: 0 0 0 2px rgba(216,50,44,.1); }
-        .field input::placeholder, .field textarea::placeholder { color: #aaa; }
-        .send-button {
-            width: 100%;
-            min-height: 36px;
-            margin-top: 14px;
-            border: 0;
-            border-radius: 2px;
-            color: #fff;
-            background: #017a6f;
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 800;
-            letter-spacing: .5px;
-            transition: background .2s ease;
-        }
-        .send-button:hover { background: var(--red-dark); }
+            
 
         @media (max-width: 760px) {
+          .three-col-section {
+            flex-direction: column;
+            gap: 28px;
+            padding: 20px 16px;
+          }
+          .three-col-section .col {
+            width: 100%;
+            min-width: 0;
+          }
+          .three-col-section .col-header {
+            margin-top: 4px;
+          }
+          .spotlight-img img {
+            height: clamp(180px, 55vw, 260px);
+          }
           .welcome-section {
             flex-direction: column;
             gap: 22px;
@@ -1364,6 +981,21 @@
         }
 
         @media (max-width: 480px) {
+          .three-col-section { padding: 18px 12px; }
+          .news-item {
+            align-items: flex-start;
+          }
+          .news-img {
+            width: 72px;
+            height: 58px;
+          }
+          .news-text {
+            min-width: 0;
+          }
+          .news-text h4,
+          .news-text p {
+            overflow-wrap: anywhere;
+          }
           .welcome-section { padding: 24px 16px; }
           .welcome-inner { flex-direction: column; }
           .welcome-inner img {
@@ -1382,6 +1014,174 @@
           .quick-links > p { grid-column: auto; }
           .quick-link-item { font-size: .95rem; }
         }
+
+    /* Polished ministry layout additions */
+    .recent-mission {
+      max-width: 1200px;
+      margin: 4rem auto 0;
+      padding: 0 24px;
+    }
+
+    .recent-mission > center {
+      margin-bottom: 24px;
+    }
+
+    .recent-mission > center h2 {
+      margin-bottom: 6px;
+      color: #121212;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      text-transform: uppercase;
+    }
+
+    .recent-mission > center p {
+      color: #777;
+    }
+
+    .recent-mission .mission-card {
+      max-width: 100%;
+      padding: 0 0 42px;
+    }
+
+    .recent-mission .swiper-pagination-bullet {
+      width: 9px;
+      height: 9px;
+      background: #006B75;
+    }
+
+    .support-section {
+      margin: 64px 24px;
+    }
+
+    .support-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr .6fr;
+      overflow: hidden;
+      background: #082d62;
+      box-shadow: 0 14px 36px rgba(8,45,98,.16);
+    }
+
+    .support-copy {
+      padding: clamp(34px, 6vw, 64px);
+      color: #fff;
+    }
+
+    .support-copy .support-kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: #f5c700;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .support-copy h2 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .support-copy p {
+      max-width: 620px;
+      margin: 0 0 22px;
+      color: rgba(255,255,255,.78);
+    }
+
+    .support-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 11px 16px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .support-links .reference-btn {
+      min-height: 44px;
+      padding: 0 18px;
+      text-decoration: none;
+    }
+
+    .support-social {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px;
+      background: #fff;
+      border: 1px solid #edf1f4;
+    }
+
+    .support-social h3 {
+      margin: 0 0 18px;
+      color: #121212;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+    }
+
+    .support-social .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+    }
+
+    .support-social .social-grid a {
+      width: 100%;
+      height: 42px;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .support-social .social-grid a:hover {
+      transform: translateX(4px);
+      filter: brightness(.92);
+    }
+
+    @media (max-width: 900px) {
+      .support-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .support-social .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .support-section {
+        margin: 44px 12px;
+      }
+
+      .support-copy,
+      .support-social {
+        padding: 28px 20px;
+      }
+
+      .support-social .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .recent-mission {
+        margin-top: 3rem;
+        padding: 0 12px;
+      }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .reference-card { transition: none; }
@@ -1518,7 +1318,8 @@
             display: flex;
             flex-direction: column;
             border: 1px solid #eee;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+            opacity: 1;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
         }
 
         .carousel-card:hover {
@@ -1527,9 +1328,9 @@
         }
 
         .featured-events-swiper .swiper-slide {
-            opacity: 0.55;
-            transform: scale(0.97);
-            transition: opacity 0.45s ease, transform 0.45s ease;
+            opacity: 1;
+            transform: scale(1);
+            transition: transform 0.45s ease;
         }
 
         .featured-events-swiper .swiper-slide-visible {
@@ -1645,28 +1446,1037 @@
         .featured-events-swiper .swiper-pagination-bullet {
             width: 10px;
             height: 10px;
-            background: #9ba6a7;
+            background: #f3f3f3;
             opacity: 1;
         }
 
         .featured-events-swiper .swiper-pagination-bullet-active {
             background: #006B75;
         }
+
+        /* Overlay ministry names on their mission images */
+        .recent-mission .missions {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .recent-mission .mission-card > .swiper-pagination {
+          position: static;
+          margin-top: 16px;
+          width: 100%;
+        }
+
+        .recent-mission .missions img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .recent-mission .missions .text-block {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 38px 18px 16px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+        }
+
+        .recent-mission .missions .text-block h4 {
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+        }
+
+        @media (max-width: 560px) {
+            .recent-mission .missions {
+                height: 220px;
+            }
+        }
+
+        /* Fade main page sections as they leave the viewport, then restore them on return. */
+        main > * {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+          transition:
+            opacity 500ms ease,
+            transform 500ms cubic-bezier(.2, .7, .2, 1);
+          will-change: opacity, transform;
+        }
+
+        main > *.scroll-fade-out {
+          opacity: 0;
+          transform: translate3d(0, 24px, 0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          main > * {
+            transition: none;
+            transform: none;
+          }
+        }
+
+    /* ============================================================
+       KNL-INSPIRED HOMEPAGE DESIGN
+       Preserves the First Fruits page content and all existing links.
+       ============================================================ */
+    :root {
+      --knl-red: #a51d41;
+      --knl-navy: var(--teal-darker);
+      --knl-cream: var(--off-white);
+    }
+
+    body {
+      background: #fff;
+      color: #252525;
+    }
+
+    .site-header {
+      background-color: #0c0901;
+    }
+
+    .header-nav {
+      background-color: rgb(3, 3, 16);
+    }
+
+    .header-logo .logo-text,
+    .header-social-icons a,
+    .nav-icon-btn {
+      color: #fff;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+    }
+
+    .reference-main {
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .reference-hero {
+      min-height: clamp(620px, 82vh, 760px);
+      background:
+        linear-gradient(180deg, rgba(8,20,35,.20), rgba(8,20,35,.68)),
+        url('../images/first-fruits/first1.jpeg') center 48%/cover no-repeat;
+    }
+
+    .reference-hero-inner {
+      max-width: 980px;
+      padding: 150px 24px 60px;
+    }
+
+    .reference-logo-mark {
+      display: none;
+    }
+
+    .reference-hero h1 {
+      margin: 0 0 18px;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1;
+      text-transform: none;
+    }
+
+    .reference-hero .hero-subtitle {
+      display: block;
+      margin: 0 0 22px;
+      color: #fff;
+      font-size: clamp(.78rem, 1.3vw, 1rem);
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+
+    .reference-hero p {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: #fff;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      line-height: 1.45;
+    }
+
+    .reference-buttons {
+      gap: 12px;
+    }
+
+    .reference-btn {
+      min-width: 232px;
+      height: 68px;
+      border: 0;
+      border-radius: 0;
+      background: var(--teal);
+      color: #fff;
+      font-size: .95rem;
+    }
+
+    .reference-btn:hover {
+      background: var(--teal-dark);
+      color: #fff;
+    }
+
+    .reference-btn.secondary {
+      border: 1px solid #fff;
+      background: transparent;
+    }
+
+    .reference-btn.secondary:hover {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff !important;
+    }
+
+    .reference-welcome {
+      min-height: 430px;
+      max-width: 1200px;
+      padding: 72px 24px;
+    }
+
+    .reference-welcome h2 {
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.1;
+      text-transform: none;
+    }
+
+    .reference-welcome h2 span {
+      display: inline;
+      color: var(--knl-red);
+      font-size: .54em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .reference-welcome p {
+      max-width: 560px;
+      color: #606060;
+      line-height: 1.75;
+    }
+
+    .welcome-mosaic {
+      height: 350px;
+      gap: 10px;
+    }
+
+    .welcome-mosaic img {
+      border: 0;
+    }
+
+    .reference-feature {
+      min-height: 420px;
+      grid-template-columns: 48% 52%;
+      background: var(--knl-navy);
+    }
+
+    .reference-feature-content {
+      max-width: 650px;
+      padding: 64px clamp(32px, 6vw, 80px);
+    }
+
+    .reference-feature h2 {
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      text-transform: none;
+    }
+
+    .reference-feature p {
+      max-width: 520px;
+      color: rgba(255,255,255,.78);
+    }
+
+    .core-values-section {
+      padding-top: 64px;
+    }
+
+    .core-values-heading h2,
+    .reference-programs-title {
+      color: #252525;
+      font-family: var(--font-body);
+    }
+
+    .core-values-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .reference-programs-title {
+      margin-top: 70px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      text-transform: none;
+      text-align: left;
+    }
+
+    .reference-cards {
+      padding-top: 28px;
+    }
+
+    .reference-card {
+      border: 0;
+      border-radius: 0;
+      box-shadow: 0 12px 35px rgba(27,41,48,.08);
+    }
+
+    .reference-card h3 {
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      text-transform: none;
+    }
+
+    .reference-card p {
+      color: #606060;
+    }
+
+    .reference-read-more {
+      color: var(--knl-red);
+      text-transform: uppercase;
+    }
+
+    .welcome-section {
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      padding: 72px 24px;
+      border-top: 1px solid #ededed;
+    }
+
+    .welcome-content h2 {
+      color: #252525;
+      font-family: var(--font-body);
+      border: 0;
+    }
+
+    .quick-links {
+      background: var(--knl-cream);
+      border: 1px solid #e7e3da;
+    }
+
+    .quick-links h3 {
+      font-family: var(--font-body);
+    }
+
+    .quick-link-item,
+    .quick-link-item:hover {
+      background: var(--knl-navy);
+    }
+
+    .quick-link-item i {
+      color: #fff;
+    }
+
+    .three-col-section {
+      max-width: 1200px;
+      margin: 0 auto 70px;
+      padding: 48px 24px;
+      border: 0;
+      border-top: 1px solid #ededed;
+      background: #fff;
+    }
+
+    .col-header {
+      color: #252525;
+      font-family: var(--font-body);
+    }
+
+    .featured-events-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 24px;
+      border-top: 1px solid #ededed;
+    }
+
+    .featured-events-title h2,
+    .recent-mission h2 {
+      color: #252525;
+      font-family: var(--font-body);
+    }
+
+    .recent-mission {
+      max-width: 1200px;
+      margin: 0 auto 70px !important;
+      padding: 0 24px;
+    }
+
+    .worldwide-section {
+      background: var(--knl-navy);
+      color: #fff;
+    }
+
+    .worldwide-section .section-title,
+    .worldwide-section p,
+    .worldwide-section a {
+      color: #fff;
+    }
+
+    .sidebar-card-wrap {
+      max-width: 1200px;
+      margin: 0 auto 70px !important;
+      padding: 0 24px;
+    }
+
+    .sidebar-card {
+      border: 1px solid #e8e8e8;
+      border-radius: 0;
+    }
+
+    .site-footer {
+      margin-top: 0;
+      padding: 2.5rem 0 0;
+      background: var(--text-dark);
+      color: rgba(255,255,255,.75);
+    }
+
+    .site-footer .footer-main {
+      align-items: flex-start;
+      margin-bottom: 0;
+      padding-bottom: 2rem;
+    }
+
+    .site-footer .footer-info h4 {
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .site-footer .footer-info p {
+      font-size: .95rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,.65);
+      margin: 0;
+    }
+
+    .site-footer .footer-info a {
+      color: rgba(255,255,255,.65);
+      font-size: .95rem;
+    }
+
+    .site-footer .footer-bottom {
+      display: block;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 1rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    .site-footer .footer-bottom a {
+      display: inline;
+      color: rgba(255,255,255,.4);
+    }
+
+    .back-to-top {
+      background: var(--knl-red);
+    }
+
+    @media (max-width: 768px) {
+      .reference-hero {
+        min-height: 620px;
+      }
+
+      .reference-hero-inner {
+        padding: 130px 20px 60px;
+      }
+
+      .reference-hero h1 {
+        font-size: clamp(2.55rem, 12vw, 4rem);
+      }
+
+      .reference-welcome {
+        grid-template-columns: 1fr;
+        padding: 56px 20px;
+      }
+
+      .welcome-mosaic {
+        height: 300px;
+      }
+
+      .reference-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .reference-feature-image {
+        min-height: 300px;
+      }
+
+      .reference-feature-content {
+        padding: 48px 24px;
+      }
+
+      .reference-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-section,
+      .three-col-section {
+        flex-direction: column;
+        padding: 48px 20px;
+      }
+
+      .welcome-inner {
+        flex-direction: column;
+      }
+
+      .welcome-inner img {
+        width: 100%;
+        flex-basis: auto;
+      }
+
+      .quick-links {
+        width: 100%;
+      }
+
+      .three-col-section {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .featured-events-container {
+        padding: 48px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .reference-hero {
+        min-height: 580px;
+      }
+
+      .reference-btn {
+        min-width: 210px;
+        height: 58px;
+      }
+
+      .reference-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .welcome-mosaic {
+        height: 260px;
+      }
+
+      .sidebar-card-wrap {
+        margin: 0 auto 50px !important;
+        padding: 0 20px;
+      }
+
+      .social-grid {
+        flex-direction: column;
+      }
+
+      .social-grid a {
+        width: 100%;
+      }
+    }
+
+    /* ============================================================
+       DOCUMENTS & OUTREACH EDITORIAL GRID
+       ============================================================ */
+    .three-col-section {
+      max-width: 1200px;
+      margin: 0 auto 72px;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr 1fr;
+      align-items: stretch;
+      gap: 18px;
+      padding: 0 24px;
+      border-top: 0;
+      background: transparent;
+    }
+
+    .three-col-section .col {
+      min-width: 0;
+      min-height: 100%;
+      overflow: hidden;
+      border: 1px solid #e5e8e8;
+      background: #fff;
+      box-shadow: 0 14px 38px rgba(27, 41, 48, 0.07);
+    }
+
+    .three-col-section .col-header {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 20px 22px;
+      border: 0;
+      border-bottom: 1px solid #e9ecec;
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .three-col-section .col-header::before {
+      content: "";
+      width: 5px;
+      height: 28px;
+      margin-right: 12px;
+      background: var(--knl-red);
+    }
+
+    .three-col-section .news-item {
+      min-height: 118px;
+      margin: 0;
+      padding: 18px 20px;
+      border: 0;
+      border-bottom: 1px solid #edf0f0;
+    }
+
+    .three-col-section .news-item:last-child {
+      border-bottom: 0;
+    }
+
+    .three-col-section .news-img {
+      width: 82px;
+      height: 82px;
+      border: 0;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .three-col-section .news-img img {
+      transition: transform 0.35s ease;
+    }
+
+    .three-col-section .news-item:hover .news-img img {
+      transform: scale(1.06);
+    }
+
+    .three-col-section .news-text h4 {
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .three-col-section .news-date {
+      color: var(--knl-red);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .three-col-section .news-text p {
+      color: #686868;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .three-col-section .events-text {
+      padding: 24px 22px 22px;
+    }
+
+    .three-col-section .events-text p {
+      color: #606060;
+      font-size: 0.94rem;
+      line-height: 1.72;
+    }
+
+    .three-col-section .events-text p:first-child {
+      margin-bottom: 14px;
+      color: #252525;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .three-col-section .events-text a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      margin-top: 4px;
+      padding: 0 16px;
+      background: var(--knl-navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .three-col-section .events-text a:hover {
+      background: var(--knl-red);
+      color: #fff;
+    }
+
+    .three-col-section .spotlight-img {
+      height: 218px;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .three-col-section .spotlight-img img {
+      height: 100%;
+    }
+
+    .three-col-section .spotlight-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0, 73, 80, 0.72));
+      pointer-events: none;
+    }
+
+    .three-col-section .play-btn {
+      z-index: 2;
+      bottom: 14px;
+      left: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 0;
+      background: var(--knl-red);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .three-col-section .spotlight-text {
+      padding: 22px;
+    }
+
+    .three-col-section .spotlight-text h4 {
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .three-col-section .spotlight-text p {
+      color: #686868;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 991px) {
+      .three-col-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .three-col-section .col:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .three-col-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 48px;
+        padding: 0 20px;
+      }
+
+      .three-col-section .col:last-child {
+        grid-column: auto;
+      }
+
+      .three-col-section .news-item {
+        min-height: 112px;
+      }
+
+      .three-col-section .spotlight-img {
+        height: clamp(220px, 58vw, 300px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .three-col-section {
+        padding: 0 16px;
+      }
+
+      .three-col-section .news-item {
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .three-col-section .news-img {
+        width: 68px;
+        height: 68px;
+      }
+
+      .three-col-section .events-text,
+      .three-col-section .spotlight-text {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Subtle card detail and motion */
+    .three-col-section .col {
+      position: relative;
+      transition: transform 0.28s ease, box-shadow 0.28s ease,
+        border-color 0.28s ease;
+    }
+
+    .three-col-section .col::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 3;
+      width: 0;
+      height: 3px;
+      background: var(--knl-red);
+      transition: width 0.28s ease;
+    }
+
+    .three-col-section .col:hover {
+      transform: translateY(-5px);
+      border-color: #dfe4e4;
+      box-shadow: 0 18px 44px rgba(27, 41, 48, 0.13);
+    }
+
+    .three-col-section .col:hover::before {
+      width: 100%;
+    }
+
+    .three-col-section .news-item {
+      transition: background 0.22s ease, padding-left 0.22s ease;
+    }
+
+    .three-col-section .news-item:hover {
+      background: #fafafa;
+      padding-left: 24px;
+    }
+
+    .three-col-section .news-img {
+      position: relative;
+      background: #e8ecec;
+    }
+
+    .three-col-section .news-img::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 14px;
+      height: 14px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      pointer-events: none;
+    }
+
+    .three-col-section .events-text {
+      position: relative;
+    }
+
+    .three-col-section .events-text::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 54px;
+      height: 54px;
+      border: 1px solid #e8ecec;
+      border-radius: 50%;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .three-col-section .spotlight-img {
+      transition: filter 0.28s ease;
+    }
+
+    .three-col-section .col:hover .spotlight-img {
+      filter: saturate(1.08);
+    }
+
+    .three-col-section .spotlight-img .play-btn {
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .three-col-section .col:hover .spotlight-img .play-btn {
+      transform: translateY(-3px);
+      background: var(--teal-dark);
+    }
+
+    .ministry-content-section {
+      padding: 72px 24px;
+    }
+
+    .ministry-content-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .ministry-section-heading {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .ministry-section-heading h2 {
+      margin: 0 0 10px;
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+    }
+
+    .ministry-section-heading > p:last-child {
+      margin: 0;
+      color: #646b6b;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .ministry-section-eyebrow {
+      margin: 0 0 8px;
+      color: var(--teal-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .documents-list {
+      max-width: 900px;
+      border-top: 1px solid #e4e9e8;
+    }
+
+    .document-item {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 22px 4px;
+      border-bottom: 1px solid #e4e9e8;
+    }
+
+    .document-item .news-img {
+      width: 92px;
+      height: 82px;
+      flex: 0 0 92px;
+      overflow: hidden;
+      border: 0;
+    }
+
+    .document-item .news-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .document-item .news-text h4 {
+      margin: 0 0 5px;
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .document-item .news-date {
+      color: var(--knl-red);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .document-item .news-text p {
+      margin: 6px 0 0;
+      color: #646b6b;
+      line-height: 1.6;
+    }
+
+    .outreach-section {
+      background: #f4f7f6;
+    }
+
+    .outreach-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      align-items: start;
+      gap: 56px;
+    }
+
+    .outreach-copy p,
+    .outreach-spotlight .spotlight-text > p:not(.ministry-section-eyebrow) {
+      color: #555f5f;
+      font-size: .98rem;
+      line-height: 1.8;
+    }
+
+    .outreach-copy p {
+      margin: 0 0 18px;
+    }
+
+    .outreach-spotlight .spotlight-img {
+      height: clamp(240px, 30vw, 360px);
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .outreach-spotlight .spotlight-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .outreach-spotlight .spotlight-text {
+      padding: 22px 0 0;
+    }
+
+    .outreach-spotlight .spotlight-text h3 {
+      margin: 0 0 10px;
+      color: #252525;
+      font-family: var(--font-body);
+      font-size: 1.55rem;
+    }
+
+    .outreach-spotlight .spotlight-text p {
+      margin: 0 0 12px;
+    }
+
+    .outreach-spotlight .spotlight-text .ministry-section-eyebrow {
+      margin-bottom: 6px;
+      color: var(--knl-red);
+      font-size: .72rem;
+    }
+
+    @media (max-width: 760px) {
+      .ministry-content-section {
+        padding: 52px 20px;
+      }
+
+      .outreach-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .ministry-content-section {
+        padding: 42px 16px;
+      }
+
+      .document-item {
+        align-items: flex-start;
+        gap: 15px;
+        padding: 18px 0;
+      }
+
+      .document-item .news-img {
+        width: 70px;
+        height: 70px;
+        flex-basis: 70px;
+      }
+    }
+
+    .reference-card,
+    .student-life-card {
+      transition: transform 0.28s ease, box-shadow 0.28s ease,
+        border-color 0.28s ease;
+    }
+
+    .reference-card:hover,
+    .student-life-card:hover {
+      transform: translateY(-5px);
+    }
   </style>
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
-  <header class="site-header header-solid" role="banner">
-    <div class="apres-topbar">
-      <div class="apres-topbar-inner">
-        <span>Kisii University, Kisii, Kenya</span>
-        <div>
-          <a href="tel:+254700000000">+254 700 000 000</a>
-          <a href="../contact.html">Get in touch with us</a>
-        </div>
-      </div>
-    </div>
+  <header class="site-header" role="banner">
     <!-- Top bar: Logo + Giving + Social -->
     <div class="header-top">
       <div class="header-logo">
@@ -1683,7 +2493,7 @@
           <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
-          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+          <a href="https://www.youtube.com/@Ksusdachurch2025" target="_blank" rel="noopener" aria-label="YouTube">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
@@ -1691,13 +2501,9 @@
     </div>
     <!-- Navigation bar -->
     <nav class="header-nav" aria-label="Primary Navigation">
-      <a href="../index.html" class="reference-logo" aria-label="Kisii University SDA Church Home">
-        <i class="fas fa-seedling"></i>
-        <span>FIRST<br>FRUIT</span>
-      </a>
       <div class="desktop-nav">
         <div class="nav-item">
-          <a href="index.html">About Us <span class="chevron-down">▾</span></a>
+          <a href="../about/index.html">ABOUT US <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
             <a href="../about/giving.html">Giving</a>
             <a href="../about/history.html">History</a>
@@ -1713,7 +2519,25 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="../events.html">Calendar</a>
+          <a href="../resources/index.html">RESOURCES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="../resources/index.html">All Resources</a>
+            <a href="../resources/churchblog.html">Church Blog</a>
+            <a href="../resources/bible-study-guides.html">Bible Study Guides</a>
+            <a href="../resources/health-guides.html">Health &amp; Wellness</a>
+            <a href="../resources/devotional.html">Daily Devotional</a>
+            <a href="../resources/downloads.html">Downloads &amp; Forms</a>
+            <a href="../article/index.html">Church Articles</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.php">EVENTS</a>
+        </div>
+        <div class="nav-item">
+          <a href="../sermons.php">SERMONS</a>
+        </div>
+        <div class="nav-item">
+          <a href="../departments.html">DEPARTMENTS</a>
         </div>
         <div class="nav-item">
           <a href="../ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
@@ -1792,7 +2616,13 @@
         </div>
       </div>
       <div class="menu-nav-item">
-        <a href="../events.html" class="menu-nav-link">Calendar</a>
+        <a href="../events.php" class="menu-nav-link">Calendar</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../departments.html" class="menu-nav-link">Departments</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../resources/index.html" class="menu-nav-link">Resources</a>
       </div>
       <div class="menu-nav-item">
         <div class="menu-nav-link">
@@ -1816,6 +2646,16 @@
         <a href="../contact.html" class="menu-nav-link">Contact Us</a>
       </div>
       <div class="menu-nav-item">
+        <div class="menu-nav-link">
+          <a href="../events.html" style="color:inherit;text-decoration:none;flex:1;">Events</a>
+          <button class="menu-chevron" aria-label="Expand Events submenu">▼</button>
+        </div>
+        <div class="menu-submenu">
+          <a href="../events.html">Upcoming Events</a>
+          <a href="../about/special-events.html">Special Events</a>
+        </div>
+      </div>
+      <div class="menu-nav-item">
         <a href="../announcements.html" class="menu-nav-link">Announcements</a>
       </div>
       <div class="menu-nav-item">
@@ -1832,7 +2672,7 @@
       <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
       </a>
-      <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+      <a href="https://www.youtube.com/@Ksusdachurch2025" target="_blank" rel="noopener" aria-label="YouTube">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
       </a>
     </div>
@@ -1852,16 +2692,7 @@
         
       
       </div>
-       <section class="sidebar-card">
-        <h3>Follow Us</h3>
-        <div class="social-grid">
-          
-          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
-          <a href="https://twitter.com/" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> Twitter</a>
-          <a href="mailto:info@kisiiuniversitysdachurch.org"><i class="fas fa-envelope"></i> Email</a>
-          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
-        </div>
-      </section>
+       
     </div>
   </section>
 
@@ -1870,9 +2701,11 @@
       <h2>Welcome to First Fruits <span>A ministry of faithful service</span></h2>
       <p>First Fruits Ministry encourages university students to honor God with the first and best of their time, talents and resources. Through worship, prayer, Bible study and practical service, we build Christ-centered character and a strong community of faith.</p>
       <p>Our members grow through fellowship and discover meaningful opportunities to serve the church and the wider campus family.</p>
+      <p>Whether you are joining university life for the first time or seeking a deeper walk with God, First Fruits provides a welcoming place to ask questions, form lasting friendships, discover your spiritual gifts and participate in purposeful ministry throughout the academic year.</p>
+      <p>Members are encouraged to grow at their own pace while remaining connected to a caring community that prays together, studies the Word together and serves together.</p>
       <div class="reference-buttons" style="justify-content:flex-start;margin-top:20px;">
         <a class="reference-btn" href="#vision">Learn more</a>
-        <a class="reference-btn secondary" style="color:#082d62;border-color:#082d62;" href="#connect">Get in touch</a>
+        <a class="reference-btn secondary" href="#connect">Get in touch</a>
       </div>
     </div>
     <div class="welcome-mosaic">
@@ -1888,7 +2721,28 @@
       <h2>Faithful service<br>and spiritual growth</h2>
       <p>Our vision is to cultivate grateful, faithful believers whose lives and service reflect Christ. We seek to equip students for discipleship and prepare them to witness in their campuses, churches and communities.</p>
       <p>Every meeting, outreach and department is designed to strengthen faith and encourage joyful participation.</p>
+      <p>Faithful service also includes learning responsibility, developing confidence, working with others and using personal talents for the good of the church and the wider community. We want every student to leave First Fruits with a stronger relationship with Jesus and practical experience of Christian leadership.</p>
+      <p>Through regular mentoring, fellowship and hands-on projects, students learn to apply biblical principles in real situations—at university, at home and wherever God calls them to serve.</p>
       <a class="reference-btn" href="#departments">Learn more</a>
+    </div>
+  </section>
+
+  <!-- Core Values Section -->
+  <section class="core-values-section" id="core-values" aria-labelledby="core-values-title">
+    <div class="core-values-inner">
+      <header class="core-values-heading">
+        <h2 id="core-values-title">Our Core Values</h2>
+        <p>What guides our ministry</p>
+      </header>
+      <p class="core-value-copy">
+        <strong>Faith</strong> keeps God at the center of our lives as we grow through Scripture and prayer.
+        <strong>Stewardship</strong> calls us to use our time, talents and resources wisely as gifts entrusted to us.
+        <strong>Service</strong> turns what we believe into compassionate action for our church, campus and wider community.
+      </p>
+      <p class="core-value-copy">
+        Together, these values shape a welcoming spiritual family where students can strengthen their relationship
+        with Christ, discover their gifts and use them to encourage others.
+      </p>
     </div>
   </section>
 
@@ -1936,7 +2790,14 @@
     Through prayer, Bible study, fellowship, and practical Christian
     service, we seek to nurture a generation of faithful disciples
     who put God first in everything.
-   
+</p>
+<p>
+    New members can begin by attending a Bible study, joining a year
+    group or participating in music, outreach and welfare activities.
+    There is no expectation that you already have experience. We provide
+    encouragement, guidance and opportunities to learn while you serve.
+    Every member is valued for who they are and for the gifts they can
+    offer to the ministry.
 </p>
 
 <p> <span class="reference-more-text" hidden>
@@ -1978,34 +2839,37 @@
             </div>
         </section>
 
-         <section class="three-col-section">
-        <!--Ministry documents-->
-            <div class="col">
-                <h3 class="col-header">Ministry Documents</h3>
-                
-                <div class="news-item">
+        <section class="ministry-content-section documents-section" id="documents-outreach" aria-labelledby="documents-title">
+            <div class="ministry-content-inner">
+                <header class="ministry-section-heading">
+                    <p class="ministry-section-eyebrow">Resources for members</p>
+                    <h2 id="documents-title">Ministry Documents</h2>
+                    <p>Find the guides and information that help our ministry learn, worship and serve together.</p>
+                </header>
+                <div class="documents-list">
+                <article class="document-item">
                     <div class="news-img">
                         <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=60" alt="Bible">
                     </div>
                     <div class="news-text">
                         <h4>Ministry Constitution</h4>
                         <span class="news-date">December 20, 2023</span>
-                        <p>All Members you are urged to read and adhere to the mistry constitution.</p>
+                        <p>All members are encouraged to read and follow the ministry constitution.</p>
                     </div>
-                </div>
+                </article>
                 
-                <div class="news-item">
+                <article class="document-item">
                     <div class="news-img">
                         <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=60" alt="Worship">
                     </div>
                     <div class="news-text">
                         <h4>Song Training Book</h4>
                         <span class="news-date">December 20, 2023</span>
-                        <p>You can download book incase you dont have</p>
+                        <p>Use the song training book as a resource for learning and rehearsals.</p>
                     </div>
-                </div>
+                </article>
                 
-                <div class="news-item">
+                <article class="document-item">
                     <div class="news-img">
                         <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=60" alt="Fellowship">
                     </div>
@@ -2014,42 +2878,39 @@
                         <span class="news-date">December 20, 2023</span>
                         <p>View Ministry Leaders 2026 / 2027</p>
                     </div>
+                </article>
                 </div>
             </div>
+        </section>
 
-            <!-- Campus Events / Study Events -->
-            <div class="col">
-                <h3 class="col-header">Outreaches</h3>
-                <div class="events-text">
-                    <p> We believe that the Gospel is not meant to remain within
-            the church walls but should reach every heart and community.
-            Through evangelistic missions and community outreaches,
-            First Fruits Ministry provides opportunities for students
-            to share the love of Christ, proclaim the everlasting
-            Gospel, and bring hope to those in need.</p>
-                    <p> Our outreach activities include door-to-door evangelism,
-            Bible distribution, personal witnessing, hospital and
-            community visits, health education, medical missionary
-            activities, prayer sessions, and public evangelistic
-            campaigns. We seek to meet people where they are,
-            minister to their physical and spiritual needs, and
-            introduce them to the saving grace of Jesus Christ.</p>
-                    <a href="#">Read More &rarr;</a>
-                </div>
-            </div>
-
-            <!-- Campus Spotlight / Family Spotlight -->
-            <div class="col">
-                <h3 class="col-header">Our recent Outreach</h3>
-                <div class="spotlight-img">
-                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Family Spotlight">
-                    <div class="play-btn">
-                        <i class="fas fa-play"></i> Play Video
+        <section class="ministry-content-section outreach-section" id="outreaches" aria-labelledby="outreaches-title">
+            <div class="ministry-content-inner">
+                <header class="ministry-section-heading">
+                    <p class="ministry-section-eyebrow">Faith in action</p>
+                    <h2 id="outreaches-title">Outreaches</h2>
+                    <p>Sharing the hope of Christ through practical care and compassionate service.</p>
+                </header>
+                <div class="outreach-layout">
+                    <div class="outreach-copy">
+                        <p>We believe that the Gospel is not meant to remain within the church walls but should reach every heart and community. Through evangelistic missions and community outreaches, First Fruits Ministry provides opportunities for students to share the love of Christ, proclaim the everlasting Gospel, and bring hope to those in need.</p>
+                        <p>Our outreach activities include door-to-door evangelism, Bible distribution, personal witnessing, hospital and community visits, health education, medical missionary activities, prayer sessions, and public evangelistic campaigns. We seek to meet people where they are, minister to their physical and spiritual needs, and introduce them to the saving grace of Jesus Christ.</p>
+                        <p>Before each outreach, members receive guidance on the purpose of the mission, team roles, safety, respectful communication and practical ways to listen and serve. This preparation allows students to participate confidently while representing the church and the love of Christ.</p>
+                        <p>We welcome students with different interests and abilities. Some serve through music and prayer, while others assist with health education, teaching, logistics, documentation or follow-up support. Every contribution helps the team reach the community more effectively.</p>
                     </div>
-                </div>
-                <div class="spotlight-text">
-                    <h4>Vihiga Mission</h4>
-                    <p>Highlight of our Evangelistic Missions which we normal conduct them of april every year.</p>
+                    <div class="outreach-spotlight">
+                        <div class="spotlight-img">
+                            <img src="../images/church/church choir.jpeg" alt="Church members preparing for an outreach mission">
+                            <div class="play-btn">
+                                <i class="fas fa-play"></i> Play Video
+                            </div>
+                        </div>
+                        <div class="spotlight-text">
+                            <p class="ministry-section-eyebrow">Recent outreach</p>
+                            <h3>Vihiga Mission</h3>
+                            <p>A highlight of our evangelistic missions, which we normally conduct in April each year.</p>
+                            <p>Members prepare through prayer, Bible study, music rehearsal and practical planning. The mission is an opportunity to share Christ's hope, build friendships and experience cooperative service beyond the university.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2072,80 +2933,78 @@
         </div>
     </div>
 
-         <section class="section worldwide-section">
+       
+
+
+   <!-- Recent Mission -->
+<section class="recent-mission" style="margin-top:4rem;">
+  <center>
+  <h2>Our Projects As a Ministry</h2>
+  <p>Explore the projects below</p>
+  </center>
+  <div class="mission-card swiper">
+    <div class="swiper-wrapper">
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/df/f4/80/dff4805549f7f2133b7d4bfb1c7d7668.jpg" alt="Church members at the Vihiga mission">
+        <div class="text-block">
+          <h4>Ministry Mixer</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/736x/78/0e/ab/780eabbbe376d12b04c5de5579c30f5b.jpg" alt="Church group taking part in outreach">
+        <div class="text-block">
+          <h4>New Uniform</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/1200x/86/7b/12/867b12f243a1cc445e356daf1095308d.jpg" alt="Evangelism team on mission">
+        <div class="text-block">
+          <h4>Ministry Speakers</h4>
+          
+        </div>
+      </article>
+      <article class="missions swiper-slide">
+        <img src="https://i.pinimg.com/736x/36/e9/4a/36e94a3659600a578647b13d8da147a2.jpg" alt="Mission team gathered together">
+        <div class="text-block">
+          <h4>Medical Kit</h4>
+         
+        </div>
+      </article>
+    </div>
+    <div class="swiper-pagination" aria-label="Recent mission pages"></div>
+  </div>
+</section>
+
+  <section class="section worldwide-section">
     <div class="container">
       <h2 class="section-title">SUPPORT FIRST FRUIT MINISTRY</h2>
       <p>
         Support the work of God through our treasurer.
         PHONE NUMBER : 0728282498</p>
+      <p>
+        Contributions help sustain ministry activities, including
+        outreach materials, music training, fellowship activities,
+        transport planning and care for students serving within the
+        ministry. We are grateful to every individual who supports
+        this work through prayer, time, talents or financial giving.
       </p>
       <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">LEARN MORE</a> About First-Fruit Ministry
     </div>
   </section>
 
-
-  <section class="contact-section"  arial-labelledvy="contact-heading">
-<div class="wrap contact-grid">
-  <div class="contact-copy">
-    <p class="eyebrow">Get in touch</p>
-    <h2 id="contact-heading">Connect with First Fruit</h2>
-                    <p class="intro">Have a project in mind or need a hand with a technical challenge? Tell us what you need and our team will be happy to help.</p>
-                    <div class="contact-list">
-                        <div class="contact-item">
-                            <span class="contact-item-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                            </span>
-                            <div><strong> Visit Us</strong><span> At Neptune 10
-                            </span></div>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-item-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>
-                            </span>
-                            <div><strong> Email Us</strong><a href="mailto:jtechhelp@company.com"> jtechhelp@company.com</a></div>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-item-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-3-6Z"/></svg>
-                            </span>
-                            <div><strong> Let's Talk</strong><a href="tel:+254791302316"> +254 791 302 316</a></div>
-                        </div>
-                        
-                                  
-                    </div>
-                </div>
-
-                <form class="form-card" action="mailto:jtechhelp@company.com" method="post" enctype="text/plain">
-                    <h2>Send Us a Message</h2>
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="name">Name</label>
-                            <input id="name" name="Name" type="text" placeholder="Your name" autocomplete="name" required>
-                        </div>
-                        
-                        <div class="field">
-                            <label for="phone">Phone</label>
-                            <input id="phone" name="Phone" type="tel" placeholder="Your phone number" autocomplete="tel">
-                        </div>
-                        <div class="field">
-                            <label for="email">Email</label>
-                            <input id="email" name="Email" type="email" placeholder="Your email address" autocomplete="email" required>
-                        </div>
-                        <div class="field ">
-                            <label for="subject">Subject</label>
-                            <input id="subject" name="Subject" type="text" placeholder="How can we help?" required>
-                        </div>
-                        <div class="field field-full">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="Message" placeholder="Tell us a little about your project..." required></textarea>
-                        </div>
-                    </div>
-                    <button class="send-button" type="submit">SEND MESSAGE</button>
-                </form>
-            </div>
+    <div class="sidebar-card-wrap" style="margin: 2rem 4rem;">
+     <section class="sidebar-card" aria-labelledby="follow-us-title">
+       <h3 id="follow-us-title">Follow Us</h3>
+        <div class="social-grid">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> Twitter</a>
+          <a href="mailto:info@kisiiuniversitysdachurch.org"><i class="fas fa-envelope"></i> Email</a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+        </div>
         </section>
-  
-        
+      </div>
             
 </main>
 
@@ -2162,37 +3021,36 @@
 </a>
 
 <!-- ===== FOOTER ===== -->
-<footer class="reference-footer" id="connect">
-  <div class="reference-footer-inner">
-    <div>
-      <h4>Ministry</h4>
-      <p><a href="#about">About First Fruits</a></p>
-      <p><a href="#departments">Departments</a></p>
-      <p><a href="../ministries/index.html">All Ministries</a></p>
+<footer class="site-footer" role="contentinfo" id="connect">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-info">
+        <h4>Kisii University Seventh-day Adventist Church</h4>
+        <p>
+          <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+          <a href="tel:+254794487419">+254 794 487 419</a>
+        </p>
+        <p style="margin-top: 0.25rem;">
+          <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+        </p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+          </a>
+          <a href="https://www.youtube.com/@Ksusdachurch2025" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+          </a>
+        </div>
+      </div>
+      <div class="footer-sda-logo">
+        <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+      </div>
     </div>
-    <div>
-      <h4>Connect</h4>
-      <p><a href="../events.html">Ministry Events</a></p>
-      <p><a href="../giving.html">Online Giving</a></p>
-      <p><a href="../contact.html">Contact Us</a></p>
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+      <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
     </div>
-    <div>
-      <h4>Contact Us</h4>
-      <p>Kisii University Campus, Kisii</p>
-      <p>+254 700 000 000</p>
-      <p>info@kisiiuniversitysdachurch.org</p>
-    </div>
-    <div>
-      <h4>Newsletter</h4>
-      <p>Receive the latest ministry updates.</p>
-      <form class="newsletter-line">
-        <input type="email" placeholder="Your Email Here" aria-label="Email address">
-        <button type="submit">Subscribe now</button>
-      </form>
-    </div>
-    
   </div>
-  <div class="reference-footer-bottom">Copyright &copy; 2026 Kisii University Seventh-day Adventist Church</div>
 </footer>
 <script src="../js/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -2219,6 +3077,25 @@
     });
   });
 
+  // Recent projects carousel
+  if (typeof Swiper !== 'undefined') {
+    new Swiper('.recent-mission .mission-card', {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      grabCursor: true,
+      watchOverflow: true,
+      autoplay: { delay: 3800, disableOnInteraction: false },
+      pagination: {
+        el: '.recent-mission .swiper-pagination',
+        clickable: true
+      },
+      breakpoints: {
+        700: { slidesPerView: 2 },
+        1100: { slidesPerView: 3 }
+      }
+    });
+  }
+
   // Join form handler
   const joinForm = document.getElementById('joinMinistryForm');
   if (joinForm) {
@@ -2232,6 +3109,27 @@
       alert(`Thank you ${name}! You have successfully expressed interest in joining First Fruit Ministry. A leader will contact you soon. God bless you!`);
       joinForm.reset();
     });
+  }
+
+  // Fade main sections out as they scroll out of view and back in on return.
+  const scrollFadeTargets = document.querySelectorAll('main > *');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seenScrollFadeTargets = new WeakSet();
+    const scrollFadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          seenScrollFadeTargets.add(entry.target);
+          entry.target.classList.remove('scroll-fade-out');
+        } else if (seenScrollFadeTargets.has(entry.target)) {
+          entry.target.classList.add('scroll-fade-out');
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    scrollFadeTargets.forEach(target => scrollFadeObserver.observe(target));
   }
 
   // Back to top functionality
@@ -2262,44 +3160,44 @@
      // 1. Sample Data
         const eventsData = [
             {
-                title: "Sabbath School",
-                date: "2026-03-07",
-                time: "9:30 AM",
-                venue: "Main Sanctuary",
-                desc: "Join us for interactive Bible study in small groups. All ages welcome.",
-                img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80"
+                title: "Gospel Campaign Mission",
+                date: "2026-01-25",
+                time: "2:30 PM",
+                venue: "LH 1",
+                desc: "You are all welcome to support God's work.",
+                img: "https://i.pinimg.com/736x/da/72/77/da72774db360ad390b6c464cde221b86.jpg"
             },
             {
-                title: "Divine Service",
-                date: "2026-03-07",
+                title: "PA Harambee",
+                date: "2026-02-27",
+                time: "3:00 PM",
+                venue: "LH 1",
+                desc: "Public Adress Harambee will be held on LH1 all are welcome.",
+                img: "https://i.pinimg.com/736x/a9/c2/f4/a9c2f44ecf9ff54f53e7a5bc3f8df2fc.jpg"
+            },
+            {
+                title: "Common Sharing",
+                date: "2026-04-07",
+                time: "2:00 PM",
+                venue:"LH 1",
+                desc: "Lets all come and have a common meal sharing .",
+                img: "https://i.pinimg.com/1200x/6a/71/36/6a71361633dda0a6c481ad90a16620e3.jpg"
+            },
+            {
+                title: "Mission Orientation ",
+                date: "2026-04-27",
+                time: "2:00 PM",
+                venue: "LH 1",
+                desc: "Mission Orientation will be held on this day to help ministers prepare for mission.",
+                img: "https://i.pinimg.com/736x/6c/4f/c8/6c4fc8fc0c1ae400d69e8ce8add0190d.jpg"
+            },
+            {
+                title: "First Year Orientation",
+                date: "2026-09-20",
                 time: "11:00 AM",
                 venue: "Main Sanctuary",
-                desc: "Our main worship service featuring music, prayer, and the Word of God.",
-                img: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600&q=80"
-            },
-            {
-                title: "Vegetarian Potluck",
-                date: "2026-03-07",
-                time: "1:00 PM",
-                venue: "Fellowship Hall",
-                desc: "Enjoy a delicious vegetarian meal and fellowship with the church family.",
-                img: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=600&q=80"
-            },
-            {
-                title: "Campus Prayer Group",
-                date: "2026-03-10",
-                time: "6:00 PM",
-                venue: "Room 204",
-                desc: "A time of collective prayer and spiritual encouragement for students.",
-                img: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=600&q=80"
-            },
-            {
-                title: "Youth Day Service",
-                date: "2026-03-14",
-                time: "11:00 AM",
-                venue: "Main Sanctuary",
-                desc: "A Sabbath service led by the youth — featuring special music and vibrant worship.A Sabbath service led by the youth — featuring special music and vibrant worship.A Sabbath service led by the youth — featuring special music and vibrant worship.A Sabbath service led by the youth — featuring special music and vibrant worship.A Sabbath service led by the youth — featuring special music and vibrant worship.",
-                img: "https://images.unsplash.com/photo-1523580494112-071d4573622e?w=600&q=80"
+                desc: "All are welcome for this for mission Orientation for the first year who will be joining.",
+                img: "https://i.pinimg.com/736x/38/77/29/387729bfdb3b0d379e451649e515b269.jpg"
             }
         ];
 
