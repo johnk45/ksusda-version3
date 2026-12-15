@@ -18,10 +18,6 @@
 
   
 
-</head>
-<body>
-
-
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Noto+Sans:wght@400;600;700&display=swap');
 
@@ -43,31 +39,6 @@
     .btn-outline-charcoal:hover { background: #212121; color: #fff; transform: scale(1.02); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
     .btn-charcoal { background: #212121; color: #fff; border: none; transition: all 0.25s; }
     .btn-charcoal:hover { background: #424242; transform: scale(1.03); box-shadow: 0 10px 24px rgba(0,0,0,0.15); color: #fff; }
-
-    /* hero slider */
-    .hero-slider { height: 90vh; position: relative; overflow: hidden;margin-top:6rem; }
-    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; background-size: cover; background-position: center; background-repeat: no-repeat; }
-    .hero-slide.active { opacity: 1; z-index: 2; }
-    .hero-slide .overlay { position: absolute; inset: 0; background: rgba(33,33,33,0.45); z-index: 1; }
-    .hero-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 1.5rem; }
-    .hero-content h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 600; letter-spacing: -0.02em; }
-    .hero-content p { font-size: clamp(1rem, 2vw, 1.4rem); max-width: 640px; margin: 0.5rem auto 1.5rem; opacity: 0.9; }
-
-    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(255,255,255,0.2); border: none; width: 48px; height: 48px;backdrop-filter: blur(4px); color: #fff; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; cursor: pointer; }
-    .slider-btn:hover { background: rgba(255,255,255,0.35); transform: translateY(-50%) scale(1.05); }
-    .slider-btn.prev { left: 20px; }
-    .slider-btn.next { right: 20px; }
-    .slider-indicators { position: absolute; bottom: 30px; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; gap: 14px; }
-    .slider-indicators button { width: 12px; height: 12px; border: 0; border-radius: 20px; background: rgba(255,255,255,0.4); transition: 0.3s; cursor: pointer; }
-    .slider-indicators button.active { background: #fff; width: 30px; }
-
-    /* Ken burns (slow zoom) */
-    .ken-burns { animation: kenZoom 16s infinite alternate ease-in-out; }
-    @keyframes kenZoom { 0% { transform: scale(1); } 100% { transform: scale(1.12); } }
-
- 
-
-   
 
     /* gallery */
     .gallery-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; }
@@ -99,8 +70,6 @@
 
     /* responsive */
     @media (max-width: 768px) {
-      .hero-slider { height: 80vh; }
-      .slider-btn { width: 38px; height: 38px; font-size: 1.2rem; }
       section { padding: 3rem 0; }
       .timeline-line { height: 24px; }
       .alt-block img { height: 200px; }
@@ -136,74 +105,10 @@
     .text-charcoal { color: var(--vol-red) !important; }
     .text-medium-gray { color: var(--vol-muted) !important; }
 
-    .site-header.header-solid,
-    .site-header.scrolled {
-      position: relative;
-      background: #fff;
-      box-shadow: none;
-      border-bottom: 1px solid var(--vol-line);
-    }
+    
    
     
     .nav-icon-btn:hover { background: rgba(20, 33, 49, 0.07); }
-
-    .hero-slider {
-      height: clamp(500px, 68vh, 680px);
-      min-height: 500px;
-      margin-top: 0;
-      background: var(--vol-navy);
-    }
-    .hero-slide .overlay {
-      background: linear-gradient(180deg, rgba(8, 74, 96, 0.447), rgba(12, 27, 47, 0.76));
-    }
-    .hero-content {
-      max-width: 800px;
-      padding: 2rem 1.5rem;
-    }
-    .hero-brandmark {
-      display: grid;
-      width: 58px;
-      height: 58px;
-      place-items: center;
-      margin-bottom: 1.1rem;
-      border: 1px solid rgba(255,255,255,0.65);
-      border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-    }
-    .hero-brandmark img { width: 38px; height: 38px; object-fit: contain; }
-    .hero-content h1 {
-      margin: 0;
-      color: #fff !important;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 500;
-      line-height: 1.02;
-      text-shadow: 0 2px 18px rgba(0,0,0,0.25) !important;
-    }
-    .hero-content p {
-      max-width: 590px;
-      margin: 0.8rem auto 1.4rem;
-      color: rgba(255,255,255,0.86);
-      font-size: clamp(0.95rem, 1.7vw, 1.15rem);
-    }
-    .hero-content .btn-charcoal,
-    .btn-charcoal {
-      border: 1px solid var(--vol-red);
-      background: var(--vol-red);
-      color: #fff;
-      font-weight: 700;
-    }
-    .hero-content .btn-charcoal:hover,
-    .btn-charcoal:hover { background: #81132f; border-color: #81132f; color: #fff; }
-    .slider-btn {
-      width: 46px;
-      height: 46px;
-      border: 1px solid rgba(255,255,255,0.65);
-      background: rgba(14,29,48,0.35);
-    }
-    .slider-btn:hover { background: var(--vol-red); }
-    .slider-indicators { gap: 9px; }
-    .slider-indicators span { width: 8px; height: 8px; }
-    .slider-indicators span.active { width: 24px; background: #df9bab; }
 
     .volunteer-intro { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
     .volunteer-intro h2,
@@ -448,7 +353,6 @@
     .back-top:hover { background: #81132f; }
 
     @media (max-width: 768px) {
-      .hero-slider { height: 76vh; min-height: 470px; }
       .header-top { padding: 0.65rem 1rem; }
       .header-nav { padding: 0 1rem; }
       .volunteer-photo-grid img { height: 150px; }
@@ -462,7 +366,7 @@
     }
   </style>
 </head>
-<body>
+<body class="department-page">
 
   <header class="site-header header-solid" role="banner">
     <div class="header-top">
@@ -546,7 +450,7 @@
 <button id="backTopBtn" class="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <!-- HERO SLIDER -->
-<section class="hero-slider" id="heroSlider" aria-label="Volunteer opportunities">
+<section class="hero-slider department-hero" id="heroSlider" aria-label="Volunteer opportunities">
   <div class="hero-slide active ken-burns" style="background-image: url('https://i.pinimg.com/736x/0f/ba/7b/0fba7b65f349f91ca774612577d982b9.jpg');">
     <div class="overlay"></div>
     <div class="hero-content">
@@ -554,7 +458,7 @@
       <h1>The Gospel</h1>
       <p>"Go ye into all the world, and preach the gospel to every creature." — Mark 16:1 , The gospel is to be presented, not as a lifeless theory, but as a living force to change the life." — The Desire of Ages, p. 826</p>
       
-      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+    
     </div>
   </div>
   <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/8f/80/fa/8f80fa19913beb3923a1a25c005e31cb.jpg');">
@@ -563,7 +467,7 @@
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>Bodily Needs</h1>      
       <p>"Christ’s method alone will give true success in reaching the people. The Saviour mingled with men as one who desired their good. He showed His sympathy for them, ministered to their needs, and won their confidence. Then He bade them, 'Follow Me.'" — The Ministry of Healing, p. 143</p>
-      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+      
     </div>
   </div>
   <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/e0/1b/e5/e01be5d80864048f5c90a3c9205df284.jpg');">
@@ -572,7 +476,7 @@
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>Discipleship</h1>
       <p>"Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost: Teaching them to observe all things whatsoever I have commanded you..." — Matthew 28:19–20</p>
-      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+      
     </div>
   </div>
   <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/736x/7c/d0/79/7cd0794dac152aff1430bbca2d537940.jpg');">
@@ -581,7 +485,7 @@
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>Christlike Character</h1>
       <p>"A consistent life, characterized by the meekness of Christ, is a power in the world. It is the best sermon that can be preached in favor of Christianity." — Testimonies for the Church, Vol. 5, p. 438</p>
-      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+      
     </div>
   </div>
   <button class="slider-btn prev" id="prevSlide" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
@@ -655,10 +559,7 @@ The Health Department at KSUSDA is dedicated to promoting natural remedies and h
   
 </section>
 
-<!-- 6. Stats -->
-<section class="bg-charcoal text-white volunteer-stats" data-aos="zoom-in">
-  <div class="container"><div class="row text-center g-4"><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="200">0</span><p class="fw-light">Active Volunteers</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="15">0</span><p class="fw-light">Ministries</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="1200">0</span><p class="fw-light">Hours Served</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="500">0</span><p class="fw-light">Lives Impacted</p></div></div></div>
-</section>
+
 
 
  <h2 class="reference-programs-title">Our Iternary Programs</h2>
@@ -798,10 +699,7 @@ The Health Department at KSUSDA is dedicated to promoting natural remedies and h
   </div>
 </section>
 
-<!-- 11. CTA -->
-<section class="position-relative volunteer-cta" data-aos="fade-up">
-  <div class="container position-relative text-center text-white"><h2 class="display-4 fw-semibold">READY TO SERVE?</h2><p class="fs-4 mb-4">Join us in sharing the gospel and serving our community.</p><a href="#contact-evangelism" class="btn btn-charcoal btn-lg px-5 py-2 rounded-0">Get in Touch</a></div>
-</section>
+
 
  <footer class="site-footer" role="contentinfo">
     <div class="container">

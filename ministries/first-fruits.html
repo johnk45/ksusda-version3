@@ -24,8 +24,8 @@
       padding: 0;
       box-sizing: border-box;
        color-scheme: light;
-            --red: #d8322c;
-            --red-dark: #b92521;
+            --red:#f3f3f3;
+            --red-dark: #eeee;
             --ink: #202020;
             --muted: #777;
             --line: #e9e9e9;
@@ -1667,26 +1667,29 @@
     }
 
     .reference-feature {
-      min-height: 420px;
+      min-height: 320px;
       grid-template-columns: 48% 52%;
       background: var(--knl-navy);
     }
 
     .reference-feature-content {
       max-width: 650px;
-      padding: 64px clamp(32px, 6vw, 80px);
+      padding: 40px clamp(28px, 5vw, 64px);
     }
 
     .reference-feature h2 {
       font-family: var(--font-body);
-      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
       line-height: 1.05;
       text-transform: none;
     }
 
     .reference-feature p {
-      max-width: 520px;
+      max-width: 460px;
+      margin: 12px 0 16px;
       color: rgba(255,255,255,.78);
+      font-size: .95rem;
+      line-height: 1.65;
     }
 
     .core-values-section {
@@ -1737,21 +1740,32 @@
     }
 
     .welcome-section {
-      max-width: 1200px;
-      margin: 0 auto 30px;
-      padding: 72px 24px;
+      max-width: none;
+      margin: 0 0 30px;
+      padding: 48px max(24px, calc((100% - 1120px) / 2));
       border-top: 1px solid #ededed;
+      background: #f4f7f6;
     }
 
     .welcome-content h2 {
       color: #252525;
       font-family: var(--font-body);
       border: 0;
+      margin-bottom: 10px;
+      padding: 0;
+    }
+
+    .welcome-intro {
+      max-width: 620px;
+      margin: 0;
+      color: #555f5f;
+      font-size: 1rem;
+      line-height: 1.7;
     }
 
     .quick-links {
       background: var(--knl-cream);
-      border: 1px solid #e7e3da;
+      border: 0;
     }
 
     .quick-links h3 {
@@ -1900,11 +1914,11 @@
       }
 
       .reference-feature-image {
-        min-height: 300px;
+        min-height: 220px;
       }
 
       .reference-feature-content {
-        padding: 48px 24px;
+        padding: 32px 24px;
       }
 
       .reference-cards {
@@ -1970,6 +1984,12 @@
 
       .social-grid a {
         width: 100%;
+      }
+      .left-sidebar{
+        display:none;
+      }
+      .sidebar-card{
+        display:none;
       }
     }
 
@@ -2377,6 +2397,27 @@
       line-height: 1.6;
     }
 
+    .document-leaders-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 16px;
+      background: var(--teal-dark);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .document-leaders-button:hover,
+    .document-leaders-button:focus-visible {
+      background: var(--knl-red);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
     .outreach-section {
       background: #f4f7f6;
     }
@@ -2680,21 +2721,12 @@
 
 
 <main class="reference-main">
-  <section class="reference-hero" id="top">
-    <div class="reference-hero-inner">
+ <!-- ===== HERO ===== -->
+   <section class="page-hero" aria-labelledby="page-title" style="height:70vh;">
+      <div class="container hero-content"><h1 id="page-title">First Fruit Ministry</h1></div>
+      <div class="breadcrumbs"><a href="#" style="color:#fff;">Home</a><span>/</span><span style="color:#fff;">First Fruit Ministry</span></div>
+    </section>
       
-      <h1>Growing Together in Faith</h1>
-      <div class="hero-subtitle">First Fruits Ministry</div>
-      <p>Serving students with gratitude, fellowship, discipleship and purposeful stewardship in the Kisii University community.</p>
-      <div class="reference-buttons">
-        <a class="reference-btn" href="#about">Learn more</a>
-        <a class="reference-btn secondary" href="#connect">Get involved</a>
-        
-      
-      </div>
-       
-    </div>
-  </section>
 
   <section class="reference-welcome" id="about">
     <div>
@@ -2718,11 +2750,8 @@
   <section class="reference-feature" id="vision">
     <div class="reference-feature-image"></div>
     <div class="reference-feature-content">
-      <h2>Faithful service<br>and spiritual growth</h2>
-      <p>Our vision is to cultivate grateful, faithful believers whose lives and service reflect Christ. We seek to equip students for discipleship and prepare them to witness in their campuses, churches and communities.</p>
-      <p>Every meeting, outreach and department is designed to strengthen faith and encourage joyful participation.</p>
-      <p>Faithful service also includes learning responsibility, developing confidence, working with others and using personal talents for the good of the church and the wider community. We want every student to leave First Fruits with a stronger relationship with Jesus and practical experience of Christian leadership.</p>
-      <p>Through regular mentoring, fellowship and hands-on projects, students learn to apply biblical principles in real situations—at university, at home and wherever God calls them to serve.</p>
+      <h2>Faithful service and spiritual growth</h2>
+      <p>We help students grow in Christ, develop their gifts and serve with faith and compassion on campus and beyond.</p>
       <a class="reference-btn" href="#departments">Learn more</a>
     </div>
   </section>
@@ -2776,50 +2805,13 @@
 
 
   <!-- WELCOME SECTION -->
-        <section class="welcome-section">
+        <section class="welcome-section" id="welcome" aria-labelledby="welcome-title">
             <div class="welcome-content">
-                <h2>Welcome to the First Fruits Family</h2>
-                <div class="welcome-inner">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Family Studying">
-                    <div class="welcome-text">
-                        
-<p>
-    First Fruits Ministry is a spiritual family committed to helping
-    students grow in their relationship with Christ, discover their
-    God-given gifts, and become active witnesses in their communities.
-    Through prayer, Bible study, fellowship, and practical Christian
-    service, we seek to nurture a generation of faithful disciples
-    who put God first in everything.
-</p>
-<p>
-    New members can begin by attending a Bible study, joining a year
-    group or participating in music, outreach and welfare activities.
-    There is no expectation that you already have experience. We provide
-    encouragement, guidance and opportunities to learn while you serve.
-    Every member is valued for who they are and for the gifts they can
-    offer to the ministry.
-</p>
-
-<p> <span class="reference-more-text" hidden>
-    Beyond spiritual growth, we care about your welfare. We believe
-    that every member matters, and no one should walk their journey
-    alone. We encourage one another, offer support during challenging
-    moments, build meaningful friendships, and create a loving
-    community where everyone feels welcomed, valued, and cared for.
-    Whether you are passionate about Bible study, medical missionary
-    work, evangelism, or community service, there is a place for you.
-    Come, grow with us, serve with us, and experience the joy of
-    belonging to a family that cares.
-    </span>
-    <button class="reference-read-more" type="button" aria-expanded="false">Read More &rarr;</button>
-</p>
-
-                        
-                    </div>
-                </div>
+                <h2 id="welcome-title">Welcome to First Fruits</h2>
+                <p class="welcome-intro">A Christ-centered community for university students to grow in faith, build friendships and serve together. Join a study, group or outreach—there is a place for you.</p>
             </div>
-            <div class="quick-links">
-                <h3>Find Your Group</h3>
+            <aside class="quick-links" aria-labelledby="find-group-title">
+                <h3 id="find-group-title">Find Your Group</h3>
                 <p>There is a place for you here. Join a group, grow in faith, and serve alongside fellow members.</p>
                 <div class="quick-link-item">
                   <i class="fas fa-people-group" aria-hidden="true"></i> First Fruit Main Group
@@ -2836,7 +2828,7 @@
                 <div class="quick-link-item">
                   <i class="fas fa-bible" aria-hidden="true"></i> Bible Study Group
                 </div>
-            </div>
+            </aside>
         </section>
 
         <section class="ministry-content-section documents-section" id="documents-outreach" aria-labelledby="documents-title">
@@ -2877,6 +2869,9 @@
                         <h4>Ministry Leaders List</h4>
                         <span class="news-date">December 20, 2023</span>
                         <p>View Ministry Leaders 2026 / 2027</p>
+                        <a class="document-leaders-button" href="../leadership.html">
+                            <i class="fas fa-users" aria-hidden="true"></i> View Our Leaders
+                        </a>
                     </div>
                 </article>
                 </div>

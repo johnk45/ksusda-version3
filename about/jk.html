@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover campus life, fellowship, activities and traditions at Kisii University Seventh-day Adventist Church.">
+  <title>University Life - Kisii University SDA Church</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root { --life-teal: #006b75; --life-ink: #202a35; --life-muted: #66717a; --life-gold: #f2b441; }
+    body { padding-top: 110px; }
+    .life-hero {
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(12,31,45,.88), rgba(12,31,45,.48)), url("../images/ksuda.jpeg") center 48% / cover no-repeat;
+    }
+    .life-hero::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 38%;
+      height: 5px;
+      background: var(--life-gold);
+    }
+    .life-hero h1 {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      font-size: clamp(42px, 6vw, 64px);
+      line-height: 1;
+      letter-spacing: -.03em;
+    }
+    .life-hero .container { position: relative; z-index: 1; }
+    .life-breadcrumb {
+      margin-top: 16px;
+      color: rgba(255,255,255,.78);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .life-breadcrumb a { color: #fff; }
+    .life-breadcrumb span { margin: 0 8px; opacity: .7; }
+
+    .life-overview { padding: 78px 0 68px; }
+    .life-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: start;
+    }
+    .life-overview h2,
+    .campus-experience-heading h2 {
+      margin-bottom: 18px;
+      color: var(--life-ink);
+      font-size: clamp(30px, 4vw, 42px);
+    }
+    .life-overview p { color: var(--life-muted); line-height: 1.9; }
+
+    .traditions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .tradition-card {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 18px;
+      min-height: 300px;
+      padding: 28px;
+      background: #f7f9f9;
+      border: 1px solid #edf0ef;
+    }
+    .tradition-icon {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      color: #fff;
+      background: var(--life-teal);
+      border-radius: 50%;
+      font-size: 28px;
+    }
+    .tradition-card h3 { margin: 4px 0 15px; color: var(--life-ink); }
+    .tradition-card ul { margin: 0; }
+    .tradition-card li {
+      margin: 8px 0;
+      color: var(--life-muted);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    .tradition-card li::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-right: 9px;
+      vertical-align: 2px;
+      background: var(--life-gold);
+      border-radius: 50%;
+    }
+
+    .campus-image-strip {
+      height: 330px;
+      background: url("../images/church/church%20choir.jpeg") center 55% / cover no-repeat;
+    }
+
+    .campus-services {
+      padding: 68px 0;
+      background: #f4f6f5;
+    }
+    .campus-services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 24px;
+    }
+    .campus-service {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 20px;
+      min-height: 210px;
+      padding: 32px;
+      background: #fff;
+      border-bottom: 3px solid transparent;
+      box-shadow: 0 10px 28px rgba(21,36,45,.06);
+    }
+    .campus-service:hover { border-bottom-color: var(--life-gold); }
+    .service-icon {
+      display: grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      color: var(--life-teal);
+      background: #eaf4f3;
+      border-radius: 50%;
+      font-size: 25px;
+    }
+    .campus-service h3 { margin: 0 0 10px; }
+    .campus-service p { margin: 0; color: var(--life-muted); line-height: 1.8; }
+    .campus-service strong { color: var(--life-teal); }
+
+    .campus-experience { padding: 82px 0 88px; }
+    .campus-experience-heading {
+      max-width: 780px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+    .campus-experience-heading p { color: var(--life-muted); line-height: 1.85; }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 24px;
+    }
+    .experience-card {
+      background: #fff;
+      border: 1px solid #edf0ef;
+      box-shadow: 0 12px 30px rgba(21,36,45,.08);
+      overflow: hidden;
+    }
+    .experience-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .experience-card:hover img { transform: scale(1.03); }
+    .experience-card-body { padding: 24px; }
+    .experience-card h3 { margin: 0 0 10px; color: var(--life-ink); font-size: 1.25rem; }
+    .experience-card p { margin: 0 0 16px; color: var(--life-muted); font-size: .92rem; line-height: 1.75; }
+    .experience-card a { color: var(--life-teal); font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .experience-card a:hover { color: #004950; }
+
+    .life-quote {
+      padding: 70px 0;
+      color: #fff;
+      background: linear-gradient(120deg, rgba(0,107,117,.96), rgba(21,56,66,.96)), url("../images/ksuda.jpeg") center / cover no-repeat;
+      text-align: center;
+    }
+    .life-quote blockquote {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: clamp(21px, 3vw, 32px);
+      line-height: 1.55;
+    }
+    .life-quote cite {
+      display: block;
+      margin-top: 18px;
+      color: rgba(255,255,255,.78);
+      font-size: .78rem;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      body { padding-top: 110px; }
+      .life-overview-grid,
+      .traditions-grid,
+      .campus-services-grid { grid-template-columns: 1fr; }
+      .experience-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      body { padding-top: 66px; }
+      .life-hero { min-height: 220px; }
+      .life-overview { padding: 58px 0 48px; }
+      .life-overview-grid { gap: 24px; }
+      .tradition-card,
+      .campus-service { grid-template-columns: 1fr; }
+      .tradition-icon { width: 64px; height: 64px; }
+      .campus-image-strip { height: 220px; }
+      .campus-services { padding: 48px 0; }
+      .campus-experience { padding: 58px 0; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .experience-card img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header header-solid" role="banner">
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop">Giving</a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item"><a href="about.html">About Us <span class="chevron-down">▾</span></a></div>
+        <div class="nav-item"><a href="../events.html">Calendar</a></div>
+        <div class="nav-item"><a href="../ministries/index.html">Ministries <span class="chevron-down">▾</span></a></div>
+        <div class="nav-item"><a href="../giving.html">Online Giving</a></div>
+        <div class="nav-item"><a href="../contact.html">Contact Us</a></div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu"><i class="fas fa-bars"></i></button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search"><i class="fas fa-magnifying-glass"></i></button>
+      </div>
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Submit search">Search</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="life-hero" aria-labelledby="life-title">
+      <div class="container">
+        <h1 id="life-title">University Life</h1>
+        <div class="life-breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="about.html">About Us</a><span>/</span>University Life</div>
+      </div>
+    </section>
+
+    <section class="life-overview">
+      <div class="container">
+        <div class="life-overview-grid">
+          <div>
+            <h2>Event and Traditions</h2>
+            <p>The Kisii University Seventh-day Adventist Church is a place of cultural energy, faithful fellowship and community spirit. Our events celebrate student talent, encourage cultural exchange, strengthen spiritual growth and promote a balanced, healthy life.</p>
+          </div>
+          <div class="traditions-grid">
+            <article class="tradition-card">
+              <div class="tradition-icon" aria-hidden="true"><i class="fas fa-music"></i></div>
+              <div>
+                <h3>Student Activities</h3>
+                <ul>
+                  <li>Fashion Night</li>
+                  <li>Cultural Week</li>
+                  <li>Diversity Fellowship</li>
+                  <li>Week of Spiritual Emphasis</li>
+                  <li>Sports Events</li>
+                  <li>Music Week</li>
+                </ul>
+              </div>
+            </article>
+            <article class="tradition-card">
+              <div class="tradition-icon" aria-hidden="true"><i class="fas fa-trophy"></i></div>
+              <div>
+                <h3>Social Life</h3>
+                <ul>
+                  <li>Campus Fellowship</li>
+                  <li>Cultural Celebrations</li>
+                  <li>Youth Programs</li>
+                  <li>Choir and Music</li>
+                  <li>Inter-school Activities</li>
+                  <li>Community Outreach</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="campus-image-strip" aria-label="Church and campus fellowship"></section>
+
+    <section class="campus-services">
+      <div class="container campus-services-grid">
+        <article class="campus-service">
+          <div class="service-icon" aria-hidden="true"><i class="fas fa-bus"></i></div>
+          <div>
+            <h3>Transportations</h3>
+            <p>Convenient travel options connect students and members with the campus, nearby churches and scheduled church events.</p>
+          </div>
+        </article>
+        <article class="campus-service">
+          <div class="service-icon" aria-hidden="true"><i class="fas fa-square-parking"></i></div>
+          <div>
+            <h3>Parking</h3>
+            <p><strong>Accessible parking is available on campus.</strong> Visitors are encouraged to follow the marked parking areas and respect designated spaces.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="campus-experience">
+      <div class="container">
+        <div class="campus-experience-heading">
+          <h2>The Campus Experience</h2>
+          <p>Discover the moments that bring our church community together throughout the year.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card">
+            <img src="../images/first-fruits/first1.jpeg" alt="Cultural fellowship">
+            <div class="experience-card-body">
+              <h3>Fashion Night: Style and Creativity</h3>
+              <p>A showcase of creativity and individual expression through fashion, culture and student talent.</p>
+              <a href="special-events.html">Read More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="../images/first-fruits/first2.jpeg" alt="Cultural Week activities">
+            <div class="experience-card-body">
+              <h3>Cultural Week: Heritage and Unity</h3>
+              <p>Students share traditions, music and stories while celebrating the beauty of a diverse community.</p>
+              <a href="special-events.html">Read More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="../images/first-fruits/first3.jpeg" alt="Diversity fellowship">
+            <div class="experience-card-body">
+              <h3>Diversity Week: Difference and Strength</h3>
+              <p>Programs that foster dialogue, inclusion, respect and appreciation for every member of the community.</p>
+              <a href="special-events.html">Read More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="../images/church/church%20choir.jpeg" alt="Spiritual emphasis worship">
+            <div class="experience-card-body">
+              <h3>Spiritual Emphasis: Nurturing the Soul</h3>
+              <p>A special season of prayer, worship and biblical reflection for personal renewal and fellowship.</p>
+              <a href="sabbath-services.html">Read More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="../images/cm/cm.jpeg" alt="Sports and recreation">
+            <div class="experience-card-body">
+              <h3>Sports Events: Healthy Competition</h3>
+              <p>Sports and recreation encourage teamwork, physical fitness, school spirit and balanced living.</p>
+              <a href="special-events.html">Read More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <img src="../images/first-fruits/first5.jpeg" alt="Music Week">
+            <div class="experience-card-body">
+              <h3>Music Week: A Melodic Celebration</h3>
+              <p>Students present gospel and contemporary music through choirs, groups and individual performances.</p>
+              <a href="special-events.html">Read More <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="life-quote">
+      <div class="container">
+        <blockquote>“Our goal is to provide and advance a wholistic quality Adventist education that develops people of faith, knowledge and purpose for service to God and humanity.”</blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>Kisii University Seventh-day Adventist Church</h4>
+          <p><a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank" rel="noopener">Kisii University Campus, Kisii, Kenya</a><br><a href="tel:+254794487419">+254 794 487 419</a></p>
+          <p><a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a></p>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height:55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

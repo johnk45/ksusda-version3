@@ -18,10 +18,6 @@
 
   
 
-</head>
-<body>
-
-
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Noto+Sans:wght@400;600;700&display=swap');
 
@@ -43,31 +39,6 @@
     .btn-outline-charcoal:hover { background: #212121; color: #fff; transform: scale(1.02); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
     .btn-charcoal { background: #212121; color: #fff; border: none; transition: all 0.25s; }
     .btn-charcoal:hover { background: #424242; transform: scale(1.03); box-shadow: 0 10px 24px rgba(0,0,0,0.15); color: #fff; }
-
-    /* hero slider */
-    .hero-slider { height: 90vh; position: relative; overflow: hidden;margin-top:6rem; }
-    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; background-size: cover; background-position: center; background-repeat: no-repeat; }
-    .hero-slide.active { opacity: 1; z-index: 2; }
-    .hero-slide .overlay { position: absolute; inset: 0; background: rgba(33,33,33,0.45); z-index: 1; }
-    .hero-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; padding: 1.5rem; }
-    .hero-content h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 600; letter-spacing: -0.02em; }
-    .hero-content p { font-size: clamp(1rem, 2vw, 1.4rem); max-width: 640px; margin: 0.5rem auto 1.5rem; opacity: 0.9; }
-
-    .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; background: rgba(255,255,255,0.2); border: none; width: 48px; height: 48px;backdrop-filter: blur(4px); color: #fff; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; cursor: pointer; }
-    .slider-btn:hover { background: rgba(255,255,255,0.35); transform: translateY(-50%) scale(1.05); }
-    .slider-btn.prev { left: 20px; }
-    .slider-btn.next { right: 20px; }
-    .slider-indicators { position: absolute; bottom: 30px; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; gap: 14px; }
-    .slider-indicators button { width: 12px; height: 12px; border: 0; border-radius: 20px; background: rgba(255,255,255,0.4); transition: 0.3s; cursor: pointer; }
-    .slider-indicators button.active { background: #fff; width: 30px; }
-
-    /* Ken burns (slow zoom) */
-    .ken-burns { animation: kenZoom 16s infinite alternate ease-in-out; }
-    @keyframes kenZoom { 0% { transform: scale(1); } 100% { transform: scale(1.12); } }
-
- 
-
-   
 
     /* gallery */
     .gallery-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; }
@@ -99,8 +70,6 @@
 
     /* responsive */
     @media (max-width: 768px) {
-      .hero-slider { height: 80vh; }
-      .slider-btn { width: 38px; height: 38px; font-size: 1.2rem; }
       section { padding: 3rem 0; }
       .timeline-line { height: 24px; }
       .alt-block img { height: 200px; }
@@ -137,64 +106,6 @@
     .text-medium-gray { color: var(--vol-muted) !important; }
 
     
-    .hero-slider {
-      height: clamp(500px, 68vh, 680px);
-      min-height: 500px;
-      margin-top: 0;
-      background: var(--vol-navy);
-    }
-    .hero-slide .overlay {
-      background: linear-gradient(180deg, rgba(12, 27, 47, 0.48), rgba(12, 27, 47, 0.76));
-    }
-    .hero-content {
-      max-width: 800px;
-      padding: 2rem 1.5rem;
-    }
-    .hero-brandmark {
-      display: grid;
-      width: 58px;
-      height: 58px;
-      place-items: center;
-      margin-bottom: 1.1rem;
-      border: 1px solid rgba(255,255,255,0.65);
-      border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-    }
-    .hero-brandmark img { width: 38px; height: 38px; object-fit: contain; }
-    .hero-content h1 {
-      margin: 0;
-      color: #fff !important;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      font-weight: 500;
-      line-height: 1.02;
-      text-shadow: 0 2px 18px rgba(0,0,0,0.25) !important;
-    }
-    .hero-content p {
-      max-width: 590px;
-      margin: 0.8rem auto 1.4rem;
-      color: rgba(255,255,255,0.86);
-      font-size: clamp(0.95rem, 1.7vw, 1.15rem);
-    }
-    .hero-content .btn-charcoal,
-    .btn-charcoal {
-      border: 1px solid var(--vol-red);
-      background: var(--vol-red);
-      color: #fff;
-      font-weight: 700;
-    }
-    .hero-content .btn-charcoal:hover,
-    .btn-charcoal:hover { background: #81132f; border-color: #81132f; color: #fff; }
-    .slider-btn {
-      width: 46px;
-      height: 46px;
-      border: 1px solid rgba(255,255,255,0.65);
-      background: rgba(14,29,48,0.35);
-    }
-    .slider-btn:hover { background: var(--vol-red); }
-    .slider-indicators { gap: 9px; }
-    .slider-indicators span { width: 8px; height: 8px; }
-    .slider-indicators span.active { width: 24px; background: #df9bab; }
-
     .volunteer-intro { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
     .volunteer-intro h2,
     .volunteer-opportunities h2,
@@ -355,7 +266,6 @@
     .back-top:hover { background: #81132f; }
 
     @media (max-width: 768px) {
-      .hero-slider { height: 76vh; min-height: 470px; }
       .header-top { padding: 0.65rem 1rem; }
       .header-nav { padding: 0 1rem; }
       .volunteer-photo-grid img { height: 150px; }
@@ -367,15 +277,148 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    body.deaconry-page {
+      --teal: #006b75;
+      --teal-dark: #005a63;
+      --teal-darker: #004950;
+      --teal-light: #008c99;
+      --vol-red: #005a63;
+      --vol-navy: #12363b;
+      --vol-soft: #f3f6f1;
+      --vol-line: #e2e8e0;
+      color: #29352c;
+      background: #fff;
+    }
+
+    .deaconry-page section > .container {
+      width: min(100% - 2rem, 1200px);
+      max-width: 1400px;
+    }
+    .deaconry-page .volunteer-intro .row {
+      --bs-gutter-x: clamp(1.5rem, 4vw, 4rem);
+    }
+    .deaconry-page .volunteer-intro p {
+      color: #5b665d;
+      max-width: 58ch;
+    }
+    .deaconry-page .volunteer-photo-grid img {
+      height: clamp(160px, 19vw, 235px);
+      object-fit: cover;
+    }
+   
+    
+   
+  
+   
+    
+    .deaconry-page .volunteer-intro h2,
+    .deaconry-page .worldwide-section h2 {
+      color: #24352a;
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .deaconry-page .volunteer-intro h2::after,
+    .deaconry-page .worldwide-section h2::after {
+      display: block;
+      width: 64px;
+      height: 4px;
+      margin-top: 1rem;
+      background: #e8ba37;
+      content: "";
+    }
+    .deaconry-page .volunteer-photo-grid img { border-radius: 3px; }
+    .deaconry-page .worldwide-section {
+      background: #f3f6f1;
+      text-align: center;
+    }
+    .deaconry-page .worldwide-section h2::after { margin-right: auto; margin-left: auto; }
+    .deaconry-page .worldwide-section .container { max-width: 1200px; }
+    .deaconry-page .worldwide-section p {
+      max-width: 78ch;
+      margin: 1.25rem auto 0;
+      color: #5b665d;
+    }
+    .deaconry-page .volunteer-stories {
+      margin-left: 0;
+      padding: 2rem 0;
+      background: #fff;
+    }
+    .deaconry-page .volunteer-stories .alt-block {
+      padding: clamp(2rem, 5vw, 4rem) 0;
+      border-bottom: 1px solid #e8ece7;
+      align-items: center;
+    }
+    .deaconry-page .volunteer-stories .container { max-width: 1200px; }
+    .deaconry-page .volunteer-stories .alt-block > div:last-child {
+      padding: clamp(1rem, 3vw, 2.5rem);
+    }
+    .deaconry-page .volunteer-stories .alt-block::before { display: none; }
+    .deaconry-page .volunteer-stories .alt-block:first-child {
+      max-width: none;
+      margin: 0;
+      padding: clamp(2rem, 5vw, 4rem) 0;
+      background: transparent;
+    }
+    .deaconry-page .volunteer-stories .alt-block img {
+      width: 100%;
+      height: clamp(260px, 30vw, 360px);
+      min-height: 0;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 14px 32px rgba(27, 49, 37, 0.12);
+    }
+    .deaconry-page .volunteer-stories .alt-block h3 {
+      color: #006b75;
+      font-family: var(--font-body);
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 800;
+      text-transform: none;
+    }
+    .deaconry-page .volunteer-stories .alt-block p { color: #5b665d !important; }
+    .deaconry-page .volunteer-stats { background: #005a63 !important; }
+    .deaconry-page #register { background: #f3f6f1; }
+    .deaconry-page .glass-form { border-top: 4px solid #e8ba37; }
+    .deaconry-page .glass-form h3 {
+      color: #24352a;
+      font-family: var(--font-body);
+      font-weight: 800;
+    }
+    .deaconry-page .site-footer { border-top: 4px solid #e8ba37; }
+    @media (max-width: 768px) {
+      .deaconry-page .utility-bar { justify-content: center; padding: 0.55rem 1rem; }
+      .deaconry-page .utility-social { display: none; }
+      .deaconry-page .header-top { padding: 0.65rem 1rem; }
+      .deaconry-page .volunteer-photo-grid img { height: 150px; }
+      .deaconry-page .volunteer-stories .alt-block img { height: 240px; }
+      .deaconry-page .volunteer-stories .alt-block > div:last-child { padding: 1.25rem 0.5rem 0; }
+    }
+    @media (max-width: 1024px) {
+      .deaconry-page .site-header.header-solid { position: sticky; }
+      .deaconry-page .header-nav {
+        position: absolute;
+        top: 50%;
+        right: 1rem;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        transform: translateY(-50%);
+      }
+      .deaconry-page .header-search-inline { top: 100%; }
+    }
   </style>
 </head>
-<body>
+<body class="deaconry-page department-page">
+
+ 
 
   <header class="site-header header-solid" role="banner">
     <div class="header-top">
       <div class="header-logo">
-        <a href="index.php" aria-label="Kisii University SDA Church Home">
-          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="../images/kisiilogo.png" alt="Kisii University SDA Church Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
       </div>
@@ -453,14 +496,14 @@
 <button id="backTopBtn" class="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <!-- HERO SLIDER -->
-<section class="hero-slider" id="heroSlider" aria-label="Volunteer opportunities">
+<section class="hero-slider department-hero" id="heroSlider" aria-label="Volunteer opportunities">
   <div class="hero-slide active ken-burns" style="background-image: url('../images/church/church choir.jpeg');">
     <div class="overlay"></div>
     <div class="hero-content">
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>PREPARING MEALS</h1>
       <p>Prepare Meals on Every Friday.</p>
-      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+
     </div>
   </div>
   <div class="hero-slide ken-burns" style="background-image: url('../images/church audotorium.jpg');">
@@ -469,7 +512,7 @@
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>PREPARING MEALS</h1>
       <p>Every Friday in the afternoon behing Neptune 10</p>
-      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+
     </div>
   </div>
   <div class="hero-slide ken-burns" style="background-image: url('../images/ksuda.jpeg');">
@@ -478,7 +521,7 @@
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>FERRYING CHAIRS</h1>
       <p>Associated in carrying chairs every Friday</p>
-      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+
     </div>
   </div>
   <div class="hero-slide ken-burns" style="background-image: url('../images/pagephoto/cross.webp');">
@@ -487,7 +530,7 @@
       <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
       <h1>Together We Build God's Kingdom</h1>
       <p>Serve alongside passionate believers.</p>
-      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+
     </div>
   </div>
   <button class="slider-btn prev" id="prevSlide" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
@@ -522,27 +565,32 @@
 </section>
 
 
+      
+
+
 
 <section class="section worldwide-section">
     <div class="container">
-      <h2 class="section-title">OUR PROGRAMS AND SERVICES TO GOD</h2>
+      <h2 class="section-title">OUR MAJOR RESPONSIBILITY AND SERVICES TO GOD</h2>
       <p>
         Since the establishment of the Kisii University Seventh-day Adventist Church in 2013, the Deaconry Department has remained steadfast in its mission of humble service to God and His people. Emulating the selfless example of our Lord and Savior, Jesus Christ—who came not to be served, but to serve—dedicated men and women have faithfully upheld reverence, order, and compassionate care within our campus community
       </p>
-      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">SUPPORT THE DEPARTMENT</a> Through 0791302316
+      <P> The following is major responsibility of the deparment</P>
+
     </div>
   </section>
           
-<!-- 3. Alternate blocks -->
+
+
 <section class="bg-white volunteer-stories" data-aos="fade-up">
   <div class="container">
    
-    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/2b/f5/fd/2bf5fdca9d35e5dd323282f3358c905f.jpg" alt="Grow"></div><div class="col-md-6"><h3>Meals Preparation</h3><p class="text-medium-gray">Every Friday, the team meet to prepare Sabbath meals behind neptune 10 in faithful adherence to the Spirit of Prophecy: <i>'The food should be carefully chosen and prepared with intelligence and skill' .</i> <span style="color:teal;font-weight:600;">(The Ministry of Healing, p. 300.2)</span></p></div></div>
-    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/62/7c/46/627c4636371ae4c01bb03c4f70fadcde.jpg" alt="Friendships"></div><div class="col-md-6"><h3>FERRYING CHAIRS</h3><p class="text-medium-gray">Every Friday afternoon, well before sunset ushers in the sacred hours of the Sabbath, our team gathers to transform the worship venue. Working in joyful unity, members transport chairs and erect tents from the church store to the designated worship space. Guided by the biblical principle that <i>"all things should be done decently and in order"</i> <span style="color:teal; font-weight:600;">(1 Corinthians 14:40)</span>, we ensure every seat and shelter is neatly arranged—creating a peaceful, welcoming sanctuary where students, staff, and visitors can lay aside weekly campus pressures and enter God's presence during Friday vespers.
+    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/8d/a6/04/8da6042ac562ccd54ebe1b3e93804615.jpg" alt="Grow"></div><div class="col-md-6"><h3> God's Ownership Of All Things</h3>Recognizing that God is the Creator, Sustainer, and rightful Owner of the universe, the earth, and everything in it, including our very lives (Psalm 24:1; 1 Chronicles 29:11–14). <i>From Education (p. 137): Emphasizes that business integrity and true success are built on recognizing God as the original proprietor and humans as His stewards</i> <span style="color:teal;font-weight:600;">(Education, p. 137.2)</span></p></div></div>
+    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/ff/c4/6a/ffc46a0f881c561c6696371654b172d2.jpg" alt="Friendships"></div><div class="col-md-6"><h3>TITHES AND OFFERING</h3><p class="text-medium-gray">Returning tithes and giving offerings is a sacred act of worship that acknowledges God as the Creator and rightful Owner of all things, for "the earth is the Lord’s, and everything in it" (Psalm 24:1). Because "a tithe of everything... belongs to the Lord" (Leviticus 27:30), returning our faithful tenth is not a donation to a needy God, but a matter of simple honesty and loyalty that sustains full-time gospel ministry (1 Corinthians 9:14; Malachi 3:10). Beyond the tithe, freewill offerings flow from a grateful heart (2 Corinthians 9:7), empowering local church operations, community outreach, and global mission work while freeing believers from selfishness and deepening their trust in God’s daily provision.
 </p></div></div>
-    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/c7/d8/94/c7d894b4f82ffc52f429fc465c6f8163.jpg" alt="Community"></div><div class="col-md-6"><h3>JOINT COMMON SHARING</h3><p class="text-medium-gray">Beyond our sanctuary duties, our deacons and deaconesses regularly gather to break bread and share meals together. Inspired by the early church in <span style="color:teal;font-weight:600;">Acts 2:46,</span> these moments of table fellowship strengthen our unity, deepen our bond as a campus family, and refresh us for faithful service.
+    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/1d/40/13/1d4013350aa985ba44c4bbb046496d04.jpg" alt="Community"></div><div class="col-md-6"><h3>CHARACTER GROWTH</h3><p class="text-medium-gray">Practicing faithful stewardship is ultimately about character transformation rather than fundraising, for God does not need our resources, yet He invites us to give so that our hearts may be healed of selfishness and greed (Luke 12:15). Because "where your treasure is, there your heart will be also" (Matthew 6:21), systematic generosity acts as a spiritual discipline that breaks the hold of materialism and trains believers to trust God’s provision above earthly security. Through faithful giving, we reflect the self-sacrificing grace of Jesus (2 Corinthians 8:9) and step into our sacred calling as "co-workers in God’s service" (1 Corinthians 3:9), growing in genuine love for others while preparing our characters for eternity.
 </p></div></div>
-    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/b7/50/3d/b7503d6201822e5eb803bf7a8005ce89.jpg" alt="Talents"></div><div class="col-md-6"><h3>JOINT BIBLE STUDY</h3><p class="text-medium-gray">True service flows from a deep walk with Christ. Our deacons and deaconesses regularly gather to study Scripture, pray together, and seek God's wisdom—strengthening our faith and equipping us to serve the Kisii University church family with grace and spiritual discernment.</p></div></div>
+    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/e3/a6/23/e3a623d6e09d2eed5b54db9973aafe8e.jpg" alt="Talents"></div><div class="col-md-6"><h3>STEWARDSHIP OVER OWNERSHIP</h3><p class="text-medium-gray">True stewardship begins with recognizing that we are managers, not owners, of everything placed in our care (1 Peter 4:10). Because our time, talents, finances, and very breath belong to God, we are called to manage His resources with wisdom, integrity, and accountability (1 Corinthians 4:2), using every blessing not for self-indulgence, but to glorify Him and serve others.</p></div></div>
     </div>
   </div>
 
@@ -551,48 +599,16 @@
   
 </section>
 
-<!-- 6. Stats -->
-<section class="bg-charcoal text-white volunteer-stats" data-aos="zoom-in">
-  <div class="container"><div class="row text-center g-4"><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="200">0</span><p class="fw-light">Active Volunteers</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="15">0</span><p class="fw-light">Ministries</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="1200">0</span><p class="fw-light">Hours Served</p></div><div class="col-6 col-md-3"><span class="display-4 fw-bold counter" data-target="500">0</span><p class="fw-light">Lives Impacted</p></div></div></div>
-</section>
 
 
 
 
 
-<!-- 10. Form -->
-<section class="bg-light-gray" id="register" data-aos="fade-up">
-  <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-md-6">
-        <img src="../images/church/church choir.jpeg" class="img-fluid" alt="KSUSDA members serving together">
-      </div>
-      <div class="col-md-6">
-        <div class="glass-form">
-          <h3 class="mb-3">Volunteer Registration</h3>
-          <form id="volForm">
-            <div class="mb-3"><input type="text" class="form-control" name="name" placeholder="Full Name" aria-label="Full name" required></div>
-            <div class="mb-3"><input type="email" class="form-control" name="email" placeholder="Email" aria-label="Email" required></div>
-            <div class="row g-3">
-              <div class="col-sm-6 mb-3"><input type="tel" class="form-control" name="phone" placeholder="Phone" aria-label="Phone"></div>
-              <div class="col-sm-6 mb-3"><input type="number" class="form-control" name="age" placeholder="Age" aria-label="Age" min="13"></div>
-            </div>
-            
-           
-            <div class="mb-3"><textarea class="form-control" name="motivation" rows="2" placeholder="Why do you want to volunteer?" aria-label="Why do you want to volunteer?"></textarea></div>
-            <div class="mb-3 form-check"><input type="checkbox" class="form-check-input" id="policyCheck" required><label for="policyCheck" class="form-check-label">I agree to church volunteer policies.</label></div>
-            <button type="submit" class="btn btn-charcoal w-100 py-2 rounded-pill">Submit Application</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+ 
+        
+         
 
-<!-- 11. CTA -->
-<section class="position-relative volunteer-cta" data-aos="fade-up">
-  <div class="container position-relative text-center text-white"><h2 class="display-4 fw-semibold">CONNECT WITH THE DECORNRY DEPARTMENT</h2><p class="fs-4 mb-4">Serving with Humility, Reverence, and Love</p><a href="#register" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill me-3">Support Us</a><a href="mailto:volunteer@ksusda.church" class="btn btn-outline-light btn-lg px-5 py-2 rounded-pill">Contact Head Department</a></div>
-</section>
+
 
  <footer class="site-footer" role="contentinfo">
     <div class="container">
@@ -623,7 +639,7 @@
   
 
 
-<script src="js/main.js"></script>
+<script src="../js/main.js"></script>
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

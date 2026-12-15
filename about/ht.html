@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About the University of Eastern Africa, Baraton">
+  <title>About Us - University of Eastern Africa, Baraton</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      --ueab-green: #3db166;
+      --ueab-blue: #192f59;
+      --ueab-ink: #23272d;
+      --ueab-muted: #60666d;
+      --ueab-paper: #f2f2f2;
+    }
+    body { padding-top: 110px; }
+    .ueab-hero {
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      color: #fff;
+      background: url("https://ueab.ac.ke/wp-content/uploads/2023/05/slide3.jpg") center 42% / cover no-repeat;
+    }
+    .ueab-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,25,43,.05), rgba(10,25,43,.58));
+    }
+    .ueab-hero .container {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 60px;
+    }
+    .ueab-hero-caption {
+      margin: 0 0 4px;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 400;
+    }
+    .ueab-hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 48px;
+      line-height: 1.1;
+      text-transform: none;
+    }
+
+    .ueab-history {
+      padding: 40px 0 30px;
+      background: #fff;
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .history-title h2 {
+      margin: 0 0 15px;
+      color: var(--ueab-ink);
+      font-size: 29px;
+    }
+    .history-rule {
+      width: 265px;
+      max-width: 100%;
+      height: 4px;
+      background: var(--ueab-green);
+    }
+    .history-column p {
+      margin: 0 0 16px;
+      color: var(--ueab-ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .ueab-foundation {
+      position: relative;
+      padding: 90px 0 40px;
+      color: #fff;
+      background: var(--ueab-blue) url("https://ueab.ac.ke/wp-content/uploads/2018/08/coming-soon.jpg") center / cover no-repeat;
+      background-blend-mode: multiply;
+    }
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px;
+    }
+    .foundation-card {
+      min-width: 0;
+    }
+    .foundation-card img {
+      width: auto;
+      height: 47px;
+      max-width: 65px;
+      margin: 0 0 18px;
+      object-fit: contain;
+    }
+    .foundation-card h3 {
+      margin: 0 0 25px;
+      color: var(--ueab-green);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-transform: none;
+    }
+    .foundation-card p,
+    .foundation-card ol {
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .foundation-card ol {
+      padding-left: 18px;
+    }
+    .foundation-card li { margin: 0 0 8px; }
+    .foundation-card li strong { color: #fff; }
+
+    .showcase {
+      background: var(--ueab-paper);
+    }
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 435px;
+    }
+    .showcase-row.reverse .showcase-image { order: 2; }
+    .showcase-row.reverse .showcase-copy { order: 1; }
+    .showcase-image {
+      min-height: 435px;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .showcase-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 435px;
+      padding: 75px 40px 75px 0;
+      background: var(--ueab-paper);
+    }
+    .showcase-row:not(.reverse) .showcase-copy { padding-left: 85px; }
+    .showcase-row.reverse .showcase-copy { padding-left: 0; padding-right: 85px; }
+    .showcase-copy img {
+      width: auto;
+      height: 65px;
+      max-width: 67px;
+      margin: 0 0 25px;
+      object-fit: contain;
+    }
+    .showcase-copy h2 {
+      margin: 0;
+      color: var(--ueab-ink);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .showcase-copy h2 a { color: inherit; }
+    .showcase-tour { background-image: url("https://ueab.ac.ke/wp-content/uploads/2018/08/bara.jpg"); }
+    .showcase-graduation { background-image: url("https://ueab.ac.ke/wp-content/uploads/2026/09/Generated-Image-September-16-2026-9_40AM.png"); }
+    .showcase-alumni { background-image: url("https://ueab.ac.ke/wp-content/uploads/2026/09/Generated-Image-September-16-2026-9_43AM.png"); }
+
+    @media (max-width: 900px) {
+      body { padding-top: 110px; }
+      .ueab-hero { min-height: 390px; }
+      .ueab-hero .container { padding-bottom: 45px; }
+      .history-grid { grid-template-columns: 1fr; gap: 20px; }
+      .foundation-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .showcase-row,
+      .showcase-row.reverse { grid-template-columns: 1fr; }
+      .showcase-row.reverse .showcase-image { order: 1; }
+      .showcase-row.reverse .showcase-copy { order: 2; }
+      .showcase-image,
+      .showcase-copy { min-height: 360px; }
+      .showcase-copy,
+      .showcase-row:not(.reverse) .showcase-copy,
+      .showcase-row.reverse .showcase-copy {
+        padding: 55px 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      body { padding-top: 66px; }
+      .ueab-hero { min-height: 300px; }
+      .ueab-hero h1 { font-size: 40px; }
+      .ueab-hero-caption { font-size: 18px; }
+      .history-grid { gap: 16px; }
+      .ueab-history { padding: 48px 0; }
+      .ueab-foundation { padding: 58px 0 36px; }
+      .foundation-grid { grid-template-columns: 1fr; gap: 38px; }
+      .showcase-image { min-height: 260px; }
+      .showcase-copy { min-height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header header-solid" role="banner">
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop">Giving</a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item"><a href="about.html">About Us <span class="chevron-down">▾</span></a></div>
+        <div class="nav-item"><a href="../events.html">Calendar</a></div>
+        <div class="nav-item"><a href="../ministries/index.html">Ministries <span class="chevron-down">▾</span></a></div>
+        <div class="nav-item"><a href="../giving.html">Online Giving</a></div>
+        <div class="nav-item"><a href="../contact.html">Contact Us</a></div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu"><i class="fas fa-bars"></i></button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search"><i class="fas fa-magnifying-glass"></i></button>
+      </div>
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Submit search">Search</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="ueab-hero" aria-labelledby="ueab-page-title">
+      <div class="container">
+        <p class="ueab-hero-caption">Know Us Better</p>
+        <h1 id="ueab-page-title">ABOUT US</h1>
+      </div>
+    </section>
+
+    <section class="ueab-history">
+      <div class="container history-grid">
+        <div class="history-title">
+          <h2>UEAB History</h2>
+          <div class="history-rule" aria-hidden="true"></div>
+        </div>
+        <div class="history-column">
+          <p>Welcome to the University of Eastern Africa, Baraton!</p>
+          <p>At the University of Eastern Africa, Baraton (UEAB), we are committed to providing a transformative education that empowers our students to become competent, ethical, and responsible leaders. With a rich heritage and a focus on academic excellence, UEAB has been at the forefront of shaping the minds and futures of students for many years.</p>
+          <p>Established in 1978, UEAB is a leading institution of higher learning located in the beautiful town of Baraton, on the picturesque greens of Nandi County, in Kenya. Our university offers a diverse range of undergraduate and postgraduate programs across various disciplines, ensuring that students have the opportunity to explore their passions and develop the skills necessary to succeed in their chosen fields.</p>
+          <p>Our academic programs are designed to foster critical thinking, creativity, and practical skills, preparing students for the challenges and opportunities of the dynamic global landscape. We are proud to have a distinguished faculty comprising experienced professors and professionals who are dedicated to imparting knowledge, mentoring students, and conducting groundbreaking research.</p>
+          <p>At UEAB, we understand the importance of a holistic education. In addition to our rigorous academic curriculum, we offer a vibrant campus life that promotes personal growth, cultural enrichment, and extracurricular engagement. Our students have access to a wide range of clubs, organizations, and sports facilities, fostering a sense of community, leadership development, and well-roundedness.</p>
+        </div>
+        <div class="history-column">
+          <p>One of our core values at UEAB is our commitment to fostering spiritual growth. As a Seventh-day Adventist institution, we place great emphasis on nurturing the spiritual lives of our students. We believe in providing an environment that encourages the exploration of faith, values, and ethical principles, allowing students to develop a strong moral compass and a sense of purpose.</p>
+          <p>UEAB takes pride in its state-of-the-art facilities, including well-equipped classrooms, modern laboratories, libraries, and technology infrastructure. We continuously invest in our campus infrastructure to provide our students with an optimal learning environment that promotes collaboration, innovation, and academic success.</p>
+          <p>Our commitment to community service and social responsibility is deeply ingrained in our university culture. Through various outreach programs, community partnerships, and service-learning opportunities, we encourage our students to actively contribute to society and make a positive impact on the lives of others.</p>
+          <p>As you navigate our website, you will discover more about the programs, faculty, campus life, and facilities that make UEAB a vibrant and nurturing educational institution. Whether you are a prospective student, a parent, an alumni, or a member of our community, we invite you to explore the University of Eastern Africa, Baraton and join us on a journey of academic excellence, personal growth, and lifelong learning.</p>
+          <p>Welcome to UEAB, where knowledge meets character, and dreams become reality.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ueab-foundation">
+      <div class="container foundation-grid">
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-3.png" alt="" width="40" height="43">
+          <h3>Our Philosophy</h3>
+          <p>UEAB operates on the Seventh-day Adventist worldview which holds that God is the Creator and Sustainer of the universe and life and the Source of true knowledge. The entrance of sin caused man’s alienation from God, therefore, the restoration of man’s relationship to God is the foundation of Adventist education, which leads students into self-actualization and to discover and understand the truth through critical thinking.</p>
+        </article>
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-4.png" alt="" width="47" height="47">
+          <h3>VISION</h3>
+          <p>To be a leading centre of excellence in higher education and research producing world-class professionals equipped with moral virtues.</p>
+        </article>
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-2.png" alt="" width="43" height="45">
+          <h3>MISSION</h3>
+          <p>UEAB provides and advances a wholistic quality Adventist education which develops men and women to be earnest seekers of truth and be adequately equipped with appropriate knowledge, skills, and attitudes for service to God and humanity.</p>
+        </article>
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-2.png" alt="" width="43" height="45">
+          <h3>CORE VALUES</h3>
+          <ol>
+            <li><strong>Integrity</strong>: Transparency and accountability are expected from all staff and students. This is to be reflected in how we manage ourselves and all organizational resources.</li>
+            <li><strong>Teamwork</strong>: We appreciate the available cultural diversity, and we value each other and recognize the uniqueness of everyone’s talents and abilities.</li>
+            <li><strong>Professionalism</strong>: A well trained, well-educated and well-placed personnel is our greatest asset.</li>
+            <li><strong>Excellence</strong>: Work done beyond the call is our standard.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="showcase-row reverse">
+        <div class="showcase-image showcase-tour" role="img" aria-label="UEAB campus"></div>
+        <div class="showcase-copy">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/about-icon-1.png" alt="" width="65" height="65">
+          <h2><a href="https://youtu.be/ncyMJUsWgTE" target="_blank" rel="noopener">Special Campus Tour</a></h2>
+        </div>
+      </div>
+      <div class="showcase-row">
+        <div class="showcase-image showcase-graduation" role="img" aria-label="UEAB graduation"></div>
+        <div class="showcase-copy">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/about-icon-2.png" alt="" width="67" height="58">
+          <h2>Graduation</h2>
+        </div>
+      </div>
+      <div class="showcase-row reverse">
+        <div class="showcase-image showcase-alumni" role="img" aria-label="UEAB alumni"></div>
+        <div class="showcase-copy">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/about-icon-3.png" alt="" width="63" height="62">
+          <h2>Powerful Alumni</h2>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>Kisii University Seventh-day Adventist Church</h4>
+          <p><a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank" rel="noopener">Kisii University Campus, Kisii, Kenya</a><br><a href="tel:+254794487419">+254 794 487 419</a></p>
+          <p><a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a></p>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height:55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

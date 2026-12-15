@@ -15,6 +15,13 @@
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Noto+Sans:wght@400;600;700&display=swap');
 
     :root {
+
+       
+        --ueab-green: #3db166;
+      --ueab-blue: #192f59;
+      --ueab-ink: #23272d;
+      --ueab-muted: #60666d;
+      --ueab-paper: #f2f2f2;
       --ink: #17212b;
       --muted: #78818a;
       --red: teal;
@@ -184,148 +191,71 @@
     .story-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
     .story-layout .ksusda-image-mask { align-self: center; }
 
-    .mission-vision-section { position: relative; overflow: hidden; background: #eaf1ef; }
-    .mission-vision-section::before { position: absolute; inset: 0; content: ""; background: url("../images/ksuda.jpeg") center / cover no-repeat; opacity: .5; }
-    .mission-vision-section .container { position: relative; }
-    .mission-vision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
-    .mission-vision-card { padding: 26px; background: rgba(255,255,255,.88); }
-    .mission-vision-card h3 { margin: 0 0 10px; color: #197268; font-size: 1.35rem; }
-    .mission-vision-card p { margin: 0; }
-    @media (max-width: 600px) {
-      .mission-vision-grid { grid-template-columns: 1fr; gap: 16px; }
-    }
-
     
-    
-    .church-programs-panel > .learn-more-link { position: absolute; top: 24px; right: 24px;  padding: 10px 18px; }
-    .church-programs-panel .section-title { margin-right: 120px; }
-    .church-programs-panel > p { margin: 8px 0 20px; color: var(--muted); }
-    .program-slider-viewport { overflow: hidden; }
-    .program-grid { display: flex; gap: 20px; transition: transform .6s ease; }
-    .program-grid > .program { flex: 0 0 calc((100% - 40px) / 3); }
-    .program-dots { display: flex; justify-content: center; gap: 9px; margin-top: 20px; }
-    .program-dot { width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%; background: #c5cecc; cursor: pointer; }
-    .program-dot[aria-current="true"] { background: teal; transform: scale(1.2); }
-    .program-dot:focus-visible { outline: 2px solid teal; outline-offset: 3px; }
-    .program { position: relative; display: flex; width: 100%; min-height: 360px; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; padding: 72px 82px; overflow: hidden; text-align: center; background: #f3f3f3; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transition: transform .25s ease, filter .25s ease; }
-    .program::before { position: absolute; top: 0; left: 24px; width: 42px; height: 4px; content: "";  }
-    .program:hover { transform: translateY(-6px); filter: drop-shadow(0 16px 18px rgba(18, 63, 67, .16)); }
-    .program strong { flex-shrink: 0; margin-bottom: 11px; color: #121212; font-family: var(--font-heading); font-size: 1.4rem;font-weight:700; }
-    .program span { flex: 0 1 auto; max-width: 100%; color: var(--muted); line-height: 1.55; font-size: 0.92rem; }
-    .program .learn-more-link { flex-shrink: 0; margin-top: 16px; padding: 9px 15px; font-size: .78rem; }
-    .learn-more-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 16px; color: #fff; background: teal; font-size: .82rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
-    .learn-more-link:hover { background: #0e6865; transform: translateY(-2px); }
-    @media (max-width: 900px) { .program-grid > .program { flex-basis: calc((100% - 20px) / 2); } }
-    @media (max-width: 600px) {
-      .church-programs-panel { padding: 24px 18px; }
-      .church-programs-panel > .learn-more-link { position: static; margin: 14px 0 18px; }
-      .church-programs-panel .section-title { margin-right: 0; }
-      .program-grid > .program { flex-basis: 100%; }
+
+    .about-highlights {
+      padding: 78px 0 86px;
+      background: #fff;
     }
-
-    .core-values { padding: 78px 0 84px; background: #f3f5f6; }
-    .core-values-heading { max-width: 610px; margin: 0 auto 38px; text-align: center; }
-    .core-values-heading .eyebrow { margin-bottom: 8px; }
-    .core-values-heading p { margin: 13px 0 0; color: var(--muted); font-size: 1.125rem; }
-    .core-values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .core-value-card { min-height: 238px; padding: 20px 20px; background: #fff; border-bottom: 3px solid transparent; box-shadow: 0 10px 30px rgba(16, 27, 37, .06); transition: transform .2s ease, border-color .2s ease; }
-    .core-value-card:hover { transform: translateY(-5px); border-bottom-color: var(--red); }
-    .core-value-icon { display: grid; width: 52px; height: 52px; margin-bottom: 19px; place-items: center; color: var(--red); background: #fff0f3; border-radius: 50%; }
-    .core-value-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-    .core-value-card h3 { margin: 0 0 9px; font-size: 1.25rem; }
-    .core-value-card p { margin: 0; color: var(--muted); font-size: 1.125rem; line-height: 1.7; }
-
-    .stats {
-      position: relative;
-      padding: 39px 0;
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .highlight-card {
+      display: flex;
+      min-height: 320px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 36px;
+      overflow: hidden;
       color: #fff;
-      background: #263340 url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80") center / cover no-repeat;
+      background-position: center;
+      background-size: cover;
+      box-shadow: 0 14px 32px rgba(23, 33, 43, .12);
+      isolation: isolate;
+      position: relative;
     }
-    .stats::before { background: rgba(16, 27, 37, .82); }
-    .stats-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
-    .stat { text-align: center; border-right: 1px solid rgba(255,255,255,.25); }
-    .stat:last-child { border: 0; }
-    .stat strong { display: block; font: 900 45px/1 "Montserrat", Arial, sans-serif; letter-spacing: -1px; }
-    .stat span { display: block; margin-top: 8px; color: #d3d8dc; font-size: 1rem; }
-
-    .sectors { padding: 82px 0 73px; }
-    .sector-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 62px; align-items: center; }
-    .sector-intro h2 { font-size: 2.5rem; }
-    .sector-intro h2:hover { font-size: 2.5rem;text-decoration: underline;color:cadetblue;font-weight:700; }
-    .sector-intro p { margin: 14px 0 22px; color: var(--muted); font-size: 1.1rem; line-height: 1.85; }
-    .sector-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 31px; row-gap: 21px; }
-    .sector-item h3 { margin: 0 0 6px; font-size: 1.6rem; }
-    .sector-item h3:hover { font-size: 1.6rem;text-decoration: underline;color:cadetblue;font-weight:700; }
-    .sector-item p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.7; }
-
-    .projects { padding: 0 0 85px;border-top:1px var(--border-color) }
-    .project-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 27px; align-items: center; }
-    .project-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-    .project-card { position: relative; min-height: 280px; overflow: hidden; color: #fff; background: #354352; }
-    .project-card img { width: 100%; height: 280px; object-fit: cover; transition: transform .4s ease; }
-    .project-card:hover img { transform: scale(1.05); }
-    .project-card::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, transparent 22%, rgba(12, 21, 30, .88)); }
-    .project-info { position: absolute; z-index: 1; right: 15px; bottom: 16px; left: 15px; }
-    .project-info span { font-size: 1rem; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; }
-    .project-info h3 { margin: 4px 0 11px; font-size: 16px; line-height: 1.2; }
-    .project-info a { display: inline-flex; padding: 6px 10px; border: 1px solid rgba(255,255,255,.8); font-size: 1rem; font-weight: 500; text-transform: uppercase; }
-    .project-copy .eyebrow { margin-bottom: 9px; }
-    .project-copy h2 { font-size: 2.5rem; }
-    .project-copy p { margin: 14px 0 0; color: var(--muted); font-size: 1.1rem; line-height: 1.8; }
-
-    .team { padding: 76px 0 84px; background: #f5f4f0; }
-    .team-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1.2fr) auto; align-items: end; gap: 24px; margin-bottom: 26px; }
-    .team-heading h2 { font-size: clamp(25px,3vw,35px); }
-    .team-heading p { max-width: 480px; margin: 0; color: var(--muted); font-size: 1.1rem; }
-    .team-heading .button { white-space: nowrap; }
-    .team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
-    .team-card { background: #fff; }
-    .team-card img { width: 100%; height: 300px; object-fit: cover; }
-    .team-info { padding: 16px 18px 19px; }
-    .team-info h3 { margin: 0; font-size: 20px; font-weight: 700; }
-    .team-info p { margin: 5px 0 0; color: var(--muted); font-size: 1.1rem; }
-    .team-socials { display: flex; gap: 8px; margin-top: 13px; }
-    .team-socials a { display: grid; width: 30px; height: 30px; place-items: center; color:#000; background: #f0f1f2; border-radius: 50%; font-size: 1.2rem; transition: color .2s ease, background .2s ease, transform .2s ease; }
-    .team-socials a:hover { color: #fff; background: var(--red); transform: translateY(-2px); }
+    .highlight-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, rgba(12, 31, 45, .08), rgba(12, 31, 45, .88));
+    }
+    .highlight-card h3 {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 1.55rem;
+    }
+    .highlight-card p {
+      margin: 0 0 16px;
+      color: rgba(255,255,255,.86);
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+    .highlight-card a {
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .highlight-card a:hover {
+      text-decoration: underline;
+    }
+    .highlight-tour {
+      background-image: url("../images/ksuda.jpeg");
+    }
+    .highlight-worship {
+      background-image: url("../images/church/church%20choir.jpeg");
+    }
+    .highlight-service {
+      background-image: url("../images/first-fruits/mission.jpeg");
+    }
 
     
-
-    .project-cta {
-      position: relative;
-      min-height: 350px;
-      color: #fff;
-      background: #35414b url("../images/church/church\ choir.jpeg") center 48% / cover no-repeat;
-  
-    }
-    .project-cta::before { background: rgba(14, 27, 40, .65); }
-    .cta-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 350px; max-width: 520px; }
-    .cta-content h2 { max-width: 460px; color: #fff; background: url("../images/church/church\ choir.jpeg") center / cover no-repeat; font-size: clamp(28px, 3.6vw, 40px); }
-    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-      .cta-content h2 { color: transparent; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    }
-    .cta-content p { max-width: 440px; margin: 15px 0 21px; color: #e0e4e6; font-size: 1rem; line-height: 1.85; }
-
-    footer { padding: 54px 0 17px; color: #bdc4ca; background: var(--navy); }
-    .footer-nav { display: flex; justify-content: center; gap: 34px; padding: 0 0 27px; border: 1px solid #34404a; border-bottom: 0; }
-    .footer-nav a { padding-top: 17px; font-size: 1rem; font-weight: 500; text-transform: uppercase; }
-    .footer-nav .button { margin: 9px 13px 0 0; padding: 0 16px; }
-    .footer-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 35px; padding: 39px 0 32px; border-bottom: 1px solid #34404a; }
-    .footer-brand { color: #fff; }
-    .footer-about p, .footer-column p { color: #929ca5; font-size: 1rem; line-height: 1.8; }
-    .footer-column h3 { margin: 0 0 17px; color: #fff; font-size: 1rem; }
-    .footer-column a { display: block; margin: 8px 0; color: #aeb6bd; font-size: 1rem; }
-    .footer-column a:hover { color: #fff; }
-    .contact-line { margin-bottom: 9px; }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .gallery img { width: 100%; height: 57px; object-fit: cover; }
-    .copyright { padding-top: 15px; color: #73808b; font-size: 1rem; text-align: center; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .motion-ready .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
-      .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
-      .motion-ready .sector-item:nth-child(2), .motion-ready .project-card:nth-child(2) { transition-delay: .1s; }
-      .motion-ready .sector-item:nth-child(3), .motion-ready .project-card:nth-child(3) { transition-delay: .2s; }
-    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -355,30 +285,6 @@
         background: #fff;
         box-shadow: 0 12px 18px rgba(0,0,0,.1);
       }
-      .nav-links.open { display: flex; flex-direction: column; }
-      .nav-links li { padding: 11px 0; border-bottom: 1px solid #f0f1f2; }
-      .nav-cta { margin-top: 10px; }
-      .container { width: min(100% - 36px, var(--content)); }
-      .page-hero, .hero-content { min-height: 250px; }
-      .intro { padding: 60px 0; }
-      .intro-grid, .sector-grid, .project-layout, .story-layout { grid-template-columns: 1fr; gap: 28px; }
-      .core-values { padding: 60px 0; }
-      .core-values-grid { grid-template-columns: 1fr 1fr; }
-      .sabbath-welcome { min-height: 280px; }
-      .intro-copy { padding: 0; }
-      .stats { padding: 32px 0; }
-      .stats-grid { grid-template-columns: 1fr 1fr; row-gap: 27px; }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat strong { font-size: 29px; }
-      .sectors { padding: 60px 0; }
-      .sector-grid { gap: 27px; }
-      .projects { padding-bottom: 60px; }
-      .project-card, .project-card img { min-height: 245px; height: 245px; }
-      .project-copy { max-width: 500px; }
-      .project-cta, .cta-content { min-height: 320px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-      .footer-nav { flex-wrap: wrap; gap: 8px 20px; padding: 0 10px 20px; }
-      .footer-nav a { padding-top: 13px; }
     }
     @media (max-width: 460px) {
       .breadcrumbs { right: 18px; font-size: 1rem; }
@@ -392,21 +298,170 @@
       .gallery img { height: 80px; }
       .whatsapp-float { right: 17px; bottom: 17px; width: 54px; height: 54px; }
     }
-    .team-card img { height: 260px; filter: saturate(.88) contrast(1.03); }
+    .team-card img { filter: saturate(.88) contrast(1.03); }
     @media (max-width: 900px) {
-      .team-heading { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-      .team-heading p { grid-column: 1 / -1; grid-row: 2; }
-      .team-heading .button { grid-column: 2; grid-row: 1; }
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .foundation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .highlight-grid { grid-template-columns: 1fr 1fr; }
+      .highlight-card:last-child { grid-column: 1 / -1; }
     }
     @media (max-width: 460px) {
-      .team { padding: 56px 0; }
-      .team-heading { grid-template-columns: 1fr; gap: 14px; }
-      .team-heading p, .team-heading .button { grid-column: 1; grid-row: auto; }
-      .team-heading .button { justify-self: start; }
-      .team-grid { grid-template-columns: 1fr; gap: 14px; }
-      .team-card img { height: 280px; }
+      .team { padding: 46px 0; }
+      .team-grid { grid-template-columns: 1fr; gap: 10px; }
+      .team-card { grid-template-columns: minmax(92px, .65fr) minmax(0, 1fr); min-height: 180px; }
+      .team-card img { min-height: 180px; }
+      .team-info { padding: 12px; }
+      .about-foundation { padding: 60px 0; }
+      .foundation-grid,
+      .highlight-grid { grid-template-columns: 1fr; }
+      .highlight-card:last-child { grid-column: auto; }
+      .foundation-card { min-height: 0; }
+      .highlight-card { min-height: 260px; }
     }
+
+
+
+    .campus-experience {
+      padding: 70px 0 80px;
+      background: #fff;
+    }
+    .campus-experience-heading {
+      max-width: 850px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+    .campus-experience-heading h2 {
+      margin: 0 0 12px;
+      color: var(--life-ink);
+      font-size: 29px;
+    }
+    .campus-experience-heading p {
+      margin: 0;
+      color: var(--life-muted);
+      line-height: 1.75;
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 30px;
+    }
+    .experience-card {
+      background: #fff;
+    }
+    .experience-card a.image-link {
+      display: block;
+      overflow: hidden;
+    }
+    .experience-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .experience-card:hover img { transform: scale(1.03); }
+    .experience-card h3 {
+      margin: 18px 0 10px;
+      color: var(--life-ink);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .experience-card p {
+      margin: 0 0 14px;
+      color: var(--life-muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .experience-card a.read-more {
+      color: var(--life-green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .life-quote {
+      padding: 70px 0;
+      color: #fff;
+      background: #1b2434;
+      text-align: center;
+    }
+    .life-quote blockquote {
+      max-width: 900px;
+      margin: 0 auto 18px;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      line-height: 1.55;
+    }
+    .life-quote cite {
+      display: block;
+      color: rgba(255,255,255,.85);
+      font-size: 15px;
+      font-style: normal;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      body { padding-top: 110px; }
+      .life-hero { min-height: 390px; }
+      .life-traditions-grid,
+      .life-feature-grid { grid-template-columns: 1fr; }
+      .experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      body { padding-top: 66px; }
+      .life-hero { min-height: 300px; }
+      .life-hero h1 { font-size: 40px; }
+      .life-hero .container { padding-bottom: 45px; }
+      .life-intro,
+      .life-traditions,
+      .campus-experience { padding: 48px 0; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .experience-card img { height: 240px; }
+      .life-quote { padding: 50px 0; }
+    }
+
+    .ueab-foundation {
+      position: relative;
+      padding: 40px 0 40px;
+      color: #fff;
+      background: var(--ueab-blue) url("../images/ksuda.jpeg") center / cover no-repeat;
+      background-blend-mode: multiply;
+    }
+    .foundation-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px;
+    }
+    .foundation-card {
+      min-width: 0;
+    }
+    .foundation-card img {
+      width: auto;
+      height: 47px;
+      max-width: 65px;
+      margin: 0 0 18px;
+      object-fit: contain;
+    }
+    .foundation-card h3 {
+      margin: 0 0 25px;
+      color: var(--ueab-green);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-transform: none;
+    }
+    .foundation-card p,
+    .foundation-card ol {
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .foundation-card ol {
+      padding-left: 18px;
+    }
+    .foundation-card li { margin: 0 0 8px; }
+    .foundation-card li strong { color: #fff; }
+
   </style>
 </head>
 <body>
@@ -517,226 +572,129 @@ The story of the Kisii University SDA Church begins with the founding of the uni
     </div>
   </section>
 
-
-     <section class="section worldwide-section mission-vision-section">
-    <div class="container">
-      <h2 class="section-title">OUR VISION AND OUR MISSION AS KSUSDA</h2>
-      <div class="mission-vision-grid">
-        <article class="mission-vision-card">
-          <h3>Our Mission</h3>
-          <p>To cultivate hearts of gratitude, faithfulness, and joyful stewardship by honoring God with the first and best of all He provides.</p>
-        </article>
-        <article class="mission-vision-card">
-          <h3>Our Vision</h3>
-          <p>To inspire and equip university students to develop a personal relationship with Jesus Christ through Bible study, prayer, fellowship, mentorship, and mission.</p>
-        </article>
-      </div>
+ 
       
-    </div>
-  </section>
-
-
-  <section class="section worldwide-section church-programs" style="background:#fff;">
-    <div class="container church-programs-panel">
       
-      <h2 class="section-title">Our Programs As Church</h2>
-      <p>Explore our programs on Sabbath</p>
-      <a href="#" class="learn-more-link">VIEW ALL</a>
-      <div class="program-slider-viewport" aria-label="Church programs carousel">
-      <div class="program-grid">
-        <article class="program">
-          <strong>Sabbath Worship</strong>
-          <span>Join us for a spiritually enriching experience every Sabbath, where we come together to worship, learn, and grow in our faith.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-        <article class="program">
-          <strong>Afternoon Prayers</strong>
-          <span>Spend time in prayer and reflection during the afternoon hours.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-        <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-         <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-         <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-         <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-         <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-         <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-         <article class="program">
-          <strong>Gospel Campaign</strong>
-          <span>Share the message of hope and salvation through inspiring outreach, fellowship, and community evangelism.</span>
-          <a class="learn-more-link" href="sabbath-services.html">LEARN MORE</a>
-        </article>
-      </div>
-      </div>
-      <div class="program-dots" role="group" aria-label="Choose program slide"></div>
+      
+  <section class="about-highlights" aria-label="Explore KSUSDA">
+    <div class="container highlight-grid">
+      <article class="highlight-card highlight-tour">
+        <h3>Campus Fellowship</h3>
+        <p>Discover a welcoming faith community at the heart of Kisii University.</p>
+        <a href="worship-with-us.html">Worship with Us <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="highlight-card highlight-worship">
+        <h3>Sabbath Worship</h3>
+        <p>Join us for prayer, Bible study, praise and fellowship every Sabbath.</p>
+        <a href="sabbath-services.html">View Services <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="highlight-card highlight-service">
+        <h3>Community Service</h3>
+        <p>Serve others and grow through outreach, ministry and shared purpose.</p>
+        <a href="../ministries/index.html">Explore Ministries <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </section>
 
 
 
-    
-
-    <section class="core-values" aria-labelledby="core-values-title">
+    <section class="campus-experience">
       <div class="container">
-        <div class="core-values-heading">
-          <span class="eyebrow">What Guides Us</span>
-          <h2 id="core-values-title">Our Core Values</h2>
-          <p>These principles shape how we worship, serve, and grow together as a community of faith.</p>
+        <div class="campus-experience-heading">
+          <h2>The Campus Experience</h2>
+          <p>The University of Eastern Africa Baraton is a hub of cultural vibrancy and community spirit, with a diverse range of events and traditions that enrich the university experience. These gatherings not only celebrate the talent and creativity of students but also promote cultural exchange, spiritual growth, and physical well-being. Let’s delve into some of the prominent events and traditions that shape the unique identity of the University of Eastern Africa Baraton.</p>
         </div>
-        <div class="core-values-grid">
-          <article class="core-value-card">
-            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.8 9.2 21 12l-6.2 2.8L12 21l-2.8-6.2L3 12l6.2-2.8L12 3Z"/><path d="m19 3 .8 1.7L21.5 5.5l-1.7.8L19 8l-.8-1.7-1.7-.8 1.7-.8L19 3Z"/></svg></span>
-            <h3>Faith in God</h3>
-            <p>We put Christ at the center of our lives and trust the guidance of Scripture in all we do.</p>
+
+        <div class="experience-grid">
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/CULTURAL-WEEK-900x500.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/CULTURAL-WEEK-900x500.png" alt="Cultural week"></a>
+            <h3>Fashion Night: Unveiling Style and Creativity</h3>
+            <p>Fashion Night at the University of Eastern Africa Baraton is a glamorous showcase of style and creativity. This highly anticipated event brings together fashion enthusiasts, designers, and models who display their innovative designs on the runway. From traditional attire to contemporary fashion trends, Fashion Night celebrates individual expression, fosters creativity, and highlights the beauty of diversity in the university community.</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
-          <article class="core-value-card">
-            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="M8 12h2l1.2-2.5L13 15l1.2-3H16"/></svg></span>
-            <h3>Love &amp; Compassion</h3>
-            <p>We welcome one another with kindness and care, reflecting the love of Jesus in our community.</p>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" alt="Cultural Week"></a>
+            <h3>Cultural Week: Embracing Heritage and Unity</h3>
+            <p>Cultural Week is an annual celebration that embraces the rich cultural heritage of students at the University of Eastern Africa Baraton. During this vibrant week, students from various backgrounds and nationalities come together to share their customs, traditions. The event features cultural performances, art exhibitions, food festivals, and interactive workshops, promoting cross-cultural understanding, appreciation, and unity among the diverse student body.</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
-          <article class="core-value-card">
-            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Integrity</h3>
-            <p>We choose honesty, humility, and faithfulness, even when no one is watching.</p>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" alt="Diversity Week"></a>
+            <h3>Diversity Week: Embracing Differences, Embracing Strength</h3>
+            <p>Diversity Week at the University of Eastern Africa Baraton is dedicated to recognizing and celebrating the diverse identities and experiences within the university community. Through panel discussions, workshops, film screenings, and interactive activities, Diversity Week fosters dialogue, empathy, and inclusivity. It encourages students to appreciate different perspectives, challenge biases, and promote a culture of respect and acceptance.</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
-          <article class="core-value-card">
-            <span class="core-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M12 14c-4.4 0-7-2.4-7-6 4.4 0 7 2.4 7 6Z"/><path d="M12 11c0-4 2.4-6.5 6-6.5 0 4.2-2.3 6.5-6 6.5Z"/><path d="M5 21h14"/></svg></span>
-            <h3>Service &amp; Growth</h3>
-            <p>We use our gifts to serve others and encourage spiritual, personal, and academic growth.</p>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0075-scaled.jpg" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0075-900x500.jpg" alt="Spiritual Emphasis Week"></a>
+            <h3>Week of Spiritual Emphasis: Nurturing the Soul</h3>
+            <p>The Week of Spiritual Emphasis is a significant event that takes place each semester at the University of Eastern Africa Baraton. It offers students an opportunity for reflection, spiritual growth, and renewal. Through guest speakers, worship services, prayer sessions, and inspirational seminars, this week focuses on deepening students’ faith, fostering a sense of community, and encouraging personal spiritual development.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Sports-1.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/Sports-1-900x500.png" alt="Sports Events"></a>
+            <h3>Sports Events: Fostering Healthy Competition and Fitness</h3>
+            <p>Sports hold a special place in the university’s culture, and various sporting events are organized throughout the year. These events include athletics meets, football tournaments, basketball competitions, and more. The university’s emphasis on sports fosters healthy competition, teamwork, and physical fitness, allowing students to showcase their skills and school spirit while promoting a balanced and active lifestyle.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/MUSIC-WEEK-900x500.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/MUSIC-WEEK-900x500.png" alt="Music Week"></a>
+            <h3>Music Week: A Melodic Celebration</h3>
+            <p>Music Week at the University of Eastern Africa Baraton is a melodious celebration of talent and creativity. Students showcase their musical abilities through solo performances, group acts, and choral competitions. The event encompasses a diverse range of genres, from gospel to contemporary music, and provides a platform for students to express themselves artistically and entertain the university community.</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="stats" aria-label="Company achievements">
-      <div class="container stats-grid">
-        <div class="stat"><strong>800+</strong><span>Total Members</span></div>
-        <div class="stat"><strong>09</strong><span>Active Ministries</span></div>
-        <div class="stat"><strong>10+</strong><span>Volunteers</span></div>
-        <div class="stat"><strong>30+</strong><span>Yearly Programs</span></div>
+    <section class="life-quote">
+      <div class="container">
+        <blockquote>“Our goal is to provide and advance a wholistic quality Christian education, which develops men and women to be earnest seekers of truth and equips them with appropriate knowledge, skills, and attitudes for service to God and humanity.</blockquote>
+        <cite>Prof. Msafiri Mmamba Jackson, PhD - Vice-Chancellor</cite>
       </div>
     </section>
+
+
+
+     <section class="ueab-foundation">
+      <div class="container foundation-grid">
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-3.png" alt="" width="40" height="43">
+          <h3>Our Philosophy</h3>
+          <p>UEAB operates on the Seventh-day Adventist worldview which holds that God is the Creator and Sustainer of the universe and life and the Source of true knowledge. The entrance of sin caused man’s alienation from God, therefore, the restoration of man’s relationship to God is the foundation of Adventist education, which leads students into self-actualization and to discover and understand the truth through critical thinking.</p>
+        </article>
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-4.png" alt="" width="47" height="47">
+          <h3>VISION</h3>
+          <p>To be a leading centre of excellence in higher education and research producing world-class professionals equipped with moral virtues.</p>
+        </article>
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-2.png" alt="" width="43" height="45">
+          <h3>MISSION</h3>
+          <p>UEAB provides and advances a wholistic quality Adventist education which develops men and women to be earnest seekers of truth and be adequately equipped with appropriate knowledge, skills, and attitudes for service to God and humanity.</p>
+        </article>
+        <article class="foundation-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/col-icon-2.png" alt="" width="43" height="45">
+          <h3>CORE VALUES</h3>
+          <ol>
+            <li><strong>Integrity</strong>: Transparency and accountability are expected from all staff and students. This is to be reflected in how we manage ourselves and all organizational resources.</li>
+            <li><strong>Teamwork</strong>: We appreciate the available cultural diversity, and we value each other and recognize the uniqueness of everyone’s talents and abilities.</li>
+            <li><strong>Professionalism</strong>: A well trained, well-educated and well-placed personnel is our greatest asset.</li>
+            <li><strong>Excellence</strong>: Work done beyond the call is our standard.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    </main>
+
     
-
-    <section class="sectors" aria-labelledbye="church-life-title">
-      <div class="container sector-grid">
-        <div class="sector-intro">
-          <span class="eyebrow">Who We Are</span>
-          <h2 id="church-life-title">Growing Together in Faith</h2>
-      <p>KSUSDA is a welcoming campus church where students and the wider community worship, learn from Scripture, build meaningful relationships, and serve others.</p>
-      <a class="button" href="#contact">Join Our Community</a>
-    </div>
-    <div class="sector-list">
-      <article class="sector-item"><h3><a href="#yearly-events">Yearly Events</a></h3><p>We gather to praise God through worship, music, and the sharing of His Word.</p></article>
-      <article class="sector-item"><h3><a href="#bible-study">Bible Study</a></h3><p>We explore Scripture together and grow in our understanding of God’s truth.</p></article>
-      <article class="sector-item"><h3><a href="#sign-language-group">Sign Language Group</a></h3><p>We encourage students to build a lasting faith and support one another through university life.</p></article>
-      <article class="sector-item"><h3><a href="#outreaches">Outreaches</a></h3><p>We share Christ’s love through practical service and care for our neighbors.</p></article>
-      <article class="sector-item"><h3><a href="#volunteer">Volunteer</a></h3><p>We help one another grow spiritually through mentorship, fellowship, and prayer.</p></article>
-      <article class="sector-item"><h3><a href="#prayer-fellowship">Prayer &amp; Fellowship</a></h3><p>We make space to pray together, strengthen friendships, and welcome everyone.</p></article>
-    
-        </div>
-      </div>
-    </section>
-
-    <section class="projects" aria-label="Weekly church activities">
-  <div class="container project-layout">
-    <div class="project-cards">
-      <article class="project-card">
-        <img loading="lazy" decoding="async" src="ttps://i.pinimg.com/736x/4e/f4/8e/4ef48e31fdc3b193352d73703f335b56.jpg" alt="Church community gathering for worship">
-        <div class="project-info">
-          <span>Every Sabbath</span>
-          <h3>Worship &amp; Bible Study</h3>
-          <a href="#contact">Join Us</a>
-        </div>
-      </article>
-      <article class="project-card">
-        <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/e7/c5/bc/e7c5bc6bf9da64f0e87ad46c2f63b58c.jpg" alt="Church members sharing fellowship">
-        <div class="project-info">
-          <span>During the Week</span>
-          <h3>Prayer &amp; Fellowship</h3>
-          <a href="#contact">Get Involved</a>
-        </div>
-      </article>
-      <article class="project-card">
-        <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/70/51/fe/7051fe565c3bb33fc98552f2efb876d7.jpg" alt="Church community serving together">
-        <div class="project-info">
-          <span>Throughout the Week</span>
-          <h3>Ministry &amp; Outreach</h3>
-          <a href="#contact">Serve With Us</a>
-        </div>
-      </article>
-    </div>
-    <div class="project-copy">
-      <span class="eyebrow">Life at KSUSDA</span>
-      <h2>Worship, Grow, and Serve Together</h2>
-      <p>There’s a place for everyone at KSUSDA. Join us for Sabbath worship, connect through prayer and fellowship, and share God’s love through our ministries and community outreach.</p>
-    </div>
-  </div>
-</section>
-
-
-<section class="team" id="team" aria-labelledby="team-title">
-      <div class="wrap">
-        <div class="team-heading">
-          <div><span class="section-label">Our Church Family</span><h2>Serving God<br><span class="accent">Together</span></h2></div>
-          <p>Our church leaders and Pastoral teams serve the KSUSDA community through worship, spiritual guidance, fellowship, and outreach.</p>
-          <a class="button" href="https://wa.me/254791302316">See More</a>
-        </div>
-        <div class="team-grid">
-          <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/1200x/17/c5/07/17c5075139357c9358e0de1725a66a49.jpg" alt="Daniel Brooks, managing director">
-            <div class="team-info"><h3>Dr. Ratemo</h3><p>Senior Pastor</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Daniel Brooks"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Daniel Brooks"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Daniel Brooks"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
-          </article>
-          <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/10/f9/6b/10f96b1685dccbca68ba2f6227d2bb7a.jpg" alt="Julie Wambui, project lead">
-            <div class="team-info"><h3>Dr. Yambo</h3><p>Associate Pastor</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Maya Patel"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Maya Patel"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Maya Patel"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
-          </article>
-          <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/e6/2e/68/e62e683fe0e8ba3dd27376af81701ad9.jpg" alt="Marcus Benson, site manager">
-            <div class="team-info"><h3>Elder Arondo</h3><p>First Elder</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Marcus Lee"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Marcus Lee"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Marcus Lee"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
-          </article>
-          <article class="team-card">
-            <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/95/c9/c8/95c9c884914174f96104bacc8ef2eac3.jpg" alt="Olivia Chen, project architect">
-            <div class="team-info"><h3>Elder Omosa</h3><p>Second Elder</p><div class="team-socials"><a href="#contact" aria-label="LinkedIn contact for Olivia Chen"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram contact for Olivia Chen"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="Facebook contact for Olivia Chen"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></div></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="project-cta" id="contact">
-      <div class="container cta-content">
-        <span class="eyebrow">You are Welcome</span>
-        <h2>Worship and Grow with KSUSDA</h2>
-        <p>Join the Kisii University Seventh-day Adventist Church for worship, Bible study, fellowship, and service. W’d love to welcome you into our church family.</p>
-           <a class="button" href="https://wa.me/254791302316">Plan Your Visit</a>
-      </div>
-    </section>
-  </main>
-
   
   <!-- ===== FOOTER ===== -->
   <footer class="site-footer" role="contentinfo">

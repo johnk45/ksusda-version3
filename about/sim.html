@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="University Life at the University of Eastern Africa, Baraton">
+  <title>University Life - University of Eastern Africa, Baraton</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/png" href="../images/kisiilogo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    :root {
+      --life-blue: #192f59;
+      --life-green: #3db166;
+      --life-ink: #23272d;
+      --life-muted: #60666d;
+      --life-paper: #f2f2f2;
+    }
+    body { padding-top: 110px; }
+    .life-hero {
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      color: #fff;
+      background: url("https://ueab.ac.ke/wp-content/uploads/2018/08/slide1.jpg") center 42% / cover no-repeat;
+    }
+    .life-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10,25,43,.05), rgba(10,25,43,.58));
+    }
+    .life-hero .container {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 60px;
+    }
+    .life-hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 48px;
+      line-height: 1.1;
+    }
+
+    .life-intro {
+      padding: 70px 0 45px;
+      background: #fff;
+    }
+    .life-intro h2 {
+      margin: 0 0 18px;
+      color: var(--life-ink);
+      font-size: 29px;
+    }
+    .life-intro p {
+      max-width: 1100px;
+      margin: 0;
+      color: var(--life-muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .life-traditions {
+      padding: 70px 0 60px;
+      background: #fff;
+    }
+    .life-traditions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .tradition-copy h2 {
+      margin: 0 0 18px;
+      color: var(--life-ink);
+      font-size: 29px;
+    }
+    .tradition-copy p {
+      margin: 0;
+      color: var(--life-muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .life-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 30px;
+    }
+    .life-feature-card {
+      min-height: 400px;
+    }
+    .life-feature-card img {
+      width: 47px;
+      height: 47px;
+      object-fit: contain;
+      margin: 0 0 20px;
+    }
+    .life-feature-card h3 {
+      margin: 0 0 20px;
+      color: var(--life-ink);
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .life-feature-card strong {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--life-ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .life-feature-card p,
+    .life-feature-card li {
+      color: var(--life-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .life-feature-card ul {
+      padding-left: 18px;
+      margin: 0;
+      list-style: disc;
+    }
+    .life-feature-card li { margin-bottom: 6px; }
+
+    .social-image {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      margin-top: 28px;
+    }
+
+    .campus-experience {
+      padding: 70px 0 80px;
+      background: #fff;
+    }
+    .campus-experience-heading {
+      max-width: 850px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+    .campus-experience-heading h2 {
+      margin: 0 0 12px;
+      color: var(--life-ink);
+      font-size: 29px;
+    }
+    .campus-experience-heading p {
+      margin: 0;
+      color: var(--life-muted);
+      line-height: 1.75;
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 30px;
+    }
+    .experience-card {
+      background: #fff;
+    }
+    .experience-card a.image-link {
+      display: block;
+      overflow: hidden;
+    }
+    .experience-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .experience-card:hover img { transform: scale(1.03); }
+    .experience-card h3 {
+      margin: 18px 0 10px;
+      color: var(--life-ink);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .experience-card p {
+      margin: 0 0 14px;
+      color: var(--life-muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .experience-card a.read-more {
+      color: var(--life-green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .life-quote {
+      padding: 70px 0;
+      color: #fff;
+      background: #1b2434;
+      text-align: center;
+    }
+    .life-quote blockquote {
+      max-width: 900px;
+      margin: 0 auto 18px;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      line-height: 1.55;
+    }
+    .life-quote cite {
+      display: block;
+      color: rgba(255,255,255,.85);
+      font-size: 15px;
+      font-style: normal;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      body { padding-top: 110px; }
+      .life-hero { min-height: 390px; }
+      .life-traditions-grid,
+      .life-feature-grid { grid-template-columns: 1fr; }
+      .experience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 600px) {
+      body { padding-top: 66px; }
+      .life-hero { min-height: 300px; }
+      .life-hero h1 { font-size: 40px; }
+      .life-hero .container { padding-bottom: 45px; }
+      .life-intro,
+      .life-traditions,
+      .campus-experience { padding: 48px 0; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .experience-card img { height: 240px; }
+      .life-quote { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header header-solid" role="banner">
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop">Giving</a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item"><a href="about.html">About Us <span class="chevron-down">▾</span></a></div>
+        <div class="nav-item"><a href="../events.html">Calendar</a></div>
+        <div class="nav-item"><a href="../ministries/index.html">Ministries <span class="chevron-down">▾</span></a></div>
+        <div class="nav-item"><a href="../giving.html">Online Giving</a></div>
+        <div class="nav-item"><a href="../contact.html">Contact Us</a></div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu"><i class="fas fa-bars"></i></button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search"><i class="fas fa-magnifying-glass"></i></button>
+      </div>
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Submit search">Search</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="life-hero" aria-labelledby="life-page-title">
+      <div class="container">
+        <h1 id="life-page-title">University Life</h1>
+      </div>
+    </section>
+
+    <section class="life-intro">
+      <div class="container">
+        <h2>University Life</h2>
+        <p>Campus on a tour designed for prospective graduate and professional students. You will see how our university like, facilities, students and life in this university. Meet our graduate admissions representative to learn more about our graduate programs and decide what it the best for you.</p>
+      </div>
+    </section>
+
+    <section class="life-traditions">
+      <div class="container life-traditions-grid">
+        <div class="tradition-copy">
+          <h2>Event and Traditions</h2>
+          <p>The University of Eastern Africa Baraton is a hub of cultural vibrancy and community spirit, with a diverse range of events and traditions that enrich the university experience. These gatherings not only celebrate the talent and creativity of students but also promote cultural exchange, spiritual growth, and physical well-being. Let’s delve into some of the prominent events and traditions that shape the unique identity of the University of Eastern Africa Baraton.</p>
+        </div>
+
+        <div class="life-feature-grid">
+          <article class="life-feature-card">
+            <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/icon-activity.png" alt="" width="47" height="47">
+            <h3>Student Activities</h3>
+            <ul>
+              <li><strong>Fashion Night:</strong> Unveiling Style and Creativity</li>
+              <li><strong>Cultural Week:</strong> Embracing Heritage and Unity</li>
+              <li><strong>Diversity Week:</strong> Embracing Differences, Embracing Strength</li>
+              <li><strong>Week of Spiritual Emphasis:</strong> Nurturing the Soul</li>
+              <li><strong>Sports Events:</strong> Fostering Healthy Competition and Fitness</li>
+              <li><strong>Music Week:</strong> A Melodic Celebration</li>
+            </ul>
+          </article>
+          <article class="life-feature-card">
+            <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/icon-trophy.png" alt="" width="47" height="47">
+            <h3>Social Life</h3>
+            <ul>
+              <li><strong>Fashion Night:</strong> Unveiling Style and Creativity</li>
+              <li><strong>Cultural Week:</strong> Embracing Heritage and Unity</li>
+              <li><strong>Diversity Week:</strong> Embracing Differences, Embracing Strength</li>
+              <li><strong>Week of Spiritual Emphasis:</strong> Nurturing the Soul</li>
+              <li><strong>Sports Events:</strong> Fostering Healthy Competition and Fitness</li>
+              <li><strong>Music Week:</strong> A Melodic Celebration</li>
+            </ul>
+            <img class="social-image" src="https://ueab.ac.ke/wp-content/uploads/2023/06/WhatsApp-Image-2023-06-08-at-12.52.38.jpg" alt="Students at university life event">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="life-traditions" style="padding-top:20px;">
+      <div class="container life-feature-grid">
+        <article class="life-feature-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/icon-transportation.png" alt="" width="47" height="47">
+          <h3>Transportations</h3>
+          <strong>There are many options to travel in the campus.</strong>
+          <p>There live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic. It is a paradise matic country, in which roasted parts of sentences fly into.</p>
+        </article>
+        <article class="life-feature-card">
+          <img src="https://ueab.ac.ke/wp-content/uploads/2018/08/icon-parking.png" alt="" width="47" height="47">
+          <h3>Parking</h3>
+          <p>More than 100 parking lots avilable in the west side of the compus. <strong>The parking is available 24 hours</strong> with 24hours security. We make sure that everything is under control.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="campus-experience">
+      <div class="container">
+        <div class="campus-experience-heading">
+          <h2>The Campus Experience</h2>
+          <p>The University of Eastern Africa Baraton is a hub of cultural vibrancy and community spirit, with a diverse range of events and traditions that enrich the university experience. These gatherings not only celebrate the talent and creativity of students but also promote cultural exchange, spiritual growth, and physical well-being. Let’s delve into some of the prominent events and traditions that shape the unique identity of the University of Eastern Africa Baraton.</p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/CULTURAL-WEEK-900x500.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/CULTURAL-WEEK-900x500.png" alt="Cultural week"></a>
+            <h3>Fashion Night: Unveiling Style and Creativity</h3>
+            <p>Fashion Night at the University of Eastern Africa Baraton is a glamorous showcase of style and creativity. This highly anticipated event brings together fashion enthusiasts, designers, and models who display their innovative designs on the runway. From traditional attire to contemporary fashion trends, Fashion Night celebrates individual expression, fosters creativity, and highlights the beauty of diversity in the university community.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" alt="Cultural Week"></a>
+            <h3>Cultural Week: Embracing Heritage and Unity</h3>
+            <p>Cultural Week is an annual celebration that embraces the rich cultural heritage of students at the University of Eastern Africa Baraton. During this vibrant week, students from various backgrounds and nationalities come together to share their customs, traditions. The event features cultural performances, art exhibitions, food festivals, and interactive workshops, promoting cross-cultural understanding, appreciation, and unity among the diverse student body.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" alt="Diversity Week"></a>
+            <h3>Diversity Week: Embracing Differences, Embracing Strength</h3>
+            <p>Diversity Week at the University of Eastern Africa Baraton is dedicated to recognizing and celebrating the diverse identities and experiences within the university community. Through panel discussions, workshops, film screenings, and interactive activities, Diversity Week fosters dialogue, empathy, and inclusivity. It encourages students to appreciate different perspectives, challenge biases, and promote a culture of respect and acceptance.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0075-scaled.jpg" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0075-900x500.jpg" alt="Spiritual Emphasis Week"></a>
+            <h3>Week of Spiritual Emphasis: Nurturing the Soul</h3>
+            <p>The Week of Spiritual Emphasis is a significant event that takes place each semester at the University of Eastern Africa Baraton. It offers students an opportunity for reflection, spiritual growth, and renewal. Through guest speakers, worship services, prayer sessions, and inspirational seminars, this week focuses on deepening students’ faith, fostering a sense of community, and encouraging personal spiritual development.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Sports-1.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/Sports-1-900x500.png" alt="Sports Events"></a>
+            <h3>Sports Events: Fostering Healthy Competition and Fitness</h3>
+            <p>Sports hold a special place in the university’s culture, and various sporting events are organized throughout the year. These events include athletics meets, football tournaments, basketball competitions, and more. The university’s emphasis on sports fosters healthy competition, teamwork, and physical fitness, allowing students to showcase their skills and school spirit while promoting a balanced and active lifestyle.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/MUSIC-WEEK-900x500.png" target="_blank" rel="noopener"><img src="https://ueab.ac.ke/wp-content/uploads/2023/06/MUSIC-WEEK-900x500.png" alt="Music Week"></a>
+            <h3>Music Week: A Melodic Celebration</h3>
+            <p>Music Week at the University of Eastern Africa Baraton is a melodious celebration of talent and creativity. Students showcase their musical abilities through solo performances, group acts, and choral competitions. The event encompasses a diverse range of genres, from gospel to contemporary music, and provides a platform for students to express themselves artistically and entertain the university community.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="life-quote">
+      <div class="container">
+        <blockquote>“Our goal is to provide and advance a wholistic quality Christian education, which develops men and women to be earnest seekers of truth and equips them with appropriate knowledge, skills, and attitudes for service to God and humanity.</blockquote>
+        <cite>Prof. Msafiri Mmamba Jackson, PhD - Vice-Chancellor</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>Kisii University Seventh-day Adventist Church</h4>
+          <p><a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank" rel="noopener">Kisii University Campus, Kisii, Kenya</a><br><a href="tel:+254794487419">+254 794 487 419</a></p>
+          <p><a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a></p>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height:55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
