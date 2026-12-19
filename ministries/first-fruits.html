@@ -131,57 +131,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
     
-    /* Hero Section */
-    .ministry-hero {
-      position: relative;
-            min-height: 72vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: #fff;
-            background: linear-gradient(135deg, rgba(0,73,80,0.82), rgba(0,107,117,0.65)),
-                url('../images/first-fruits/first1.jpeg') center/cover no-repeat;
-            padding: 6rem 1.5rem 4rem;
-      
-    }
-        /* ===== MODERN HERO ===== */
-        .cm-hero {
-            position: relative;
-          overflow: hidden;
-            min-height: 72vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: #fff;
-            background: #004950;
-            padding: 6rem 1.5rem 4rem;
-        }
-         
-       
-
-       
-        
-    
-    .ministry-hero h1 {
-      font-size: 3.5rem;
-      margin-bottom: 1rem;
-      color:white;
-    }
-    
-    /* Section Cards */
-    .section-card {
-      background: white;
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-      padding: 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid #e2e8f0;
-    }
-    
    
-    
+           
     
     /* WhatsApp Float */
     .whatsapp-float {
@@ -190,8 +141,8 @@
       left: 24px;
       background: linear-gradient(135deg, #25D366 0%, #1EBE4B 100%);
       color: white;
-      padding: 0.8rem 1.2rem;
-      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -236,224 +187,7 @@
     .newsletter-form button:hover { background: #017a6f; }
     .whatsapp-group-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #25D366; color: #fff; padding: 0.7rem 1.8rem; border-radius: 40px; text-decoration: none; font-weight: 600; transition: 0.2s; margin-top: 0.8rem; }
     .whatsapp-group-btn:hover { background: #1da85c; color: #fff; transform: scale(1.02); }
-
-
-    /* Back to Top */
-    .back-to-top {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: purple;
-      color: white;
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s;
-      z-index: 1000;
-    }
-    
-    .back-to-top.show {
-      opacity: 1;
-      visibility: visible;
-    }
-    
-    .back-to-top:hover {
-      background: darkblue;
-    }
-    
-    /* Resources Section */
-    .resource-link {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 15px;
-      background: #f8fafc;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #0f172a;
-      transition: 0.3s;
-    }
-    
-    .resource-link:hover {
-      background: #f1f5f9;
-      transform: translateX(5px);
-    }
-    
-    /* Gallery */
-    .gallery-img {
-      flex: 1 1 200px;
-      min-width: 200px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
-    }
-    
-    .gallery-img:hover {
-      transform: scale(1.02);
-    }
-    
-    .gallery-img img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-    }
-    
-    /* Footer */
-    .site-footer {
-    
-      color: #94a3b8;
-      padding: 3rem 0 1.5rem;
-      margin-top: 3rem;
-    }
-    
-    .footer-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 2rem;
-      margin-bottom: 2rem;
-    }
-    
-    .footer-info h4 {
-      color: white;
-      margin-bottom: 1rem;
-    }
-    
-    .footer-info a {
-      color: #94a3b8;
-      text-decoration: none;
-    }
-    
-    .footer-info a:hover {
-      color: #38bdf8;
-    }
-    
-    .footer-social {
-      display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    
-    .footer-social a {
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    
-    .footer-bottom {
-      text-align: center;
-      padding-top: 1.5rem;
-      border-top: 1px solid #1e293b;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    
-    .footer-bottom a {
-      color: #94a3b8;
-      text-decoration: none;
-    }
-    
-    @media (max-width: 768px) {
-      .footer-main {
-        flex-direction: column;
-        text-align: center;
-      }
-      .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-      }
-      .leader-simple-list {
-        grid-template-columns: 1fr;
-      }
-      .testimony-box {
-        flex: 0 0 280px;
-      }
-    }
-    
-    /* Table Styles */
-    .program-table th {
-      background: #f1f5f9;
-      font-weight: 600;
-    }
-    
-    .table-responsive {
-      overflow-x: auto;
-    }
-
-    
-    /* ----- GALLERY (lightbox) ----- */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
-    .gallery-item { border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); transition: 0.3s; cursor: pointer; }
-    .gallery-item:hover { transform: scale(1.02); box-shadow: 0 8px 24px rgba(2,166,152,0.15); }
-    .gallery-item img { width: 100%; height: 200px; object-fit: cover; display: block; }
-
-
-    
-/* BUTTONS */
-.hero-buttons{
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
-    animation:fadeUp 1.4s ease;
-}
-
-.btn{
-  margin:2rem;
-    padding:14px 45px;
-    border-radius:12px;
-    text-decoration:none;
-    font-weight:600;
-    transition:.3s;
-}
-
-.btn-primary{
-    background:linear-gradient(135deg, purple,purple);
-    color:white;
-    outline:1px solid white;
-}
-
-.btn-primary:hover{
-    transform:translateY(-3px);
-    box-shadow:0 10px 25px rgb(163, 77, 202);
-}
-
-.btn-outline{
-    border:1px solid purple;
-    color:white;
-}
-
-.btn-outline:hover{
-    background:white;
-    color:purple;
-    outline:1px solid purple;
-}
-
-/* ================= FLOATING CARD ================= */
-.info-card{
-    position:absolute;
-    bottom:25px;
-    right:25px;
-
-    background:rgba(221, 11, 232, 0.1);
-    backdrop-filter:blur(15px);
-    padding:15px 20px;
-    border-radius:18px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    animation:float 3s ease-in-out infinite;
-}
-
+  
 /* ================= SCROLL ================= */
 .scroll{
     position:absolute;
@@ -541,7 +275,7 @@
       justify-content: center;
       min-width: 118px;
       height: 38px;
-      background: #017a6f;
+      background:  #006b75;
       color: #fff;
       border: 1px solid #f0f0f0;
       font-size: 14px;
@@ -581,7 +315,7 @@
       min-height: 310px;
       display: grid;
       grid-template-columns: 50% 50%;
-      background: #082d62;
+      background: #006b75;
     }
     .reference-feature-image {
       background: url('../images/first-fruits/first3.jpeg') center/cover no-repeat;
@@ -638,7 +372,7 @@
       padding: 0;
       border: 0;
       background: none;
-      color: #017a6f;
+      color: #006b75;
       font: inherit;
       font-size: 1rem;
       font-weight: 800;
@@ -752,7 +486,7 @@
         }
 
         .welcome-text a {
-            color: #017a6f;
+            color: #006b75;
             font-weight: 700;
             font-size: 0.95rem;
         }
@@ -782,7 +516,7 @@
         }
 
         .quick-link-item {
-            background-color: teal;
+            background-color: #006b75;
             color: #fff;
             min-height: 48px;
             padding: 11px 14px;
@@ -893,7 +627,7 @@
         }
         
         .events-text a {
-            color: #017a6f;
+            color:#006b75;
             font-weight: 700;
             font-size: 15px;
         }
@@ -1058,7 +792,7 @@
       display: grid;
       grid-template-columns: 1.4fr .6fr;
       overflow: hidden;
-      background: #082d62;
+      background: #006b75;
       box-shadow: 0 14px 36px rgba(8,45,98,.16);
     }
 
@@ -1234,7 +968,7 @@
     .newsletter-line button {
       width: 110px;
       border: 0;
-      background: #017a6f;
+      background: #006b75;
       color: #fff;
       font-size: 14px;
       font-weight: 800;
@@ -1398,7 +1132,7 @@
         }
 
         .card-meta i {
-            color: #008C99;
+            color: #006b75;
             width: 15px;
         }
 
@@ -1523,7 +1257,7 @@
        Preserves the First Fruits page content and all existing links.
        ============================================================ */
     :root {
-      --knl-red: #a51d41;
+      --knl-red: #1d71a5;
       --knl-navy: var(--teal-darker);
       --knl-cream: var(--off-white);
     }
@@ -1605,7 +1339,7 @@
 
     .reference-btn {
       min-width: 232px;
-      height: 68px;
+      height: 45px;
       border: 0;
       border-radius: 0;
       background: var(--teal);
@@ -1836,56 +1570,7 @@
       border-radius: 0;
     }
 
-    .site-footer {
-      margin-top: 0;
-      padding: 2.5rem 0 0;
-      background: var(--text-dark);
-      color: rgba(255,255,255,.75);
-    }
-
-    .site-footer .footer-main {
-      align-items: flex-start;
-      margin-bottom: 0;
-      padding-bottom: 2rem;
-    }
-
-    .site-footer .footer-info h4 {
-      font-family: var(--font-body);
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: .5rem;
-    }
-
-    .site-footer .footer-info p {
-      font-size: .95rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,.65);
-      margin: 0;
-    }
-
-    .site-footer .footer-info a {
-      color: rgba(255,255,255,.65);
-      font-size: .95rem;
-    }
-
-    .site-footer .footer-bottom {
-      display: block;
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding: 1rem 0;
-      text-align: center;
-      font-size: 1rem;
-      color: rgba(255,255,255,.4);
-    }
-
-    .site-footer .footer-bottom a {
-      display: inline;
-      color: rgba(255,255,255,.4);
-    }
-
-    .back-to-top {
-      background: var(--knl-red);
-    }
+    
 
     @media (max-width: 768px) {
       .reference-hero {
@@ -2972,7 +2657,7 @@
   </div>
 </section>
 
-  <section class="section worldwide-section">
+  <section class="section worldwide-section" style="background:#006b75;">
     <div class="container">
       <h2 class="section-title">SUPPORT FIRST FRUIT MINISTRY</h2>
       <p>
@@ -2989,17 +2674,7 @@
     </div>
   </section>
 
-    <div class="sidebar-card-wrap" style="margin: 2rem 4rem;">
-     <section class="sidebar-card" aria-labelledby="follow-us-title">
-       <h3 id="follow-us-title">Follow Us</h3>
-        <div class="social-grid">
-          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
-          <a href="https://twitter.com/" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> Twitter</a>
-          <a href="mailto:info@kisiiuniversitysdachurch.org"><i class="fas fa-envelope"></i> Email</a>
-          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
-        </div>
-        </section>
-      </div>
+    
             
 </main>
 

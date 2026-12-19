@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Potluck & Fellowship at Kisii University SDA Church — our tradition of sharing meals and building community.">
+  <title>Potluck &amp; Fellowship — Kisii University SDA Church</title>
+  <link rel="stylesheet" href="../css/styles.css">
+ <link rel="icon" href="../images/kisiilogo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+  <style>
+    .potluck-layout {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .potluck-content {
+      min-width: 0;
+    }
+
+    .potluck-image {
+      height: auto;
+      min-height: 0;
+      align-self: start;
+    }
+
+    .potluck-side {
+      min-width: 0;
+    }
+
+    .potluck-side .blog-sidebar {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .potluck-image img {
+      width: 100%;
+      height: 500px;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 900px) {
+      .potluck-layout {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+
+      .potluck-side {
+        width: 100%;
+      }
+
+      .potluck-image {
+        height: auto !important;
+        min-height: 0;
+        width: 100%;
+      }
+
+      .potluck-image img {
+        width: 100%;
+        height: 500px;
+        max-height: none;
+        object-fit: cover;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .potluck-layout {
+        gap: 1rem !important;
+      }
+
+      .schedule-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+
+    .blog-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sidebar-card {
+      background: #fff;
+      border: 1px solid #e8ecee;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+      padding: 18px;
+    }
+    .sidebar-card h3 {
+      font-family: var(--font-heading);
+      color: #252b2f;
+      font-size: 12px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef1f2;
+      font-size:1.5rem;
+    }
+    .sidebar-search {
+      display: flex;
+      border: 1px solid #dfe4e7;
+      height: 38px;
+    }
+    .sidebar-search input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 0 11px;
+      color: #555;
+      font-size: 16px;
+    }
+    .sidebar-search button {
+      width: 38px;
+      border: 0;
+      background: #fff;
+      color: #7b878e;
+      cursor: pointer;
+    }
+    .sidebar-tabs {
+      display: flex;
+      gap: 16px;
+      margin: -4px 0 12px;
+      font-size: 12px;
+      color: #9aa3a8;
+    }
+    .sidebar-tabs button {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: inherit;
+      padding: 0 0 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .sidebar-tabs button.active {
+      color: #0879ad;
+      border-bottom-color: #0879ad;
+    }
+    .recent-list,
+    .category-list,
+    .latest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .recent-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 9px;
+      align-items: start;
+      text-decoration: none;
+      color: #333;
+    }
+    .recent-item img {
+      width: 64px;
+      height: 50px;
+      object-fit: cover;
+    }
+    .recent-item span {
+      display: block;
+      font-size: 14px;
+      color: #9aa3a8;
+      margin-bottom: 3px;
+    }
+    .recent-item strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .social-grid a {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .social-grid a:nth-child(1) { background: #3b5998; }
+    .social-grid a:nth-child(2) { background: #55acee; }
+    .social-grid a:nth-child(3) { background: #dd4b39; }
+    .social-grid a:nth-child(4) { background: #1769ff; }
+    .category-list button {
+      border: 0;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f2f3;
+      color: #555;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .category-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f2f3;
+      color: #555;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .category-list button span {
+      color: #0879ad;
+      font-size: 15px;
+    }
+    .category-list a span {
+      color: #0879ad;
+      font-size: 15px;
+    }
+    .latest-list a {
+      color: #555;
+      text-decoration: none;
+      font-size: 15px;
+      line-height: 1.3;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f0f2f3;
+    }
+    .sidebar-subscribe {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sidebar-subscribe input {
+      height: 36px;
+      border: 1px solid #dfe4e7;
+      padding: 0 10px;
+      outline: 0;
+      font-size: 15px;
+    }
+    .sidebar-subscribe button {
+      height: 36px;
+      border: 0;
+      background: #0879ad;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation bar -->
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item">
+          <a href="index.html">About Us <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="giving.html">Giving</a>
+            <a href="history.html">History</a>
+            <a href="in-the-news.html">In the News</a>
+            <a href="our-pastor.html">Our Pastor</a>
+            <a href="sabbath-services.html">Sabbath Services</a>
+            <a href="what-sda-believe.html">What SDAs Believe</a>
+            <a href="worship-with-us.html">Worship With Us</a>
+            <a href="potluck.html">Potluck &amp; Fellowship</a>
+            <a href="special-events.html">Special Events</a>
+            <a href="schools.html">Schools &amp; Education</a>
+            <a href="nearby-churches.html">Nearby SDA Churches</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.html">Calendar</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            
+             <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+            
+            <a href="../ministries/health.html">Health Ministry</a>
+           
+           
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../giving.html">Online Giving</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">Contact Us</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Inline Search -->
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== SLIDE-IN MENU ===== -->
+  <div class="menu-overlay" aria-hidden="true"></div>
+  <nav class="slide-menu" role="navigation" aria-label="Mobile Navigation">
+    <div class="menu-header">
+      <button class="menu-close-btn" aria-label="Close Menu">&times;</button>
+    </div>
+    <div class="menu-search">
+      <form action="../search.html" method="get">
+        <input type="text" name="s" placeholder="Search..." aria-label="Search">
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+    </div>
+    <div class="menu-giving">
+      <a href="../giving.html" class="giving-pill">❤️ Giving</a>
+    </div>
+    <div class="menu-nav">
+      <div class="menu-nav-item">
+        <div class="menu-nav-link">
+          <a href="index.html" style="color:inherit;text-decoration:none;flex:1;">About Us</a>
+          <button class="menu-chevron" aria-label="Expand About Us submenu">▼</button>
+        </div>
+        <div class="menu-submenu">
+          <a href="giving.html">Giving</a>
+          <a href="history.html">History</a>
+          <a href="in-the-news.html">In the News</a>
+          <a href="our-pastor.html">Our Pastor</a>
+          <a href="sabbath-services.html">Sabbath Services</a>
+          <a href="what-sda-believe.html">What SDAs Believe</a>
+          <a href="worship-with-us.html">Worship With Us</a>
+          <a href="potluck.html">Potluck &amp; Fellowship</a>
+          <a href="special-events.html">Special Events</a>
+          <a href="schools.html">Schools &amp; Education</a>
+          <a href="nearby-churches.html">Nearby SDA Churches</a>
+        </div>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../events.html" class="menu-nav-link">Calendar</a>
+      </div>
+      <div class="menu-nav-item">
+        <div class="menu-nav-link">
+          <a href="../ministries/index.html" style="color:inherit;text-decoration:none;flex:1;">Ministries</a>
+          <button class="menu-chevron" aria-label="Expand Ministries submenu">▼</button>
+        </div>
+        <div class="menu-submenu">
+          <a href="../ministries/community-outreach.html">Community Outreach</a>
+          <a href="../ministries/health.html">Health Ministry</a>
+          <a href="../ministries/youth-and-children.html"> Children Ministry</a>
+          <a href="../ministries/new-zion.html">New Zion</a>
+          <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+          <a href="../ministries/first-fruits.html">First Fruits</a>
+          
+        </div>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../giving.html" class="menu-nav-link">Online Giving</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../contact.html" class="menu-nav-link">Contact Us</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../announcements.html" class="menu-nav-link">Announcements</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../livestream.html" class="menu-nav-link">Livestream</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../bulletin.html" class="menu-nav-link">Bulletin</a>
+      </div>
+      <div class="menu-nav-item">
+        <a href="../food.html" class="menu-nav-link">Food Assistance</a>
+      </div>
+    </div>
+    <div class="menu-footer">
+      <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+ <!-- ===== HERO ===== -->
+   <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">Spiritual Strength</h1></div>
+      <div class="breadcrumbs"><a href="#" style="color:#fff;">Home</a><span>/</span><span style="color:#fff;">Articles</span></div>
+    </section>
+
+  <!-- ===== PAGE CONTENT ===== -->
+ 
+  <section class="page-content">
+    <div class="page-layout full-width" style="display:block;">
+      <main class="page-main" role="main" style="width:100%; max-width:none;">
+        <div class="potluck-layout" style="display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,0.75fr);gap:2rem;align-items:start;">
+          <article class="potluck-content">
+            <h1>The Key to Building Spiritual Strength</h1>
+           <p>Imagine what it would be like if you could get up in the morning, take a look in the mirror, and see not what’s on the outside, but the condition of your spiritual self. This mirror would allow you to see everything that is present inside: your strengths, your struggles, and your spiritual fitness.
+
+I think many of us would probably walk away from that mirror saying, “Yikes! I need to work out more. My spiritual muscles are turning to mush! Now, for my physical muscles, I know the remedy for me is simple: “Get to the gym, dough boy.” But how do you build up your spiritual “faith muscles” so you can be the person God wants you to be?</p>
+<p>Well, there’s actually a lot in common between how you develop your physical muscles and how you develop your spiritual muscles. When you go to the gym, you use equipment that provides resistance to your movements. Whether it’s weights, a treadmill, or a stair climber, these workouts are designed to make you struggle.
+In the same way, God uses “resistance” to build our spiritual muscles. As we face struggles and hardships in life, we are forced to dig deeper, seek harder, and trust God like never before.
+
+God uses “resistance” to build our spiritual muscles. As we face struggles and hardships in life, we are forced to dig deeper, seek harder, and trust God like never before.  </p>
+
+<p>That’s exactly what happened to Martha in John chapter 11. Her brother Lazarus had passed away, and she told Jesus in verse 21, “Lord, if You had been here, my brother would not have died.”
+
+Can you hear her sorrow in those words? What pain … what struggle. And in that moment, Martha was given a chance to build her spiritual strength. The story continues in verses 23-27, Jesus said to her, “Your brother will rise again.” Martha said to Him, “I know that he will rise again in the resurrection on the last day.” Jesus said to her, “I am the resurrection and the life; he who believes in Me will live even if he dies, and everyone who lives and believes in Me will never die. Do you believe this?” She said to Him, “Yes, Lord; I have believed that You are the Christ, the Son of God, even He who comes into the world.” </p>
+
+<p>Martha already believed Jesus was the Messiah. But she was about to dig even deeper and achieve a new level of faith. When Jesus told her to remove the stone covering Lazarus’ grave, she admitted her doubts saying in verse 39, “Lord, by this time there will be a stench, for he has been dead four days.” Yet even in her doubts, she tapped into her faith and had the stone removed. </p>
+
+<p>As you know, Jesus raised Lazarus from the dead and brought resolution to Martha’s struggle. But throughout the whole ordeal, Jesus never let Martha off the hook. He could’ve spoken a word and healed Lazarus before death, but He didn’t. He could have removed the stone with a word, but He didn’t. He told Martha to see to that. He wanted to give her faith a workout! </p>
+
+<p>In the midst of your struggles, remember that God is giving your faith a workout. When it feels like God doesn’t make sense, cling to what He says to be true in His Word. Trust God in your struggles, step out in faith, and you’ll build spiritual strength you never knew you had.</p>
+          </article>
+
+          <aside class="potluck-side" aria-label="Article sidebar">
+            <div class="potluck-image" style="width:100%;margin:0;border:none;border-radius:0;overflow:hidden;outline:none;">
+              <img src="https://i.pinimg.com/736x/cf/db/49/cfdb4980fffaaf9f6e1320848c513268.jpg" alt="Fellowship Potluck" style="display:block;width:100%;height:500px;object-fit:cover;object-position:center;border:none;border-radius:0;outline:none;">
+            </div>
+
+            <div class="blog-sidebar">
+              <section class="sidebar-card">
+                <h3>Search</h3>
+                <div class="sidebar-search">
+                  <input type="search" id="sidebarSearchInput" placeholder="search stories..." aria-label="Search stories">
+                  <button type="button" id="sideSearchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+                </div>
+              </section>
+              <section class="sidebar-card">
+                <h3>Recent Stories</h3>
+                <div class="recent-list" id="recentStories"></div>
+              </section>
+              <section class="sidebar-card">
+                <h3>Follow Us</h3>
+                <div class="social-grid">
+                  <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Facebook</a>
+                  <a href="https://twitter.com/" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> Twitter</a>
+                  <a href="mailto:info@kisiiuniversitysdachurch.org"><i class="fas fa-envelope"></i> Email</a>
+                  <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+                </div>
+              </section>
+              <section class="sidebar-card">
+                <h3>Categories</h3>
+                <div class="category-list" id="sidebarCategories">
+                  <a href="index.html#articlesGrid">Mental Health <span>5</span></a>
+                  <a href="index.html#articlesGrid">Academics &amp; Purpose <span>5</span></a>
+                  <a href="index.html#articlesGrid">Faith &amp; Doctrine <span>3</span></a>
+                  <a href="index.html#articlesGrid">Relationships <span>3</span></a>
+                  <a href="index.html#articlesGrid">Community <span>2</span></a>
+                  <a href="index.html#articlesGrid">Testimonies <span>4</span></a>
+                  <a href="index.html#articlesGrid">Lighthearted <span>1</span></a>
+                </div>
+              </section>
+              <section class="sidebar-card">
+                <h3>Latest</h3>
+                <div class="latest-list" id="latestStories">
+                  <a href="how-to-deal-with-axiety.html">When Anxiety Whispers: Finding Peace in God's Presence</a>
+                  <a href="lonely-in-campus.html">Lonely on Campus? You're Not Alone</a>
+                  <a href="burn-out.html">Academic Burnout: When Your Best Isn't Enough</a>
+                  <a href="dating.html">Dating with Purpose: Navigating Relationships God's Way</a>
+                </div>
+              </section>
+              <section class="sidebar-card">
+                <h3>Subscribe</h3>
+                <form class="sidebar-subscribe" id="sidebarSubscribe">
+                  <input type="email" placeholder="Enter your email" required aria-label="Email address">
+                  <button type="submit">Subscribe for updates</button>
+                </form>
+              </section>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>Kisii University Seventh-day Adventist Church</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254794487419">+254 794 487 419</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div class="cookie-banner" role="alert">
+    <div class="cookie-inner">
+      <p>This site uses cookies to provide you with the best web experience.</p>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

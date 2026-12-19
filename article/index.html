@@ -514,6 +514,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 24px;
       padding-top: 1rem;
       border-top: 1px solid var(--border-light);
     }
@@ -827,7 +828,7 @@
       font-size:1.1rem;
     }
     .articles-grid {
-      max-width: 1100px;
+      max-width: 1200px;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
     }
@@ -1057,7 +1058,32 @@
       line-height: 1.55;
       color: #777;
     }
-    .article-footer,
+    .article-footer {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border: 0;
+      padding-top: 12px;
+    }
+    .article-footer .read-link {
+      width: 120px;
+      height: 35px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      background: #008c99;
+      color: #fff;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .article-footer .read-link:hover {
+      background: #006b75;
+      color: #fff;
+    }
     .articles-end {
       display: none !important;
     }
@@ -1119,46 +1145,14 @@
     .load-more-btn,
     .articles-end { display: none !important; }
 
-    .site-footer {
-      background: #1b2b39;
-      color: rgba(255,255,255,0.75);
-      padding-top: 24px;
-    }
-    .site-footer .container {
-      max-width: 1400px;
-      padding: 0 18px;
-    }
-    .footer-main {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      align-items: start;
-      gap: 18px;
-      padding-bottom: 18px;
-    }
-    .footer-info h4 {
-      font-size: 12px;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .footer-info p,
-    .footer-info a,
-    .footer-social a {
-      font-size: 10px;
-      line-height: 1.4;
-    }
-    .footer-social {
-      margin-top: 4px;
-    }
-    .footer-sda-logo img {
-      height: 36px;
-    }
-    .footer-bottom {
-      font-size: 9px;
-      padding: 8px 0;
-    }
-
+    
+   
+    
     @media (max-width: 600px) {
       .blog-layout {
+        grid-template-columns: 1fr;
+      }
+      .articles-grid{
         grid-template-columns: 1fr;
       }
       .blog-sidebar {
@@ -1168,7 +1162,7 @@
       }
       .articles-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 360px;
+        max-width: 100%;
       }
       .site-header.header-solid {
         height: 72px;
@@ -1186,6 +1180,12 @@
         min-height: 210px;
         height: 210px;
         padding-top: 72px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1281,7 +1281,7 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <h1>KSUSDA BLOGS</h1>
-    <div class="hero-breadcrumb"><span>Home</span><b>&nbsp;&nbsp;›&nbsp;&nbsp;</b><span></span></div>
+    
     <p>Honest conversations about anxiety, loneliness, purpose, purity, and finding God in the everyday. Explore articles written for real life.</p>
     <div class="hero-search">
       <div class="search-box">
@@ -1867,8 +1867,8 @@
           <h3>${article.title}</h3>
           <p>${article.excerpt}</p>
           <div class="article-footer">
-            <a href="${article.link}" class="read-link">
-              Read Article <i class="fas fa-arrow-right"></i>
+            <a href="${article.link}" class="read-link" target="_blank" rel="noopener">
+              Read More <i class="fas fa-arrow-right"></i>
             </a>
             <span class="read-time"><i class="far fa-user"></i> ${article.author}</span>
           </div>
