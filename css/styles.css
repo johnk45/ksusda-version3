@@ -566,7 +566,7 @@ section.department-hero {
   max-width: 550px;
   margin: 1rem 0 0;
   color: rgba(255, 255, 255, 0.86);
-  font-size: clamp(0.95rem, 1.7vw, 1.15rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.15rem);
   text-align: left;
 }
 .department-hero .hero-brandmark { display: none; }
@@ -667,7 +667,7 @@ body.department-page h6 {
 body.department-page p {
   color: var(--department-muted);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.2rem;
   line-height: 1.75;
 }
 body.department-page .volunteer-intro {
@@ -798,7 +798,7 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
   background: var(--teal);
   color: var(--white);
   padding: 1.5rem 0.85rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -881,7 +881,7 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
 }
 .section-subtitle {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   max-width: 700px;
   margin-bottom: 1.5rem;
 }
@@ -921,7 +921,7 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
 
 /* Content block */
 .content-block { max-width: 800px; }
-.content-block p { font-size: 1rem; line-height: 1.75; color: var(--text-body); }
+.content-block p { font-size: 1.1rem; line-height: 1.75; color: var(--text-body); }
 .content-block strong { color: var(--text-dark); }
 
 /* Link box */
@@ -930,7 +930,7 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
   background: var(--teal);
   color: var(--white);
   padding: 0.65rem 1.8rem;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-decoration: none;
   margin: 0.75rem 0;
@@ -949,7 +949,7 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
   font-family: var(--font-heading);
   color: var(--text-dark);
   margin-bottom: 0.75rem;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight:800;
 }
 .mission-block ul { list-style: none; margin: 0; }
@@ -966,22 +966,22 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
 .worldwide-section { background: var(--off-white); text-align: center; }
 .worldwide-section .section-title {
   text-transform: uppercase;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   letter-spacing: 2px;
   font-family: var(--font-body);
   font-weight: 700;
 }
 .worldwide-section p {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto 1.25rem;
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: var(--text-body);
 }
 .learn-more-link {
   display: inline-block;
   color: var(--teal);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
