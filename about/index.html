@@ -165,6 +165,17 @@
     .value h3 { margin: 0 0 3px; font-size: 1rem; }
     .value p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
 
+    /* History heading */
+    .history-title h2{
+margin:0 0 15px;
+font-size:29px;
+    }
+    .history-rule{
+      width:265px;
+      max-width:100%;
+      height:4px;
+      background: var(--ueab-green);
+    }
     .ksusda-image-mask {
       width: 100%;
       max-width: 600px;
@@ -224,35 +235,30 @@
       content: "";
       background: linear-gradient(180deg, rgba(12, 31, 45, .08), rgba(12, 31, 45, .88));
     }
-    .highlight-card h3 {
-      margin: 0 0 8px;
-      color: #fff;
-      font-size: 1.55rem;
+    .conference-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      gap: 44px;
+      align-items: center;
+      margin: 40px 0 60px;
+      border-top:1px solid #ccc;
+      padding:0 100px;
     }
-    .highlight-card p {
+    .conference-section h2,
+    .past-section h2 {
+      margin-bottom: 18px;
+      color: #202020;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+    }
+    .conference-section p {
       margin: 0 0 16px;
-      color: rgba(255,255,255,.86);
-      font-size: .92rem;
-      line-height: 1.6;
+      font-size: 1.02rem;
+      line-height: 1.85;
     }
-    .highlight-card a {
-      color: #fff;
-      font-size: .82rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .highlight-card a:hover {
-      text-decoration: underline;
-    }
-    .highlight-tour {
-      background-image: url("../images/ksuda.jpeg");
-    }
-    .highlight-worship {
-      background-image: url("../images/church/church%20choir.jpeg");
-    }
-    .highlight-service {
-      background-image: url("../images/first-fruits/mission.jpeg");
+    .conference-section img {
+      width: 100%;
+      min-height: 350px;
+      object-fit: cover;
     }
 
     
@@ -559,6 +565,11 @@
       <!-- ===== WELCOME TEXT ===== -->
   <section class="section">
     <div class="container story-layout">
+      <div class="history-title">
+        <h2>Our History</h2>        
+      </div>
+      <div class="history-rule" aria-hidden="true"></div>
+     
       <div class="content-block">
         <p>
       The Kisii University Seventh-day Adventist Church has a rich history rooted in faith, education, and community service. From its humble beginnings as a small group of Adventist students and staff worshipping together on campus, the church has grown into one of the most vibrant congregations in the Kisii region
@@ -567,7 +578,7 @@
 The story of the Kisii University SDA Church begins with the founding of the university itself. As Kisii University established its presence in the Gusii highlands, a small group of Adventist believers — students, faculty, and staff — began gathering for Sabbath worship on campus. Meeting under trees and in borrowed classrooms, they shared a vision: to build a faith community where academic pursuits and spiritual growth went hand in hand.
         </p>
         <details class="about-read-more">
-          <summary><span style="font-weight:700;font-size: 1.2rem;color:teal;"><a href="history.html" style="color:teal;text-decoration:underline;">Read more</a></span></summary>
+          <summary><span style="font-weight:700;font-size: 1.2rem;color:teal;"><a href="history.html" style="color:#000c0b;text-decoration:underline;">Read more</a></span></summary>
         </details>
       </div>
       <div class="ksusda-image-mask" role="img" aria-label="KSUSDA church image masked with the KSUSDA name"></div>
@@ -578,27 +589,15 @@ The story of the Kisii University SDA Church begins with the founding of the uni
       
       
       
-  <section class="about-highlights" aria-label="Explore KSUSDA">
-    <div class="container highlight-grid">
-      <article class="highlight-card highlight-tour">
-        <h3>Campus Fellowship</h3>
-        <p>Discover a welcoming faith community at the heart of Kisii University.</p>
-        <a href="worship-with-us.html">Worship with Us <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="highlight-card highlight-worship">
-        <h3>Sabbath Worship</h3>
-        <p>Join us for prayer, Bible study, praise and fellowship every Sabbath.</p>
-        <a href="sabbath-services.html">View Services <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="highlight-card highlight-service">
-        <h3>Community Service</h3>
-        <p>Serve others and grow through outreach, ministry and shared purpose.</p>
-        <a href="../ministries/index.html">Explore Ministries <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </section>
+  
+      <section class="conference-section">
+        <div>
+          <h2>Conferences</h2>
+          <p>At Kisii University Seventh-day Adventist Church, we believe that God is the source of all truth. In the pursuit of knowledge, for holistic personal and societal development, our church, faculty and community are committed to ethical research, creativity and responsible scholarship that will glorify God and benefit humanity.</p>
+          <p>Each year, our ministries participate in major conferences and gatherings on relevant themes that bring together scholars, practitioners and students to share research findings and exchange ideas.</p>
+        </div>
+        <img src="https://i.pinimg.com/736x/5e/01/64/5e01642cc4155336f3da0b6a71ed501c.jpg" alt="Conference delegates gathered at a university event">
+      </section>
 
 
 

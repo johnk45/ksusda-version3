@@ -99,7 +99,7 @@
       line-height: 1.15;
     }
     section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
-    .container { max-width: 1140px; }
+    .container { max-width: 1400px; }
     .bg-light-gray { background: var(--vol-soft); }
     .bg-charcoal { background: var(--vol-navy) !important; color: #fff; }
     .text-charcoal { color: var(--vol-red) !important; }
@@ -170,42 +170,68 @@
       box-sizing: border-box;
     }
     .volunteer-stories .alt-block {
-      position: relative;
-      z-index: 0;
-      padding: 2.5rem 0;
-      border-color: var(--vol-line);
-      max-width: 100%;
-    }
-    .volunteer-stories .alt-block::before {
-      position: absolute;
-      z-index: -1;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 100vw;
-      content: "";
-      transform: translateX(-50%);
-    }
-    .volunteer-stories .alt-block:first-child {
-      position: relative;
-      margin: 0 auto 1.5rem;
-      padding: 3.5rem 2rem;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      margin: 0;
+      padding: 0;
       border: 0;
+      overflow: hidden;
       background: transparent;
-      color:#444444;
-      max-width:100%;
     }
-    .volunteer-stories .alt-block:nth-child(1)::before,
-    .volunteer-stories .alt-block:nth-child(3)::before,
-    .volunteer-opportunities .alt-block:nth-child(5)::before { background: #fff; }
-    .volunteer-stories .alt-block:nth-child(2)::before,
-    .volunteer-stories .alt-block:nth-child(4)::before { background: #f5f5f5; }
-    .volunteer-stories .alt-block:first-child h3,.volunteer-stories .alt-block:nth-child(2) h3,.volunteer-stories .alt-block:nth-child(3) h3,.volunteer-stories .alt-block:nth-child(4) h3{color:#000;text-transform:uppercase;font-weight:800;}
-    
-    .volunteer-stories .alt-block:first-child h3,
-    .volunteer-stories .alt-block:first-child p { color: #424242 !important; }
-    
-    .volunteer-stories .alt-block img { border-radius: 0; }
+    .volunteer-stories .alt-block::before { content: none; }
+    .volunteer-stories .container {
+      width: calc(100% - 20px);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .volunteer-stories .alt-block > div:first-child {
+      width: 47%;
+      max-width: 47%;
+      flex: 0 0 47%;
+      padding: 0;
+    }
+    .volunteer-stories .alt-block > div:last-child {
+      width: calc(53% - 50px);
+      max-width: calc(53% - 50px);
+      flex: 0 0 calc(53% - 50px);
+      margin-left: 50px;
+      padding: 0;
+    }
+    .volunteer-stories .alt-block:first-child { margin: 0; padding: 0; }
+    .volunteer-stories .alt-block img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 970 / 543;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform .35s ease;
+    }
+    .volunteer-stories .alt-block:hover img { transform: scale(1.025); }
+    .volunteer-stories .alt-block h3,
+    .volunteer-stories .alt-block:first-child h3 {
+      margin: 0 0 .5em;
+      color: #1f292b !important;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.375em;
+      font-weight: 400;
+      line-height: 1.3;
+      text-transform: none;
+    }
+    .volunteer-stories .alt-block p,
+    .volunteer-stories .alt-block:first-child p {
+      margin: 0 0 1em;
+      color: #5d696b !important;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .volunteer-stories .alt-block span { font-size: .85rem; }
     .volunteer-process { background: var(--vol-soft); }
     
    
@@ -287,7 +313,6 @@
     }
     }
 
-
 .testimonials { padding: 75px 0 80px; color: #121121; background: #f3f3f3; }
     .testimonials-head { margin-bottom: 26px; }
     .testimonials .section-label { background: rgba(255,73,41,.12); }
@@ -356,8 +381,35 @@
       .header-top { padding: 0.65rem 1rem; }
       .header-nav { padding: 0 1rem; }
       .volunteer-photo-grid img { height: 150px; }
-      .volunteer-stories .alt-block:first-child { padding: 2rem 1rem; }
+      .volunteer-stories .alt-block:first-child { padding: 0; }
+      .volunteer-stories .alt-block { flex-direction: column; }
+      .volunteer-stories .alt-block > div:first-child,
+      .volunteer-stories .alt-block > div:last-child {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        margin-left: 0;
+      }
+      .volunteer-stories .alt-block > div:last-child { padding: 20px; }
+      .volunteer-stories .alt-block img {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
       #register > .container > .row > div > img { min-height: 260px; max-height: 320px; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .volunteer-stories .alt-block > div:first-child {
+        width: 45%;
+        max-width: 45%;
+        flex-basis: 45%;
+      }
+      .volunteer-stories .alt-block > div:last-child {
+        width: calc(55% - 25px);
+        max-width: calc(55% - 25px);
+        flex-basis: calc(55% - 25px);
+        margin-left: 25px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -537,18 +589,18 @@
     <h2>OUR FOCUS</h2>
   <div class="container">
    
-    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/8a/c0/42/8ac042fef2ac37dc5f67d4280f71c0d2.jpg" alt="Grow"></div><div class="col-md-6"><h3>Natural Remedies</h3>
+    <div class="alt-block row g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/8a/c0/42/8ac042fef2ac37dc5f67d4280f71c0d2.jpg" alt="Grow"></div><div class="col-md-6"><h3>Natural Remedies</h3>
     <p>
 The Health Department at KSUSDA is dedicated to promoting natural remedies and holistic health practices that align with the principles of the Seventh-day Adventist Church. We believe in the power of nature to support the body's healing processes and encourage our members to explore natural approaches to wellness, including nutrition, exercise, and lifestyle choices. By integrating these practices into our daily lives, we aim to foster a community that values health, vitality, and spiritual well-being.
         </p>
     </i> <span style="color:teal;font-weight:600;">bible verse</span></p></div></div>
-    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/5a/dc/b3/5adcb37039a35ab19d3c934a901b92de.jpg" alt="Friendships"></div><div class="col-md-6"><h3>Caring For the Sick</h3><p class="text-medium-gray">The Health Department at KSUSDA is dedicated to providing compassionate care for those who are ill or in need of medical attention. We believe that caring for the sick is a fundamental aspect of Christian love and service. Our ministry includes visiting the hospitalized, offering emotional support to families, and advocating for the health and well-being of our community members.
+    <div class="alt-block row g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/5a/dc/b3/5adcb37039a35ab19d3c934a901b92de.jpg" alt="Friendships"></div><div class="col-md-6"><h3>Caring For the Sick</h3><p class="text-medium-gray">The Health Department at KSUSDA is dedicated to providing compassionate care for those who are ill or in need of medical attention. We believe that caring for the sick is a fundamental aspect of Christian love and service. Our ministry includes visiting the hospitalized, offering emotional support to families, and advocating for the health and well-being of our community members.
       <span style="font-style: italic;color:teal;">"For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth." — Romans 1:16 (KJV)</span>
 </p></div></div>
-    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/0b/67/0f/0b670f037554c87aadb7f3903a7c017a.jpg" alt="Community"></div><div class="col-md-6"><h3>Health Teachings</h3><p class="text-medium-gray">The Department Organizes health teachings and educational programs to raise awareness about the importance of maintaining a healthy lifestyle. We provide workshops, seminars, and informational sessions on topics such as nutrition, exercise, mental health, and disease prevention. By equipping our members with knowledge and practical skills, we empower them to make informed decisions that enhance their overall well-being and align with the principles of Christian living.
+    <div class="alt-block row g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/0b/67/0f/0b670f037554c87aadb7f3903a7c017a.jpg" alt="Community"></div><div class="col-md-6"><h3>Health Teachings</h3><p class="text-medium-gray">The Department Organizes health teachings and educational programs to raise awareness about the importance of maintaining a healthy lifestyle. We provide workshops, seminars, and informational sessions on topics such as nutrition, exercise, mental health, and disease prevention. By equipping our members with knowledge and practical skills, we empower them to make informed decisions that enhance their overall well-being and align with the principles of Christian living.
       <span style="font-style: italic; color:teal;">"Then said Jesus to those Jews which believed on him, If ye continue in my word, then are ye my disciples indeed." — John 8:31 (KJV)</span>
 </p></div></div>
-    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/dd/35/51/dd355126b24f13b9c351d87964c6ac1a.jpg" alt="Talents"></div><div class="col-md-6"><h3>Outreach Programs</h3><p class="text-medium-gray">The Health Department at KSUSDA is committed to organizing outreach programs that extend the reach of our health ministry beyond the campus. These programs aim to address the health needs of the broader community, providing education, resources, and support to those who may not have access to quality healthcare. Through partnerships with local organizations and community leaders, we work to create sustainable solutions that promote health and well-being for all.
+    <div class="alt-block row g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/dd/35/51/dd355126b24f13b9c351d87964c6ac1a.jpg" alt="Talents"></div><div class="col-md-6"><h3>Outreach Programs</h3><p class="text-medium-gray">The Health Department at KSUSDA is committed to organizing outreach programs that extend the reach of our health ministry beyond the campus. These programs aim to address the health needs of the broader community, providing education, resources, and support to those who may not have access to quality healthcare. Through partnerships with local organizations and community leaders, we work to create sustainable solutions that promote health and well-being for all.
       <span style="font-style: italic; color:teal;">"For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth." — Romans 1:16 (KJV)</span>
 </p></div></div>
     </div>
