@@ -1,0 +1,441 @@
+:root {
+  --events-navy: #163069;
+  --events-blue: #213f7a;
+  --events-gold: #ca9022;
+  --events-ink: #1a1f2f;
+  --events-muted: #54595f;
+  --events-border: #eaeaea;
+  --events-paper: #ffffff;
+  --events-soft: #fcfcfc;
+}
+
+.events-page {
+  min-height: 100vh;
+  background: var(--events-paper);
+  font-family: "Questrial", Arial, sans-serif;
+}
+
+.events-page body {
+  margin: 0;
+}
+
+.events-page h1,
+.events-page h2,
+.events-page h3 {
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.events-page main {
+  display: block;
+  background: var(--events-paper);
+}
+
+.events-page .site-header.header-solid {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(17, 31, 61, 0.1);
+}
+
+.events-page .header-logo a,
+.events-page .header-logo .logo-text {
+  color: var(--events-navy);
+}
+
+.events-page .sda-logo-img {
+  filter: none;
+  background: #fff;
+}
+
+.events-page .desktop-nav > .nav-item > a {
+  color: var(--events-navy);
+}
+
+.events-page .desktop-nav > .nav-item > a:hover {
+  color: var(--events-gold);
+}
+
+.events-page .giving-pill {
+  background: var(--events-gold);
+  color: #fff;
+}
+
+.events-page .giving-pill:hover {
+  background: #a87315;
+}
+
+.events-page .header-nav {
+  min-height: 50px;
+}
+
+.events-mobile-menu {
+  display: none;
+  position: relative;
+  margin-left: auto;
+  color: var(--events-navy);
+}
+
+.events-mobile-menu summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.events-mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.events-mobile-menu nav {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 220px;
+  display: grid;
+  padding: 8px 0;
+  background: var(--events-navy);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.events-mobile-menu nav a {
+  padding: 11px 16px;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.events-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  margin-top: 110px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.24)),
+    url("../images/church%20audotorium.jpg") center 58% / cover no-repeat;
+  color: #fff;
+}
+
+.events-hero-inner {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 0 24px 42px;
+}
+
+.events-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.9rem;
+}
+
+.events-breadcrumb a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.events-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.3rem, 5vw, 2.8rem);
+  line-height: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.24);
+}
+
+.events-section {
+  padding: 58px 24px;
+  background: var(--events-soft);
+}
+
+.events-container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.events-heading {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.events-heading h2 {
+  margin: 0 0 12px;
+  color: var(--events-ink);
+  font-size: clamp(1.7rem, 3vw, 1.9rem);
+}
+
+.heading-line {
+  width: 64px;
+  height: 3px;
+  margin: 0 auto;
+  background: var(--events-blue);
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.news-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--events-border);
+}
+
+.news-card-image {
+  display: block;
+  overflow: hidden;
+  background: var(--events-soft);
+}
+
+.news-card-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.news-card-body {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px 34px;
+}
+
+.news-card time,
+.event-details time {
+  color: var(--events-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.news-card h3 {
+  margin: 10px 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.news-card h3 a,
+.event-details h3 a {
+  color: var(--events-ink);
+  text-decoration: none;
+}
+
+.news-card h3 a:hover,
+.event-details h3 a:hover {
+  color: var(--events-gold);
+}
+
+.news-card p {
+  margin: 0 0 18px;
+  color: var(--events-muted);
+  line-height: 1.7;
+}
+
+.read-more {
+  margin-top: auto;
+  color: var(--events-blue);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.read-more::after {
+  content: " \203A";
+  font-size: 1.1rem;
+}
+
+.upcoming-section {
+  padding-top: 0;
+  background: var(--events-soft);
+}
+
+.upcoming-section .events-heading {
+  margin: 0 0 30px;
+  padding: 26px 20px;
+  background: #c6962d;
+}
+
+.upcoming-section .events-heading h2 {
+  color: #fff;
+}
+
+.upcoming-section .heading-line {
+  background: #fff;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.event-card {
+  min-height: 180px;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--events-border);
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--events-navy);
+  color: #fff;
+  text-align: center;
+}
+
+.event-day {
+  font-family: var(--font-heading);
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.event-month {
+  margin-top: 7px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-details {
+  align-self: center;
+  padding: 24px;
+}
+
+.event-details h3 {
+  margin: 8px 0 6px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.event-details p {
+  margin: 0;
+  color: var(--events-muted);
+  line-height: 1.65;
+}
+
+.events-page .footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+}
+
+.events-page .site-footer {
+  background: #1a1a1a;
+}
+
+.events-page .site-footer a {
+  color: var(--events-gold);
+}
+
+.events-page .footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .events-page .desktop-nav {
+    display: none;
+  }
+
+  .events-mobile-menu {
+    display: block;
+  }
+
+  .news-card {
+    grid-template-columns: minmax(240px, 40%) minmax(0, 1fr);
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .events-page .header-right-top {
+    display: none;
+  }
+
+  .events-page .header-top {
+    padding-right: 8px;
+  }
+
+  .events-page .header-logo .logo-text {
+    max-width: 210px;
+    font-size: 0.78rem;
+  }
+
+  .events-hero {
+    min-height: 260px;
+    margin-top: 110px;
+  }
+
+  .events-hero-inner {
+    padding: 0 18px 30px;
+  }
+
+  .events-section {
+    padding: 52px 18px;
+  }
+
+  .news-card {
+    grid-template-columns: minmax(125px, 36%) minmax(0, 1fr);
+  }
+
+  .news-card-image img {
+    min-height: 220px;
+  }
+
+  .news-card-body {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .news-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .news-card p {
+    font-size: 0.9rem;
+  }
+
+  .event-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+
+  .event-day {
+    font-size: 3rem;
+  }
+
+  .event-details {
+    padding: 18px;
+  }
+
+  .events-page .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

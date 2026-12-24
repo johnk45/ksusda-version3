@@ -1,0 +1,1625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover the Stewardship Department of Kisii University SDA Church. Learn about our programmes, resources, events and opportunities to serve.">
+
+    <title>Stewardship Department | Kisii University SDA Church</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           1. GLOBAL DESIGN SYSTEM
+        ========================================== */
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --charcoal: #333333;
+            --light-gray: #F7F7F7;
+            --border: #E0E0E0;
+
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'Inter', sans-serif;
+
+            --container: 1140px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: var(--body-font);
+            line-height: 1.7;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(var(--container), 90%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 40px;
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.2;
+        }
+
+        h1,
+        h2 {
+            font-family: var(--heading-font);
+        }
+
+        h2 {
+            font-size: clamp(32px, 4vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .section-heading p {
+            color: var(--charcoal);
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 25px;
+            border: 1px solid var(--black);
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+
+        /* ==========================================
+           2. TOP NAVIGATION & BREADCRUMB
+        ========================================== */
+
+        .topbar {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-content {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .church-name {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: var(--charcoal);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .current {
+            font-weight: 700;
+            color: var(--black);
+        }
+
+
+        /* ==========================================
+           3. DEPARTMENT HERO
+        ========================================== */
+
+        .hero {
+            padding: 80px 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border: 1px solid var(--black);
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(42px, 5.5vw, 65px);
+            letter-spacing: -1.5px;
+            margin-bottom: 23px;
+        }
+
+        .hero-text p {
+            max-width: 590px;
+            color: var(--charcoal);
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-image {
+            height: 440px;
+            overflow: hidden;
+            border: 1px solid var(--black);
+        }
+
+        .hero-image img {
+            height: 100%;
+        }
+
+
+        /* ==========================================
+           4. WHAT WE DO - CORE PILLARS
+        ========================================== */
+
+        .pillars-section {
+            background: var(--light-gray);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border: 1px solid var(--black);
+            padding: 30px;
+            min-height: 310px;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.25s ease;
+        }
+
+        .pillar-card:hover {
+            background: var(--light-gray);
+        }
+
+        .pillar-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 30px;
+        }
+
+        .pillar-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--black);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pillar-card h3 {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .pillar-card p {
+            color: var(--charcoal);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* ==========================================
+           5. FEATURED RESOURCES
+        ========================================== */
+
+        .resources-box {
+            background: var(--light-gray);
+            border: 1px solid var(--border);
+            padding: 35px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .resource-item {
+            padding: 23px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+            transition: border-color 0.2s ease;
+        }
+
+        .resource-item:hover {
+            border-color: var(--black);
+        }
+
+        .resource-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .resource-icon svg {
+            width: 27px;
+            height: 27px;
+            stroke: var(--black);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .resource-type {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border: 1px solid var(--black);
+            padding: 4px 8px;
+        }
+
+        .resource-item h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .resource-link {
+            font-size: 11px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--black);
+            padding-bottom: 4px;
+            width: fit-content;
+        }
+
+
+        /* ==========================================
+           6. UPCOMING EVENTS
+        ========================================== */
+
+        .events-section {
+            background: var(--white);
+        }
+
+        .events-wrapper {
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .events-table th {
+            background: var(--black);
+            color: var(--white);
+            padding: 17px 20px;
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+        }
+
+        .events-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--charcoal);
+        }
+
+        .events-table td:nth-child(2) {
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .events-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .events-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+
+        /* ==========================================
+           7. LEADERSHIP & SIGN-UP
+        ========================================== */
+
+        .join-section {
+            background: var(--light-gray);
+        }
+
+        .join-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        /* LEADERSHIP CARD */
+
+        .leader-card {
+            background: var(--white);
+            border: 1px solid var(--black);
+        }
+
+        .leader-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .leader-image img {
+            height: 100%;
+        }
+
+        .leader-details {
+            padding: 27px;
+        }
+
+        .leader-details h3 {
+            font-family: var(--heading-font);
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .leader-role {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--charcoal);
+        }
+
+        .leader-quote {
+            font-family: var(--heading-font);
+            font-size: 16px;
+            font-style: italic;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .leader-contact {
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .leader-contact p {
+            font-size: 12px;
+            margin-bottom: 9px;
+            color: var(--charcoal);
+        }
+
+        .leader-contact strong {
+            color: var(--black);
+        }
+
+        /* SIGN-UP FORM */
+
+        .signup-form {
+            background: var(--white);
+            border: 1px solid var(--black);
+            padding: 35px;
+        }
+
+        .signup-form h3 {
+            font-family: var(--heading-font);
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .signup-form > p {
+            font-size: 13px;
+            color: var(--charcoal);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--black);
+            font-size: 12px;
+            outline: none;
+            border-radius: 0;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--black);
+        }
+
+        .form-group input::placeholder {
+            color: #777777;
+        }
+
+        .signup-form button {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px;
+            margin-top: 15px;
+            border: 1px solid var(--black);
+            font-size: 12px;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+
+        /* ==========================================
+           8. FOOTER
+        ========================================== */
+
+        .footer {
+            border-top: 1px solid var(--black);
+            padding: 35px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .footer-links a {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            margin-top: 25px;
+            padding-top: 18px;
+            font-size: 10px;
+            color: var(--charcoal);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+
+        /* ==========================================
+           9. RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            .hero-grid {
+                grid-template-columns: 1fr 0.8fr;
+                gap: 30px;
+            }
+
+            .pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .join-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .nav-content {
+                padding: 15px 0;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                height: 300px;
+                order: -1;
+            }
+
+            .hero-text h1 {
+                font-size: 43px;
+            }
+
+            .pillars-grid,
+            .resources-grid,
+            .join-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-card {
+                min-height: auto;
+            }
+
+            .resources-box {
+                padding: 20px;
+            }
+
+            .leader-image {
+                height: 270px;
+            }
+
+            .signup-form {
+                padding: 25px;
+            }
+
+            .footer-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .breadcrumb {
+                font-size: 10px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         1. NAVIGATION & BREADCRUMB
+    ========================================== -->
+
+    <header class="topbar">
+
+        <div class="container nav-content">
+
+            <!-- Replace with actual church logo/name if needed -->
+
+            <a href="index.php" class="church-name">
+                KISII UNIVERSITY SDA CHURCH
+            </a>
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+
+                <a href="index.php">Home</a>
+
+                <span>/</span>
+
+                <a href="departments.php">Departments</a>
+
+                <span>/</span>
+
+                <span class="current">Stewardship</span>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ==========================================
+             2. DEPARTMENT HERO
+        ========================================== -->
+
+        <section class="hero">
+
+            <div class="container hero-grid">
+
+
+                <div class="hero-text">
+
+                    <span class="hero-badge">
+                        Church Ministry
+                    </span>
+
+                    <h1>
+                        Stewardship Department
+                    </h1>
+
+                    <!-- Replace or refine mission statement as needed -->
+
+                    <p>
+                        Empowering students and church members at
+                        Kisii University SDA Church to honor God
+                        faithfully with their time, talents, health,
+                        and financial resources. We nurture a lifestyle
+                        of total commitment to Christ, encouraging
+                        faithful living both on campus and in everyday life.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#signup" class="btn btn-primary">
+                            Join This Department →
+                        </a>
+
+                        <a href="#programs" class="btn btn-outline">
+                            View Programs
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-image">
+
+                    <!-- REPLACE WITH ACTUAL STEWARDSHIP / CHURCH IMAGE -->
+
+                    <img
+                        src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=1000"
+                        alt="Students working together in a community">
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             3. CORE PILLARS & KEY ACTIVITIES
+        ========================================== -->
+
+        <section class="section pillars-section" id="programs">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Our Mission in Action
+                    </span>
+
+                    <h2>What We Do</h2>
+
+                    <p>
+                        Stewardship is more than financial giving.
+                        It is a way of life that recognizes God as
+                        the owner of everything entrusted to us.
+                    </p>
+
+                </div>
+
+
+                <div class="pillars-grid">
+
+
+                    <!-- ACTIVITY 1 -->
+
+                    <article class="pillar-card">
+
+                        <div class="pillar-icon">
+
+                            <!-- Giving / Offering Icon -->
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <path d="M12 2v20"/>
+
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Tithe & Offering Education</h3>
+
+                        <p>
+                            We educate members on the biblical principles
+                            of tithes, offerings, and faithful giving.
+                            Through practical teaching, students develop
+                            a spirit of gratitude, generosity, and trust
+                            in God's provision.
+                        </p>
+
+                    </article>
+
+
+                    <!-- ACTIVITY 2 -->
+
+                    <article class="pillar-card">
+
+                        <div class="pillar-icon">
+
+                            <!-- Financial Literacy / Chart Icon -->
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="3"
+                                      width="18" height="18"
+                                      rx="2"/>
+
+                                <path d="M8 16V12"/>
+
+                                <path d="M12 16V8"/>
+
+                                <path d="M16 16v-5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Student Budgeting & Financial Literacy</h3>
+
+                        <p>
+                            We equip students with practical budgeting,
+                            saving, and responsible money-management
+                            skills. These workshops help young people
+                            make informed financial decisions and
+                            prepare for responsible Christian living.
+                        </p>
+
+                    </article>
+
+
+                    <!-- ACTIVITY 3 -->
+
+                    <article class="pillar-card">
+
+                        <div class="pillar-icon">
+
+                            <!-- Calendar / Revival Icon -->
+
+                            <svg viewBox="0 0 24 24"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="5"
+                                      width="18" height="16"
+                                      rx="2"/>
+
+                                <path d="M16 3v4"/>
+
+                                <path d="M8 3v4"/>
+
+                                <path d="M3 10h18"/>
+
+                                <path d="m12 13 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h3>Annual Stewardship Revival Week</h3>
+
+                        <p>
+                            We organize special spiritual programmes
+                            that renew members' understanding of
+                            biblical stewardship. Through prayer,
+                            preaching, and practical sessions,
+                            participants are encouraged to dedicate
+                            every aspect of life to God's service.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             4. FEATURED RESOURCES
+        ========================================== -->
+
+        <section class="section" id="resources">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Learn & Grow
+                    </span>
+
+                    <h2>Stewardship Resources</h2>
+
+                    <p>
+                        Practical tools and spiritual resources
+                        to help you become a faithful steward
+                        of everything God has entrusted to you.
+                    </p>
+
+                </div>
+
+
+                <div class="resources-box">
+
+                    <div class="resources-grid">
+
+
+                        <!-- RESOURCE 1 -->
+
+                        <article class="resource-item">
+
+                            <div>
+
+                                <div class="resource-top">
+
+                                    <div class="resource-icon">
+
+                                        <svg viewBox="0 0 24 24"
+                                             aria-hidden="true">
+
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+
+                                            <path d="M14 2v6h6"/>
+
+                                            <path d="M8 13h8"/>
+
+                                            <path d="M8 17h8"/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="resource-type">PDF</span>
+
+                                </div>
+
+                                <h3>Student Monthly Budget Template</h3>
+
+                            </div>
+
+                            <!-- Replace # with actual PDF file path -->
+
+                            <a href="resources/student-budget-template.pdf"
+                               class="resource-link"
+                               target="_blank">
+
+                                Download PDF ↓
+
+                            </a>
+
+                        </article>
+
+
+
+                        <!-- RESOURCE 2 -->
+
+                        <article class="resource-item">
+
+                            <div>
+
+                                <div class="resource-top">
+
+                                    <div class="resource-icon">
+
+                                        <svg viewBox="0 0 24 24"
+                                             aria-hidden="true">
+
+                                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+
+                                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+
+                                            <path d="M8 7h8"/>
+
+                                            <path d="M8 11h7"/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="resource-type">PDF</span>
+
+                                </div>
+
+                                <h3>Stewardship Devotional Guide</h3>
+
+                            </div>
+
+                            <!-- Replace # with actual devotional PDF path -->
+
+                            <a href="resources/stewardship-devotional.pdf"
+                               class="resource-link"
+                               target="_blank">
+
+                                Download PDF ↓
+
+                            </a>
+
+                        </article>
+
+
+
+                        <!-- RESOURCE 3 -->
+
+                        <article class="resource-item">
+
+                            <div>
+
+                                <div class="resource-top">
+
+                                    <div class="resource-icon">
+
+                                        <svg viewBox="0 0 24 24"
+                                             aria-hidden="true">
+
+                                            <path d="M9 11l3 3L22 4"/>
+
+                                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+
+                                        </svg>
+
+                                    </div>
+
+                                    <span class="resource-type">GUIDE</span>
+
+                                </div>
+
+                                <h3>Faithful Living Checklist</h3>
+
+                            </div>
+
+                            <!-- Replace with actual checklist file path -->
+
+                            <a href="resources/faithful-living-checklist.pdf"
+                               class="resource-link"
+                               target="_blank">
+
+                                View Resource →
+
+                            </a>
+
+                        </article>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             5. UPCOMING EVENTS & SCHEDULE
+        ========================================== -->
+
+        <section class="section events-section" id="events">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Mark Your Calendar
+                    </span>
+
+                    <h2>Upcoming Events & Programmes</h2>
+
+                    <p>
+                        Join us in learning, growing, and serving
+                        through our upcoming stewardship activities.
+                    </p>
+
+                </div>
+
+
+                <div class="events-wrapper">
+
+                    <table class="events-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Date</th>
+                                <th>Event / Programme</th>
+                                <th>Venue</th>
+                                <th>Time</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <!-- Replace sample dates with confirmed dates -->
+
+                            <tr>
+
+                                <td>[Insert Date]</td>
+
+                                <td>
+                                    Student Financial Literacy
+                                    Sabbath Afternoon Seminar
+                                </td>
+
+                                <td>Church Hall</td>
+
+                                <td>2:00 PM</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>[Insert Date]</td>
+
+                                <td>
+                                    Annual Stewardship Week of Prayer
+                                </td>
+
+                                <td>Church Sanctuary</td>
+
+                                <td>As Announced</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>[Insert Date]</td>
+
+                                <td>
+                                    Talent & Time Management Workshop
+                                </td>
+
+                                <td>University Campus</td>
+
+                                <td>2:00 PM</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             6. DEPARTMENT LEADERSHIP & SIGN-UP
+        ========================================== -->
+
+        <section class="section join-section" id="signup">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">
+                        Become Part of the Mission
+                    </span>
+
+                    <h2>Serve With Us</h2>
+
+                    <p>
+                        Your time, talents, health, and resources
+                        can make a difference. Get involved in
+                        the Stewardship Department and grow
+                        together in faithful Christian service.
+                    </p>
+
+                </div>
+
+
+                <div class="join-grid">
+
+
+                    <!-- LEADERSHIP CARD -->
+
+                    <article class="leader-card">
+
+                        <div class="leader-image">
+
+                            <!-- REPLACE WITH ACTUAL DEPARTMENT LEADER PHOTO -->
+
+                            <img
+                                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900"
+                                alt="Stewardship Department leader">
+
+                        </div>
+
+
+                        <div class="leader-details">
+
+                            <!-- Replace with actual leader information -->
+
+                            <span class="eyebrow">
+                                Department Leadership
+                            </span>
+
+                            <h3>[Leader's Full Name]</h3>
+
+                            <p class="leader-role">
+                                Department Head / Student Leader
+                            </p>
+
+
+                            <p class="leader-quote">
+                                "Faithful stewardship begins when we
+                                recognize that everything we have
+                                belongs to God and choose to use it
+                                for His glory."
+                            </p>
+
+
+                            <div class="leader-contact">
+
+                                <p>
+                                    <strong>Phone / WhatsApp:</strong>
+                                    <a href="tel:+254700000000">
+                                        +254 700 000 000
+                                    </a>
+                                </p>
+
+                                <p>
+                                    <strong>Email:</strong>
+                                    <a href="mailto:stewardship@yourchurch.org">
+                                        stewardship@yourchurch.org
+                                    </a>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- SIGN-UP FORM -->
+
+                    <form class="signup-form" id="stewardshipForm">
+
+                        <h3>Join Our Department</h3>
+
+                        <p>
+                            Tell us a little about yourself and
+                            how you would like to contribute.
+                        </p>
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="form-group">
+
+                            <label for="fullname">
+                                Full Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullname"
+                                name="fullname"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required>
+
+                        </div>
+
+
+                        <!-- STUDENT STATUS -->
+
+                        <div class="form-group">
+
+                            <label for="status">
+                                Registration / Student Status *
+                            </label>
+
+                            <select id="status" name="status" required>
+
+                                <option value="">
+                                    Select your status
+                                </option>
+
+                                <option value="Student">
+                                    Student
+                                </option>
+
+                                <option value="Staff">
+                                    Staff
+                                </option>
+
+                                <option value="Community Member">
+                                    Community Member
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PHONE NUMBER -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone / WhatsApp Number *
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="+254 7XX XXX XXX"
+                                autocomplete="tel"
+                                required>
+
+                        </div>
+
+
+                        <!-- HOW TO HELP -->
+
+                        <div class="form-group">
+
+                            <label for="contribution">
+                                How Would You Like to Help? *
+                            </label>
+
+                            <select
+                                id="contribution"
+                                name="contribution"
+                                required>
+
+                                <option value="">
+                                    Select an area of service
+                                </option>
+
+                                <option value="Finance Education">
+                                    Finance Education
+                                </option>
+
+                                <option value="Event Organization">
+                                    Event Organization
+                                </option>
+
+                                <option value="Prayer and Evangelism">
+                                    Prayer and Evangelism
+                                </option>
+
+                                <option value="Resource Development">
+                                    Resource Development
+                                </option>
+
+                                <option value="Publicity and Communication">
+                                    Publicity and Communication
+                                </option>
+
+                                <option value="General Volunteering">
+                                    General Volunteering
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SUBMIT -->
+
+                        <button type="submit" class="btn btn-primary">
+
+                            Submit Interest →
+
+                        </button>
+
+
+                        <!-- FRONTEND FEEDBACK -->
+
+                        <div class="form-message" id="formMessage"
+                             role="status" aria-live="polite">
+
+                        </div>
+
+                    </form>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         7. FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+
+                    KISII UNIVERSITY SDA CHURCH
+
+                </div>
+
+
+                <nav class="footer-links"
+                     aria-label="Footer navigation">
+
+                    <a href="index.php">Home</a>
+
+                    <a href="departments.php">
+                        All Departments
+                    </a>
+
+                    <a href="#programs">
+                        Our Programmes
+                    </a>
+
+                    <a href="#events">
+                        Events
+                    </a>
+
+                    <a href="#signup">
+                        Get Involved
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 Kisii University SDA Church.
+                    All Rights Reserved.
+                </span>
+
+                <span>
+                    To God Be The Glory.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         8. FRONTEND FORM INTERACTION
+         Connect to PHP/MySQL for permanent storage.
+    ========================================== -->
+
+    <script>
+
+        const form = document.getElementById('stewardshipForm');
+
+        const message = document.getElementById('formMessage');
+
+        form.addEventListener('submit', function(event) {
+
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+
+                form.reportValidity();
+
+                return;
+
+            }
+
+            const formData = new FormData(form);
+
+            const fullname = formData.get('fullname');
+
+            const status = formData.get('status');
+
+            const phone = formData.get('phone');
+
+            const contribution = formData.get('contribution');
+
+
+            // This is a front-end demonstration only.
+            // Replace this section with a PHP backend submission.
+
+            message.textContent =
+                `Thank you, ${fullname}. Your interest in the Stewardship Department has been recorded in this demo. Please connect the form to the church database to save your details permanently.`;
+
+            message.classList.add('show');
+
+            console.log({
+                fullname,
+                status,
+                phone,
+                contribution
+            });
+
+            form.reset();
+
+        });
+
+    </script>
+
+
+</body>
+</html>

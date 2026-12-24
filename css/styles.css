@@ -2389,3 +2389,141 @@ body.department-page .glass-form h3 { color: var(--department-ink); }
 
 
     
+
+    .campus-experience {
+      padding: 70px 0 80px;
+      background: #fff;
+    }
+    .campus-experience-heading {
+      max-width: 850px;
+      margin: 0 auto 35px;
+      text-align: center;
+    }
+    .campus-experience-heading h2 {
+      margin: 0 0 12px;
+      color: var(--life-ink);
+      font-size: 29px;
+    }
+    .campus-experience-heading p {
+      margin: 0;
+      color: var(--life-muted);
+      line-height: 1.75;
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 30px;
+    }
+    .experience-card {
+      background: #fff;
+    }
+    .experience-card a.image-link {
+      display: block;
+      overflow: hidden;
+    }
+    .experience-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .experience-card:hover img { transform: scale(1.03); }
+    .experience-card h3 {
+      margin: 18px 0 10px;
+      color: var(--life-ink);
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .experience-card p {
+      margin: 0 0 14px;
+      color: var(--life-muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .experience-card a.read-more {
+      color: var(--life-green);
+      font-size: 14px;
+      font-weight: 700;
+    }
+@media(max-width:900px){
+    .experience-grid{
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+@media(max-width:576px){
+.experience-grid{
+    grid-template-columns: 1fr;
+}
+}
+
+.section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: var(--heading-font);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            max-width: 690px;
+            color: var(--charcoal);
+            font-size: 0.94rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 13px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+/* =========================================
+           2. BUTTONS
+        ========================================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 10px 20px;
+            border: none;
+            font-size: 0.99rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+            text-align: center;
+            border-radius:none;
+        }
+
+        .btn-black {
+            background: teal;
+            color: #ffffff;
+        }
+
+        .btn-black:hover {
+            background: #004d40;
+            color: #fff;
+            
+        }
+
+        .btn-outline {
+            border:1px solid teal;
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: teal;
+            color: #fff;
+        }
+
+        .btn-center {
+            display: flex;
+            width: fit-content;
+            margin: 35px auto 0;
+        }

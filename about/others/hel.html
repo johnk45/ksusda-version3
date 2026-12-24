@@ -1,0 +1,1770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Health and Temperance Department of Kisii University SDA Church. Promoting physical, mental, and spiritual well-being through health education and community outreach.">
+
+    <title>Health & Temperance | Kisii University SDA Church</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. GLOBAL DESIGN SYSTEM
+        ========================================= */
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --charcoal: #333333;
+            --gray: #E0E0E0;
+            --light-gray: #F7F7F7;
+
+            --heading-font: 'Playfair Display', serif;
+            --body-font: 'Inter', sans-serif;
+
+            --container: 1140px;
+            --border: 1px solid var(--black);
+            --soft-border: 1px solid var(--gray);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: var(--body-font);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(105%);
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(90%, var(--container));
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-family: var(--heading-font);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            max-width: 690px;
+            color: var(--charcoal);
+            font-size: 0.94rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 13px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================
+           2. BUTTONS
+        ========================================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: var(--border);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+            text-align: center;
+        }
+
+        .btn-black {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-black:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-center {
+            display: flex;
+            width: fit-content;
+            margin: 35px auto 0;
+        }
+
+        /* =========================================
+           3. NAVIGATION
+        ========================================= */
+
+        .topbar {
+            border-bottom: var(--soft-border);
+            padding: 17px 0;
+        }
+
+        .topbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .church-name {
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: -0.3px;
+        }
+
+        .breadcrumb {
+            color: var(--charcoal);
+            font-size: 0.77rem;
+        }
+
+        .breadcrumb span {
+            margin: 0 7px;
+            color: #888888;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           4. HERO
+        ========================================= */
+
+        .hero {
+            padding: 65px 0 75px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .ministry-badge {
+            display: inline-block;
+            border: var(--border);
+            padding: 6px 13px;
+            margin-bottom: 21px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: var(--heading-font);
+            font-size: clamp(2.7rem, 5.2vw, 4.2rem);
+            line-height: 1.08;
+            letter-spacing: -1.4px;
+            margin-bottom: 23px;
+        }
+
+        .hero-description {
+            max-width: 580px;
+            color: var(--charcoal);
+            font-size: 0.97rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border: var(--border);
+            background: var(--light-gray);
+        }
+
+        .hero-image img {
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.04);
+        }
+
+        /* =========================================
+           5. CORE PILLARS / PHOTO CARDS
+        ========================================= */
+
+        .pillars-section {
+            background: var(--light-gray);
+            border-top: var(--soft-border);
+            border-bottom: var(--soft-border);
+        }
+
+        .three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .photo-card {
+            border: var(--border);
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            transition: background 0.25s ease;
+        }
+
+        .photo-card:hover {
+            background: var(--light-gray);
+        }
+
+        .card-photo {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: var(--light-gray);
+            border-bottom: var(--border);
+        }
+
+        .card-photo img {
+            transition: transform 0.45s ease;
+        }
+
+        .photo-card:hover .card-photo img {
+            transform: scale(1.04);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .card-content h3 {
+            font-family: var(--heading-font);
+            font-size: 1.3rem;
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: var(--charcoal);
+            font-size: 0.86rem;
+        }
+
+        /* =========================================
+           6. VIDEO GALLERY
+        ========================================= */
+
+        .video-section {
+            background: var(--white);
+        }
+
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: var(--border);
+            background: var(--light-gray);
+        }
+
+        .video-thumbnail img {
+            transition: transform 0.4s ease;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            transform: translate(-50%, -50%);
+            border: 1px solid var(--white);
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--white);
+            font-size: 1.2rem;
+            padding-left: 3px;
+            transition: 0.25s ease;
+        }
+
+        .video-card:hover .play-button {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .duration {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background: var(--black);
+            color: var(--white);
+            padding: 4px 8px;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .video-info {
+            padding: 17px 0 0;
+        }
+
+        .video-info h3 {
+            font-size: 0.97rem;
+            line-height: 1.45;
+            margin-bottom: 8px;
+        }
+
+        .video-meta {
+            color: var(--charcoal);
+            font-size: 0.73rem;
+            margin-bottom: 10px;
+        }
+
+        .video-link {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .video-link:hover {
+            opacity: 0.6;
+        }
+
+        /* =========================================
+           7. NATURAL REMEDIES
+        ========================================= */
+
+        .remedies-section {
+            border-top: var(--soft-border);
+        }
+
+        .remedy-card {
+            border: var(--border);
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            transition: background 0.25s ease;
+        }
+
+        .remedy-card:hover {
+            background: var(--light-gray);
+        }
+
+        .remedy-photo {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-bottom: var(--border);
+        }
+
+        .remedy-content {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .category-tag {
+            display: inline-block;
+            border: 1px solid var(--black);
+            padding: 5px 9px;
+            margin-bottom: 14px;
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .remedy-content h3 {
+            font-family: var(--heading-font);
+            font-size: 1.25rem;
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .remedy-content p {
+            color: var(--charcoal);
+            font-size: 0.85rem;
+        }
+
+        .remedy-note {
+            margin-top: 23px;
+            padding: 13px 16px;
+            border-left: 3px solid var(--black);
+            background: var(--light-gray);
+            color: var(--charcoal);
+            font-size: 0.77rem;
+        }
+
+        /* =========================================
+           8. RESOURCES
+        ========================================= */
+
+        .resources-section {
+            padding-top: 25px;
+        }
+
+        .resources-container {
+            padding: 42px;
+            border: var(--soft-border);
+            background: var(--light-gray);
+        }
+
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .resource-item {
+            min-height: 205px;
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
+            background: var(--white);
+            border: var(--border);
+        }
+
+        .resource-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .document-icon {
+            width: 36px;
+            height: 36px;
+        }
+
+        .document-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--black);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .file-tag {
+            border: 1px solid var(--gray);
+            padding: 4px 8px;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+
+        .resource-item h3 {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .download-link {
+            margin-top: auto;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .resources-action {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* =========================================
+           9. EVENTS TABLE
+        ========================================= */
+
+        .events-section {
+            border-top: var(--soft-border);
+        }
+
+        .events-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: var(--border);
+        }
+
+        .events-table {
+            width: 100%;
+            min-width: 660px;
+            border-collapse: collapse;
+        }
+
+        .events-table th,
+        .events-table td {
+            padding: 18px 20px;
+            border-bottom: var(--soft-border);
+            text-align: left;
+            font-size: 0.83rem;
+        }
+
+        .events-table th {
+            background: var(--black);
+            color: var(--white);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .events-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .events-table tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        .event-name {
+            font-weight: 700;
+        }
+
+        /* =========================================
+           10. LEADERSHIP AND SIGN-UP
+        ========================================= */
+
+        .join-section {
+            background: var(--light-gray);
+            border-top: var(--soft-border);
+        }
+
+        .join-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .leader-card,
+        .signup-card {
+            padding: 35px;
+            border: var(--border);
+            background: var(--white);
+        }
+
+        .leader-image {
+            width: 190px;
+            aspect-ratio: 1 / 1;
+            margin-bottom: 23px;
+            overflow: hidden;
+            border: var(--border);
+            border-radius: 50%;
+            background: var(--light-gray);
+        }
+
+        .leader-card h3 {
+            font-family: var(--heading-font);
+            font-size: 1.65rem;
+            margin-bottom: 4px;
+        }
+
+        .leader-role {
+            display: inline-block;
+            margin-bottom: 17px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .leader-quote {
+            color: var(--charcoal);
+            font-family: var(--heading-font);
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 23px;
+        }
+
+        .leader-contact {
+            display: grid;
+            gap: 8px;
+            padding-top: 17px;
+            border-top: var(--soft-border);
+            font-size: 0.82rem;
+        }
+
+        .leader-contact a {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .signup-card h2 {
+            font-family: var(--heading-font);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .signup-card > p {
+            color: var(--charcoal);
+            font-size: 0.86rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            min-height: 47px;
+            padding: 11px 13px;
+            border: 1px solid var(--black);
+            border-radius: 0;
+            background: var(--white);
+            color: var(--black);
+            outline: none;
+            font-size: 0.84rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: 2px solid var(--black);
+            outline-offset: 2px;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border: var(--border);
+            font-size: 0.82rem;
+        }
+
+        /* =========================================
+           11. FOOTER
+        ========================================= */
+
+        .footer {
+            padding: 35px 0;
+            border-top: var(--border);
+            background: var(--white);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-brand {
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .footer-small,
+        .footer-service {
+            color: var(--charcoal);
+            font-size: 0.73rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 19px;
+            font-size: 0.77rem;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           12. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                gap: 30px;
+            }
+
+            .three-grid,
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .join-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .resources-container {
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .topbar-content {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .breadcrumb {
+                font-size: 0.7rem;
+            }
+
+            .hero {
+                padding: 45px 0 55px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .three-grid,
+            .resource-list,
+            .join-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-container {
+                padding: 22px 16px;
+            }
+
+            .leader-card,
+            .signup-card {
+                padding: 24px;
+            }
+
+            .footer-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-links {
+                gap: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         1. BREADCRUMB AND NAVIGATION
+    ========================================== -->
+
+    <header class="topbar">
+        <div class="container topbar-content">
+
+            <a href="index.php" class="church-name">
+                Kisii University SDA Church
+            </a>
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.php">Home</a>
+                <span>/</span>
+                <a href="departments.php">Departments</a>
+                <span>/</span>
+                <strong>Health & Temperance</strong>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =========================================
+             2. HERO SECTION
+        ========================================== -->
+
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <span class="ministry-badge">Church Ministry</span>
+
+                    <h1>Health & Temperance Department</h1>
+
+                    <p class="hero-description">
+                        We are committed to promoting wholistic physical,
+                        mental, and spiritual well-being among students
+                        and the wider Kisii community. Through health
+                        education, practical lifestyle activities, and
+                        compassionate outreach, we encourage individuals
+                        to make healthier choices and serve others.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#join" class="btn btn-black">
+                            Join This Department
+                        </a>
+
+                        <!-- Replace with the actual video gallery or playlist -->
+                        <a href="#expos" class="btn btn-outline">
+                            Watch Past Expos
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-image">
+                    <!-- REPLACE WITH REAL EXPO PHOTO -->
+                    <img
+                        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85"
+                        alt="Medical professional conducting a health checkup during a community health activity"
+                        loading="eager">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             3. CORE PILLARS AND ACTIVITIES
+        ========================================== -->
+
+        <section class="section pillars-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Our Mission in Action</span>
+                    <h2>What We Do</h2>
+                    <p>
+                        We create opportunities for health education,
+                        prevention, healthy choices, and practical
+                        service to the university and surrounding community.
+                    </p>
+                </div>
+
+
+                <div class="three-grid">
+
+                    <!-- ACTIVITY 1 -->
+                    <article class="photo-card">
+
+                        <div class="card-photo">
+                            <!-- REPLACE WITH REAL CAMPUS MEDICAL CHECKUP PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85"
+                                alt="Healthcare professional conducting a medical screening"
+                                loading="lazy">
+                        </div>
+
+                        <div class="card-content">
+                            <h3>Free Campus Medical & Wellness Camps</h3>
+
+                            <p>
+                                We organize health outreach activities
+                                that encourage preventive care and
+                                healthy living. Students and community
+                                members can access basic wellness
+                                education and screening opportunities
+                                through organized camps.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ACTIVITY 2 -->
+                    <article class="photo-card">
+
+                        <div class="card-photo">
+                            <!-- REPLACE WITH REAL NUTRITION SEMINAR PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85"
+                                alt="Fresh fruits and vegetables arranged for healthy nutrition education"
+                                loading="lazy">
+                        </div>
+
+                        <div class="card-content">
+                            <h3>Plant-Based Nutrition & Healthy Living Seminars</h3>
+
+                            <p>
+                                We share practical knowledge about
+                                balanced nutrition, affordable plant-based
+                                meals, and healthy daily habits. Our
+                                seminars help students make informed
+                                lifestyle choices within their budgets.
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ACTIVITY 3 -->
+                    <article class="photo-card">
+
+                        <div class="card-photo">
+                            <!-- REPLACE WITH REAL STUDENT WELLNESS FORUM PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85"
+                                alt="Young people gathered in a supportive group discussion"
+                                loading="lazy">
+                        </div>
+
+                        <div class="card-content">
+                            <h3>Mental Health & Temperance Awareness Forums</h3>
+
+                            <p>
+                                We promote awareness of mental well-being,
+                                stress management, and balanced living.
+                                Through discussions and peer support,
+                                we encourage responsible choices and
+                                timely access to qualified help.
+                            </p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             4. PAST EXPOS AND VIDEO GALLERY
+        ========================================== -->
+
+        <section class="section video-section" id="expos">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Our Work in Pictures and Film</span>
+                    <h2>Expos & Outreach in Action</h2>
+                    <p>
+                        Watch highlights from previous campus health
+                        expos, student wellness activities, and Kisii
+                        community medical missionary outreaches.
+                    </p>
+                </div>
+
+
+                <div class="three-grid">
+
+                    <!-- VIDEO 1 -->
+                    <article class="video-card">
+
+                        <!--
+                            REPLACE YOUTUBE_VIDEO_ID
+                            Replace VIDEO_ID_1 with the real YouTube video ID.
+                            Example: https://www.youtube.com/watch?v=abc123
+                            Video ID: abc123
+                        -->
+
+                        <a
+                            href="https://www.youtube.com/watch?v=VIDEO_ID_1"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="video-thumbnail"
+                            aria-label="Watch Kisii University Annual Health Expo Highlights">
+
+                            <!-- YouTube thumbnail with Unsplash fallback -->
+                            <img
+                                src="https://img.youtube.com/vi/VIDEO_ID_1/hqdefault.jpg"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85';"
+                                alt="Kisii University health expo video thumbnail"
+                                loading="lazy">
+
+                            <span class="play-button" aria-hidden="true">▶</span>
+                            <span class="duration">04:32</span>
+
+                        </a>
+
+                        <div class="video-info">
+                            <h3>Kisii University Annual Health Expo Highlights</h3>
+                            <p class="video-meta">Campus Health Expo · [Insert Year]</p>
+
+                            <a
+                                href="https://www.youtube.com/watch?v=VIDEO_ID_1"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="video-link">
+                                Watch on YouTube &rarr;
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- VIDEO 2 -->
+                    <article class="video-card">
+
+                        <!-- REPLACE YOUTUBE_VIDEO_ID with the actual video ID -->
+
+                        <a
+                            href="https://www.youtube.com/watch?v=VIDEO_ID_2"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="video-thumbnail"
+                            aria-label="Watch Community Medical Missionary Outreach">
+
+                            <img
+                                src="https://img.youtube.com/vi/VIDEO_ID_2/hqdefault.jpg"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=85';"
+                                alt="Community medical missionary outreach video thumbnail"
+                                loading="lazy">
+
+                            <span class="play-button" aria-hidden="true">▶</span>
+                            <span class="duration">06:18</span>
+
+                        </a>
+
+                        <div class="video-info">
+                            <h3>Community Medical Missionary Outreach</h3>
+                            <p class="video-meta">Community Outreach · [Insert Year]</p>
+
+                            <a
+                                href="https://www.youtube.com/watch?v=VIDEO_ID_2"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="video-link">
+                                Watch on YouTube &rarr;
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <!-- VIDEO 3 -->
+                    <article class="video-card">
+
+                        <!-- REPLACE YOUTUBE_VIDEO_ID with the actual video ID -->
+
+                        <a
+                            href="https://www.youtube.com/watch?v=VIDEO_ID_3"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="video-thumbnail"
+                            aria-label="Watch Healthy Student Cooking Demonstration">
+
+                            <img
+                                src="https://img.youtube.com/vi/VIDEO_ID_3/hqdefault.jpg"
+                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85';"
+                                alt="Healthy student cooking demonstration video thumbnail"
+                                loading="lazy">
+
+                            <span class="play-button" aria-hidden="true">▶</span>
+                            <span class="duration">03:45</span>
+
+                        </a>
+
+                        <div class="video-info">
+                            <h3>Healthy Student Cooking Demonstration</h3>
+                            <p class="video-meta">Nutrition Workshop · [Insert Year]</p>
+
+                            <a
+                                href="https://www.youtube.com/watch?v=VIDEO_ID_3"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="video-link">
+                                Watch on YouTube &rarr;
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             5. NATURAL REMEDIES AND WHOLISTIC CARE
+        ========================================== -->
+
+        <section class="section remedies-section" id="all-remedies">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Natural Living Education</span>
+
+                    <h2>Natural Remedies & Wholistic Care</h2>
+
+                    <p>
+                        Explore simple, evidence-informed lifestyle
+                        practices and traditional hydrotherapy and
+                        herbal principles for responsible everyday
+                        wellness education.
+                    </p>
+
+                    <div class="remedy-note">
+                        <strong>Important:</strong>
+                        These resources are educational and do not
+                        replace professional medical advice, diagnosis,
+                        or treatment. Natural products can cause side
+                        effects and interact with medicines.
+                    </div>
+                </div>
+
+
+                <div class="three-grid">
+
+                    <!-- REMEDY 1 -->
+                    <article class="remedy-card">
+
+                        <div class="remedy-photo">
+                            <!-- REPLACE WITH REAL HYDROTHERAPY PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
+                                alt="Water and spa setting illustrating hydrotherapy"
+                                loading="lazy">
+                        </div>
+
+                        <div class="remedy-content">
+
+                            <span class="category-tag">Hydrotherapy</span>
+
+                            <h3>Contrast Hydrotherapy for Circulation & Fatigue</h3>
+
+                            <p>
+                                Learn about the traditional use of
+                                alternating warm and cool water as
+                                part of hydrotherapy education.
+                                Temperature-based treatments are not
+                                suitable for everyone, particularly
+                                people with circulation, heart, or
+                                sensation problems.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- REMEDY 2 -->
+                    <article class="remedy-card">
+
+                        <div class="remedy-photo">
+                            <!-- REPLACE WITH REAL HERBAL INFUSION PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85"
+                                alt="Herbal tea and natural ingredients"
+                                loading="lazy">
+                        </div>
+
+                        <div class="remedy-content">
+
+                            <span class="category-tag">Herbal Infusion</span>
+
+                            <h3>Ginger, Lemon & Garlic Immune Support Infusion</h3>
+
+                            <p>
+                                Ginger, lemon, and garlic can add
+                                flavor and variety to a balanced diet.
+                                An infusion can be enjoyed as a
+                                beverage, but it should not be treated
+                                as a proven way to prevent or cure
+                                infections.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- REMEDY 3 -->
+                    <article class="remedy-card">
+
+                        <div class="remedy-photo">
+                            <!-- REPLACE WITH REAL SAFE HYDRATION PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=85"
+                                alt="Clear drinking water in a glass"
+                                loading="lazy">
+                        </div>
+
+                        <div class="remedy-content">
+
+                            <span class="category-tag">Digestive Care</span>
+
+                            <h3>Activated Charcoal & Pure Water Relief</h3>
+
+                            <p>
+                                Learn why clean drinking water and
+                                adequate hydration are important for
+                                everyday health. Activated charcoal
+                                has specific medical uses under
+                                professional supervision, but it can
+                                interfere with medicines and is not
+                                a routine digestive remedy.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Link this button to the full natural remedies page -->
+                <a href="#all-remedies" class="btn btn-outline btn-center">
+                    View More Natural Remedies &rarr;
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             6. FEATURED HEALTH RESOURCES
+        ========================================== -->
+
+        <section class="section resources-section" id="resources">
+            <div class="container">
+
+                <div class="resources-container">
+
+                    <div class="section-heading">
+                        <span class="eyebrow">Learn and Grow</span>
+                        <h2>Health Resources & Guides</h2>
+
+                        <p>
+                            Practical learning materials to support
+                            healthy decisions in campus life and beyond.
+                        </p>
+                    </div>
+
+
+                    <div class="resource-list">
+
+                        <!-- RESOURCE 1 -->
+                        <article class="resource-item">
+
+                            <div class="resource-top">
+
+                                <div class="document-icon">
+                                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                                        <path d="M9 4h15l8 8v24H9V4Z"/>
+                                        <path d="M24 4v9h8"/>
+                                        <path d="M14 21h12M14 26h12M14 31h8"/>
+                                    </svg>
+                                </div>
+
+                                <span class="file-tag">PDF</span>
+
+                            </div>
+
+                            <h3>The Eight Laws of Health (NEWSTART) Campus Guide</h3>
+
+                            <!-- Replace with the real PDF file path -->
+                            <a
+                                href="assets/resources/newstart-campus-guide.pdf"
+                                class="download-link"
+                                download>
+                                Download PDF &darr;
+                            </a>
+
+                        </article>
+
+
+                        <!-- RESOURCE 2 -->
+                        <article class="resource-item">
+
+                            <div class="resource-top">
+
+                                <div class="document-icon">
+                                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                                        <path d="M9 4h15l8 8v24H9V4Z"/>
+                                        <path d="M24 4v9h8"/>
+                                        <path d="M14 21h12M14 26h12M14 31h8"/>
+                                    </svg>
+                                </div>
+
+                                <span class="file-tag">PDF</span>
+
+                            </div>
+
+                            <h3>Student Stress & Exam Wellness Checklist</h3>
+
+                            <a
+                                href="assets/resources/student-stress-checklist.pdf"
+                                class="download-link"
+                                download>
+                                Download PDF &darr;
+                            </a>
+
+                        </article>
+
+
+                        <!-- RESOURCE 3 -->
+                        <article class="resource-item">
+
+                            <div class="resource-top">
+
+                                <div class="document-icon">
+                                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                                        <path d="M9 4h15l8 8v24H9V4Z"/>
+                                        <path d="M24 4v9h8"/>
+                                        <path d="M14 21h12M14 26h12M14 31h8"/>
+                                    </svg>
+                                </div>
+
+                                <span class="file-tag">PDF</span>
+
+                            </div>
+
+                            <h3>Affordable Plant-Based Student Meal Planner</h3>
+
+                            <a
+                                href="assets/resources/plant-based-meal-planner.pdf"
+                                class="download-link"
+                                download>
+                                Download PDF &darr;
+                            </a>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- Link this button to the main resources archive -->
+                    <div class="resources-action">
+                        <a href="#all-resources" class="btn btn-black">
+                            View All Resources &rarr;
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             7. UPCOMING EVENTS
+        ========================================== -->
+
+        <section class="section events-section" id="events">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Save the Date</span>
+                    <h2>Upcoming Department Events</h2>
+
+                    <p>
+                        Be part of our upcoming campus health activities
+                        and community medical missionary programmes.
+                    </p>
+                </div>
+
+
+                <div class="events-table-wrapper">
+
+                    <table class="events-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Event / Program</th>
+                                <th>Venue</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>[Insert Date]</td>
+                                <td class="event-name">
+                                    Campus Health Expo & Free Checkups
+                                </td>
+                                <td>Kisii University Campus</td>
+                                <td>[Insert Time]</td>
+                            </tr>
+
+                            <tr>
+                                <td>[Insert Date]</td>
+                                <td class="event-name">
+                                    Mental Health & Stress Management Sabbath Forum
+                                </td>
+                                <td>Church / Campus Hall</td>
+                                <td>[Insert Time]</td>
+                            </tr>
+
+                            <tr>
+                                <td>[Insert Date]</td>
+                                <td class="event-name">
+                                    Kisii Community Medical Missionary Outreach
+                                </td>
+                                <td>Kisii Community</td>
+                                <td>[Insert Time]</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             8. LEADERSHIP AND SIGN-UP FORM
+        ========================================== -->
+
+        <section class="section join-section" id="join">
+            <div class="container">
+
+                <div class="join-grid">
+
+                    <!-- LEADERSHIP CARD -->
+                    <article class="leader-card">
+
+                        <span class="eyebrow">Meet Our Leadership</span>
+
+                        <div class="leader-image">
+                            <!-- REPLACE WITH REAL DEPARTMENT LEADER PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85"
+                                alt="Portrait placeholder for Health and Temperance Department leader"
+                                loading="lazy">
+                        </div>
+
+                        <!-- Replace with the actual approved leader's details -->
+                        <h3>[Leader's Name]</h3>
+
+                        <span class="leader-role">
+                            Health & Temperance Leader
+                        </span>
+
+                        <p class="leader-quote">
+                            "A healthier life is an opportunity to
+                            serve God, care for others, and make a
+                            meaningful difference in our community."
+                        </p>
+
+                        <div class="leader-contact">
+
+                            <p>
+                                <strong>Phone / WhatsApp:</strong>
+                                <a href="tel:+254700000000">
+                                    +254 700 000 000
+                                </a>
+                            </p>
+
+                            <p>
+                                <strong>Email:</strong>
+                                <a href="mailto:health@kisiiuniversitysda.org">
+                                    health@kisiiuniversitysda.org
+                                </a>
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SIGN-UP FORM -->
+                    <div class="signup-card">
+
+                        <span class="eyebrow">Become Part of the Mission</span>
+
+                        <h2>Serve With Us</h2>
+
+                        <p>
+                            Do you have a passion for health education,
+                            community service, and helping others live
+                            healthier lives? Register your interest below.
+                        </p>
+
+
+                        <form id="healthSignupForm">
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="status">Your Status</label>
+
+                                <select id="status" name="status" required>
+                                    <option value="">Select your status</option>
+                                    <option value="Student">Student</option>
+                                    <option value="Staff">Staff</option>
+                                    <option value="Community Member">
+                                        Community Member
+                                    </option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="phone">Phone / WhatsApp Number</label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="+254 7XX XXX XXX"
+                                    autocomplete="tel"
+                                    required>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="interest">Area of Interest</label>
+
+                                <select id="interest" name="interest" required>
+
+                                    <option value="">
+                                        Choose an area of interest
+                                    </option>
+
+                                    <option value="Medical Missionary Outreach">
+                                        Medical Missionary Outreach
+                                    </option>
+
+                                    <option value="Campus Health Expos">
+                                        Campus Health Expos
+                                    </option>
+
+                                    <option value="Nutrition & Cooking Demos">
+                                        Nutrition & Cooking Demos
+                                    </option>
+
+                                    <option value="Mental Health Peer Support">
+                                        Mental Health Peer Support
+                                    </option>
+
+                                </select>
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-black form-submit">
+                                Submit Interest &rarr;
+                            </button>
+
+
+                            <div
+                                class="form-message"
+                                id="formMessage"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         9. FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+                    <p class="footer-brand">
+                        Kisii University SDA Church
+                    </p>
+
+                    <p class="footer-small">
+                        Health & Temperance Department
+                    </p>
+                </div>
+
+
+                <nav class="footer-links" aria-label="Other church departments">
+
+                    <a href="stewardship.php">Stewardship</a>
+
+                    <a href="personal-ministries.php">Personal Ministries</a>
+
+                    <a href="welfare.php">Welfare</a>
+
+                    <a href="index.php">Church Home</a>
+
+                </nav>
+
+
+                <div class="footer-service">
+                    <strong>Church Services</strong>
+                    <p>Sabbath School: [Insert Time]</p>
+                    <p>Divine Service: [Insert Time]</p>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- =========================================
+         10. FRONT-END FORM VALIDATION
+
+         Demo only: connect to PHP/MySQL to store
+         actual member registrations.
+    ========================================== -->
+
+    <script>
+        const healthForm = document.getElementById("healthSignupForm");
+        const formMessage = document.getElementById("formMessage");
+
+        healthForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!healthForm.checkValidity()) {
+                healthForm.reportValidity();
+                return;
+            }
+
+            const fullName = document
+                .getElementById("fullName")
+                .value
+                .trim();
+
+            formMessage.style.display = "block";
+
+            formMessage.textContent =
+                "Thank you, " + fullName +
+                ". Your interest has been recorded in this demo. " +
+                "Connect this form to the church database to receive real submissions.";
+
+            healthForm.reset();
+        });
+    </script>
+
+</body>
+</html>
