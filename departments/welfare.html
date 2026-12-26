@@ -1,0 +1,981 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adventist Ladies Organization at Kisii University SDA Church.">
+    <title>Education | Kisii University SDA Church</title>
+<link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search — Kisii University Seventh-day Adventist Church. Find pages, events, ministries, and more.">
+
+    <style>
+ @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Noto+Sans:wght@400;600;700&display=swap');
+
+    :root{
+     --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Noto Sans', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+        .intro { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+    .intro h2 {
+      font-size: clamp(2.25rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+    .intro .lead { color: var(--vol-muted); font-size: 1rem; }
+    .intro-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .intro-photo-grid img {
+      width: 100%;
+      height: clamp(135px, 18vw, 205px);
+      object-fit: cover;
+      border-radius: 0;
+    }
+    .intro .row > div:last-child .row { margin-top: 2rem !important; }
+    .intro .row > div:last-child .row p { color: var(--vol-ink); font-size: 0.88rem; }
+
+    .volunteer-opportunities { background: #fff; }
+    .volunteer-opportunities .ministry-card {
+      border: 1px solid var(--vol-line);
+      border-top: 3px solid var(--vol-red);
+      border-radius: 0;
+      box-shadow: 0 8px 26px rgba(23,33,43,0.045);
+    }
+    .volunteer-opportunities .ministry-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(23,33,43,0.09);
+    }
+    .volunteer-opportunities .ministry-card img { height: 205px; }
+    .volunteer-opportunities .ministry-card h5 { font-size: 1.45rem; }
+    .volunteer-opportunities .ministry-card .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .volunteer-opportunities .ministry-card .program-support-link {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+    .btn-outline-charcoal {
+      border-color: teal;
+      color: #fff;
+    }
+    .btn-outline-charcoal:hover { background: var(--vol-red); color: #fff; }
+
+        /* =====================================
+           1. GLOBAL DESIGN SYSTEM
+        ===================================== */
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --charcoal: #333333;
+            --gray: #E0E0E0;
+            --surface: #F5F5F5;
+            --container: 1140px;
+
+             --white: #FFFFFF;
+  --cream: #F9F5F0;
+  --off-white: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        img {
+            filter: none !important;
+        }
+
+
+
+        .container {
+            width: min(92%, var(--container));
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--charcoal);
+            font-size: 14px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+      
+        
+
+       
+
+      
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid var(--black);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface);
+        }
+
+        .hero-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border: 1px solid var(--black);
+        }
+
+        /* =====================================
+           4. CORE PILLARS - NO PHOTOGRAPHS
+        ===================================== */
+        .pillars {
+            border-top: 1px solid var(--gray);
+            font-size: 12px;
+            background-color: #fffefe;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .pillar-card {
+            border: 1px solid var(--black);
+            padding: 30px;
+            min-height: 225px;
+            background: #fff;
+            transition: background .25s ease;
+            box-shadow:0px 2px 2px coral;
+        }
+        .pillar-card:first-child{
+            background:coral;
+        }
+        .pillar-card:nth-child(2){
+            background:yellow;
+        }
+        .pillar-card:nth-child(3){
+            background:teal;
+        }
+        .pillar-card:nth-child(4){
+            background:orange;
+        }
+
+        .pillar-card:hover {
+            background: var(--surface);
+        }
+
+        .pillar-number {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 17px;
+        }
+
+        .pillar-card h3 {
+            font-family: var(--font-body);
+            font-size: 23px;
+            line-height: 1.3;
+            margin-bottom: 13px;
+        }
+
+        .pillar-card p {
+            color: var(--charcoal);
+            font-size: 16px;
+            line-height: 1.85;
+        }
+
+        /* =====================================
+           5. ALO ACTIVITIES & GATHERINGS
+        ===================================== */
+        .gatherings {
+            padding: 75px 0;
+            background: var(--white);
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .gatherings-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .gatherings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--black);
+        }
+
+        .gathering-item {
+            padding: 28px 25px;
+            min-height: 165px;
+        }
+
+        .gathering-item + .gathering-item {
+            border-left: 1px solid var(--black);
+        }
+
+        .gathering-item .number {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .gathering-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .gathering-item p {
+            font-size: 14px;
+            color: var(--charcoal);
+        }
+
+        /* =====================================
+           6. LEADERSHIP & SIGN-UP
+           No photographs in this section.
+        ===================================== */
+        .connect-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .leader-card {
+            border: 1px solid var(--black);
+            padding: 30px;
+            background: var(--white);
+        }
+
+        .leader-initials {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--black);
+            border-radius: 50%;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .leader-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .leader-role {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .leader-verse {
+            border-left: 2px solid var(--black);
+            padding-left: 15px;
+            margin-bottom: 22px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-style: italic;
+        }
+
+        .leader-contact {
+            padding-top: 17px;
+            border-top: 1px solid var(--gray);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .leader-contact strong {
+            display: inline-block;
+            min-width: 65px;
+        }
+
+        .signup-card {
+            border: 1px solid var(--black);
+            padding: 32px;
+        }
+
+        .signup-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .signup-intro {
+            color: var(--charcoal);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 47px;
+            border: 1px solid var(--gray);
+            border-radius: 0;
+            padding: 11px 13px;
+            color: var(--black);
+            background: var(--white);
+            outline: none;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: var(--black);
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid var(--black);
+            background: var(--surface);
+            font-size: 13px;
+        }
+
+        
+        /* =====================================
+           8. RESPONSIVE DESIGN
+        ===================================== */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .signup-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .section {
+                padding: 65px 0;
+            }
+
+            .topbar-inner {
+                padding: 15px 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .breadcrumb {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 55px 0 65px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero-content {
+                padding-right: 0;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-card {
+                min-height: auto;
+            }
+
+            .gatherings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gathering-item {
+                min-height: auto;
+            }
+
+            .gathering-item + .gathering-item {
+                border-left: none;
+                border-top: 1px solid var(--black);
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .signup-card {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+        .past-section {
+      border-top: 1px solid #dfdfdf;
+      padding-top: 48px;
+      max-width:1180px;
+      margin:0 auto;
+    }
+    .past-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .past-grid a {
+      display: block;
+      overflow: hidden;
+      background: #f1f1f1;
+      border: 1px solid #dfdfdf;
+    }
+    .past-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+    .past-grid a:hover img {
+      transform: scale(1.025);
+      opacity: .88;
+    }
+    @media (max-width: 900px) {
+      .conference-section { grid-template-columns: 1fr; }
+      .conference-section img { min-height: 280px; }
+      .past-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      body.has-solid-header { padding-top: 96px; }
+      .conference-heading { padding: 34px 18px 20px; }
+      .conference-container { padding: 22px 18px 48px; }
+      .upcoming-grid { grid-template-columns: 1fr; }
+      .conference-section { gap: 28px; margin: 48px 0 55px; }
+      .past-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .past-section { padding-top: 36px; }
+    }
+    </style>
+</head>
+
+<body>
+
+    
+    <!-- ===== HEADER ===== -->
+  <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation bar -->
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item">
+          <a href="index.html">ABOUT US<span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="giving.html">Giving</a>
+            <a href="history.html">History</a>
+            <a href="in-the-news.html">In the News</a>
+            <a href="our-pastor.html">Our Pastor</a>
+            <a href="sabbath-services.html">Sabbath Services</a>
+            <a href="what-sda-believe.html">What SDAs Believe</a>
+            <a href="worship-with-us.html">Worship With Us</a>
+            <a href="potluck.html">Potluck &amp; Fellowship</a>
+            <a href="special-events.html">Special Events</a>
+            <a href="schools.html">Schools &amp; Education</a>
+            <a href="nearby-churches.html">Nearby SDA Churches</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.html">CALENDER</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="../ministries/health.html">Health Ministry</a>
+          
+            <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+           
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../giving.html">ONLINE GIVING</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">CONTACT US</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Inline Search -->
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+
+    <main>
+
+         <!--Hero Section-->
+   <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">EDUCATION</h1></div>
+      <div class="breadcrumbs"><a href="#">Home</a><span>/</span><b>EDUCATION</b></div>
+    </section>
+
+
+
+            <!-- 1. Introduction -->
+<section class="bg-white intro" data-aos="fade-up">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="intro-photo-grid">
+          <img src="https://i.pinimg.com/736x/cc/01/15/cc0115f01d5607e7cf67e1798825bdfa.jpg" alt="KSUSDA members serving together">
+          <img src="https://i.pinimg.com/736x/91/7d/cb/917dcbed5d4351018ed237265d26cf2c.jpg" alt="Church sanctuary prepared for worship">
+          <img src="https://i.pinimg.com/736x/66/dd/02/66dd024615d33176d4ed5a5b6056643e.jpg" alt="Church community gathered">
+          <img src="https://i.pinimg.com/736x/a8/3b/6b/a83b6bdb1ef43f9f47ff1a4b511c6d46.jpg" alt="Cross on a hillside">
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2 class="display-5 fw-semibold">WELFARE DEPARTMENT</h2>
+        <p>The Welfare Department of Kisii University Seventh-day Adventist Church (KSUSDA) exists to demonstrate the compassion of Christ through practical acts of love, mercy, and selfless service. Guided by the Holy Bible and the Spirit of Prophecy, we believe that caring for one another is an essential expression of genuine Christian faith. Our ministry reaches beyond the sanctuary to address the physical, emotional, social, and spiritual needs of our church family and the surrounding community.
+
+Through food and upkeep assistance, visitation of the sick and bereaved, Worthy Student support, and Dorcas community outreach, we seek to ensure that no member faces life's burdens alone. We serve without discrimination, protect the dignity of those we help, and encourage every member to become an instrument of God's love.
+</p>
+        <p><i>"Bear ye one another's burdens, and so fulfil the law of Christ." — Galatians 6:2 (KJV)</i></p>
+        <div class="hero-actions">
+                        <a href="#connect" class="btn btn-primary">
+                            Join Our Ministry
+                        </a>
+
+                        <a href="#pillars" class="btn btn-outline">
+                            Explore Our Initiatives
+                        </a>
+                    </div>
+      
+    </div>
+  </div>
+  </div>
+</section>
+
+
+
+      
+
+
+
+ <section class="campus-experience">
+      <div class="container">
+        <div class="campus-experience-heading">
+          <h2>Compassion in Action, Love in Service.</h2>
+          <p>At KSUSDA, we believe that the gospel must be demonstrated through more than words. True Christian welfare means recognizing human needs and responding with compassion, generosity, and practical support. Following Christ's example, our Welfare Department stands beside struggling students, visits those who are sick or grieving, supports financially disadvantaged members, and extends a helping hand to vulnerable families within the wider community. We seek to restore hope, preserve dignity, and remind every individual that they are valued and loved by God.</p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card">
+            <a class="image-link" href="https://i.pinimg.com/736x/22/2b/99/222b9964d32c3309bffe64811a8aeb8e.jpg" target="_blank" rel="noopener"><img src="https://i.pinimg.com/736x/81/21/e5/8121e50fcb326796056d696f286db6df.jpg" alt="Church members sharing food and essential supplies"></a>
+            <h3>Food & Upkeep Relief</h3>
+            <p>Inspired by Christ's compassion for the hungry and those in need, we extend practical assistance to members experiencing financial hardship. Through food support, essential supplies, and upkeep relief, we seek to ease the burden of daily living for students and families facing difficult circumstances. Whether someone is struggling to afford a meal, meet basic necessities, or navigate an unexpected financial challenge, our ministry responds with kindness, confidentiality, and respect. We believe that sharing what God has entrusted to us is an expression of Christian stewardship and brotherly love, ensuring that no member feels forgotten during a season of need.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/736x/0e/05/0a/0e050a4bb4f00b024304a67f7c456bd8.jpg" alt="Church members visiting and comforting others"></a>
+            <h3>Sick & Bereavement Visitation</h3>
+            <p>Following the example of Jesus, who ministered to the sick, comforted the sorrowful, and drew near to the brokenhearted, our visitation ministry provides spiritual encouragement and compassionate companionship to members experiencing illness, hospitalization, loss, or bereavement. Through personal visits, prayer, Scripture, emotional support, and practical assistance where possible, we remind our brothers and sisters that they are not alone in their moments of pain. We stand alongside grieving families, offer comfort to those mourning loved ones, and extend the warmth of the church family when it is needed most.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+          <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/05/9c/19/059c19b7585007bb52d529bff466dd38.jpg" alt="students donating food"></a>
+            <h3>Worthy Student Assistance</h3>
+            <p>We believe that financial hardship should not unnecessarily prevent a committed student from pursuing their God-given educational aspirations. Through the Worthy Student initiative, the Welfare Department seeks to identify and support deserving KSUSDA members facing genuine financial difficulties that threaten their academic progress. Subject to available resources and transparent committee assessment, assistance may include school fee contributions, emergency educational support, and guidance toward other available financial resources. Rooted in the biblical call to remember those in need, we uphold fairness, confidentiality, and dignity throughout the process, helping students continue their studies and prepare for meaningful service to God and humanity.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+            <article class="experience-card">
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/736x/13/2f/ea/132feabe57e4436fee52138d327dbb4a.jpg" alt="students donating food"></a>
+            <h3>Dorcas Community Outreach</h3>
+            <p>Inspired by the life of Dorcas, a faithful disciple remembered for her good works and acts of charity, our community outreach ministry extends Christ's love beyond the university church. We seek to identify vulnerable individuals and families within the surrounding community and respond through clothing donations, food distribution, material assistance, and acts of kindness. Working together as a church family, we encourage members to share their resources, talents, and time in uplifting those facing difficult circumstances. Through practical compassion and meaningful fellowship, we desire to make our faith visible, restore hope, and become a blessing to the communities around us.</p>
+            <a class="read-more" href="#">Read More</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+
+       
+
+        
+
+
+
+           
+<section class="conference-section">
+        <div>
+    
+          <p>As you navigate your journey at Kisii University, remember that you never have to carry life’s burdens alone within our university church family. Whether you are facing unexpected financial strain, recovering from illness, or looking for ways to serve neighbors in need, our Welfare Department is committed to walking alongside you—extending practical relief, heartfelt prayer, and Christlike compassion until Jesus returns. </p>
+                        <div class="hero-actions">
+                        <a href="#connect" class="btn btn-primary">
+                            Join ALO
+                        </a>
+
+                        <a href="#pillars" class="btn btn-outline">
+                            Explore Our Initiatives
+                        </a>
+                    </div>
+        </div>
+        <img src="https://i.pinimg.com/1200x/80/be/1a/80be1a223b9fc992fbe16e753c3230da.jpg" alt="Conference delegates gathered at a university event">
+      </section>
+
+
+        
+    </main>
+
+<!-- =====================================
+     3. CORE PILLARS
+     Text-only cards. No photographs.
+====================================== -->
+<section class="section pillars" id="pillars">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">True Education Philosophy</span>
+
+            <h2>What We Stand For</h2>
+            <p>
+                Reflecting the compassion of Christ through mercy, generosity, fellowship, and selfless service.
+            </p>
+        </div>
+
+        <div class="pillars-grid">
+
+            <article class="pillar-card">
+                <div class="pillar-number">01 / FELLOWSHIP</div>
+
+                <h3>Comfort</h3>
+
+                <p>
+                    Standing beside our brothers and sisters through illness, grief, financial struggles, and life's uncertainties, offering prayer, encouragement, companionship, and the assurance of Christian love.
+                </p>
+            </article>
+
+            <article class="pillar-card">
+                <div class="pillar-number">02 / COMPASSION</div>
+
+                <h3>Care</h3>
+
+                <p>
+                   Recognizing the needs of others and responding with genuine love, kindness, and practical assistance, following Christ's example of caring for the hungry, the sick, and the vulnerable.
+                </p>
+            </article>
+
+            <article class="pillar-card">
+                <div class="pillar-number">03 / GENEROSITY</div>
+
+                <h3>Sharing</h3>
+
+                <p>
+                    Practising faithful stewardship by willingly sharing our resources, time, talents, and blessings to uplift deserving students, support struggling families, and meet genuine human needs.
+                </p>
+            </article>
+
+            <article class="pillar-card">
+                <div class="pillar-number">04 / SERVICE</div>
+
+                <h3>Outreach</h3>
+
+                <p>
+                    Taking the love of Christ beyond the church walls through Dorcas ministries, community assistance, charitable initiatives, and compassionate service to those who need hope and support.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+    
+     <section class="life-quote">
+      <div class="container">
+        <blockquote>“Pure religion and undefiled before God and the Father is this, To visit the fatherless and widows in their affliction, and to keep himself unspotted from the world.”— James 1:27 (KJV)</blockquote>
+      </div>
+    </section>
+
+    
+  
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>KISII UNIVERSITY SEVENTH-DAY ADVENTIST</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254794487419">+254 794 487 419</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+   <!-- ==== Back to Top Button ==== -->
+    <button class="back-to-top" id="backToTopBtn" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div class="cookie-banner" role="alert">
+    <div class="cookie-inner">
+      <p>This site uses cookies to provide you with the best web experience.</p>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+        
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+    <!-- =====================================
+         7. JAVASCRIPT
+    ====================================== -->
+    <script>
+        AOS.init({ once: true, duration: 800, easing: 'ease-out', offset: 40 });
+        // Automatically update copyright year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Front-end form validation and feedback
+        const aloForm = document.getElementById("aloForm");
+        const formMessage = document.getElementById("formMessage");
+
+        aloForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!aloForm.checkValidity()) {
+                aloForm.reportValidity();
+                return;
+            }
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            formMessage.style.display = "block";
+            formMessage.textContent =
+                "Thank you, " + fullName +
+                "! Your interest in ALO has been received in this demo. " +
+                "Connect this form to the church database to receive actual registrations.";
+
+            aloForm.reset();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,161 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-  <title>Stewardship Department</title>
-  <!-- Bootstrap 5 + Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" /> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Search — Kisii University Seventh-day Adventist Church. Find pages, events, ministries, and more.">
-  <link rel="stylesheet" href="../css/styles.css">
-
-  <link rel="icon" type="image/png" href="../images/kisiilogo.png">
-  
-
-  
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Noto+Sans:wght@400;600;700&display=swap');
-
-    :root{
-     --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Noto Sans', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family:var(--font-body); background: #fff; color: #212121; overflow-x: hidden;font-size:1.15rem;line-height:1.55; }
-    h1, h2, h3, h4, h5 { font-weight: 500; letter-spacing: -0.02em;font-family:var(--font-body);font-weight:700; }
-    section { padding: 4.5rem 0; }
-    .bg-light-gray { background: #F5F5F5; }
-    .bg-charcoal { background: #212121; color: #f5f5f5; }
-    .text-charcoal { color: #212121; }
-    .text-medium-gray { color: #424242; }
-
-    /* buttons */
-    .btn-outline-charcoal { border: 1.5px solid #212121; color: #212121; transition: all 0.25s; }
-    .btn-outline-charcoal:hover { background: #212121; color: #fff; transform: scale(1.02); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
-    .btn-charcoal { background: #212121; color: #fff; border: none; transition: all 0.25s; }
-    .btn-charcoal:hover { background: #424242; transform: scale(1.03); box-shadow: 0 10px 24px rgba(0,0,0,0.15); color: #fff; }
-
-    /* gallery */
-    .gallery-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; }
-    .gallery-item img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.4s; }
-    .gallery-item:hover img { transform: scale(1.08); }
-    .gallery-item .overlay { position: absolute; inset: 0; background: rgba(33,33,33,0.3); opacity: 0; transition: 0.3s; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.8rem; }
-    .gallery-item:hover .overlay { opacity: 1; }
-
-  
-
-    /* form glass */
-    .glass-form { background: rgba(255,255,255,0.75); backdrop-filter: blur(4px); border-radius: 24px; padding: 2rem 2rem; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.02); }
-    .form-floating > .form-control:focus { border-color: #424242; box-shadow: 0 0 0 0.2rem rgba(66,66,66,0.2); }
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/styles.css">
     
-    /* back to top */
-    .back-top { position: fixed; bottom: 28px; right: 28px; background: #212121; color: #fff; border: none; width: 48px; height: 48px; border-radius: 48px; font-size: 1.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.12); transition: 0.2s; z-index: 99; display: none; align-items: center; justify-content: center; }
-    .back-top:hover { background: #424242; transform: scale(1.04); }
-
-    /* fade helpers */
-    .fade-in-section { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .fade-in-section.visible { opacity: 1; transform: translateY(0); }
-
-    /* alt blocks */
-    .alt-block { padding: 2.5rem 0; border-bottom: 1px solid #eee; }
-    .alt-block:last-of-type { border-bottom: none; }
-    .alt-block img { border-radius: 16px; width: 100%; height: 280px; object-fit: cover; transition: transform 0.4s; }
-    .alt-block img:hover { transform: scale(1.02); }
-
-    /* responsive */
-    @media (max-width: 768px) {
-      section { padding: 3rem 0; }
-      .timeline-line { height: 24px; }
-      .alt-block img { height: 200px; }
-    }
-
-    :root {
-      --vol-ink: #17212b;
-      --vol-muted: #68727d;
-      --vol-red: #a0183b;
-      --vol-navy: #142131;
-      --vol-soft: #f6f7f8;
-      --vol-line: #e7e9ec;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      background: #fff;
-      color: var(--vol-ink);
-      font-size: 16px;
-      line-height: 1.7;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      color: var(--vol-ink);
-      font-family: var(--font-heading);
-      font-weight: 500;
-      letter-spacing: 0;
-      line-height: 1.15;
-    }
-    section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
-    .container { max-width: 1140px; }
-    .bg-light-gray { background: var(--vol-soft); }
-    .bg-charcoal { background: var(--vol-navy) !important; color: #fff; }
-    .text-charcoal { color: var(--vol-red) !important; }
-    .text-medium-gray { color: var(--vol-muted) !important; }
-
-    
-  
-    .volunteer-intro { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
-    .volunteer-intro h2,
-    .volunteer-opportunities h2,
-    .volunteer-process h2,
-    .volunteer-testimonials h2,
-    .volunteer-faq h2 {
-      font-size: clamp(2.25rem, 4vw, 3.2rem);
-      margin-bottom: 1rem;
-    }
-    .volunteer-intro .lead { color: var(--vol-muted); font-size: 1rem; }
-    .volunteer-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .volunteer-photo-grid img {
-      width: 100%;
-      height: clamp(135px, 18vw, 205px);
-      object-fit: cover;
-      border-radius: 0;
-    }
-    .volunteer-intro .row > div:last-child .row { margin-top: 2rem !important; }
-    .volunteer-intro .row > div:last-child .row p { color: var(--vol-ink); font-size: 0.88rem; }
-
-    .volunteer-opportunities { background: #fff; }
-    .volunteer-opportunities .ministry-card {
-      border: 1px solid var(--vol-line);
-      border-top: 3px solid var(--vol-red);
-      border-radius: 0;
-      box-shadow: 0 8px 26px rgba(23,33,43,0.045);
-    }
-    .volunteer-opportunities .ministry-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 34px rgba(23,33,43,0.09);
-    }
-    .volunteer-opportunities .ministry-card img { height: 205px; }
-    .volunteer-opportunities .ministry-card h5 { font-size: 1.45rem; }
-   
-
-    /* =========================================
-           5. CORE PILLARS / PHOTO CARDS
-        ========================================= */
-
-        .pillars-section {
-            background: var(--light-gray);
-            border-top: var(--soft-border);
-            border-bottom: var(--soft-border);
-        }
-
+    <style>
         .three-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -199,13 +50,14 @@
         .card-content h3 {
             font-family: var(--heading-font);
             font-size: 1.5rem;
-            line-height: 1.35;
             margin-bottom: 12px;
         }
 
         .card-content p {
-            color: var(--charcoal);
-            font-size: 0.96rem;
+            color: #142131;
+            font-size: 15px;
+            letter-spacing:0;
+            line-height:1.75;
         }
      /* =========================================
            6. VIDEO GALLERY
@@ -290,7 +142,7 @@
         }
 
         .video-link {
-            font-size: 0.76rem;
+            font-size: 0.96rem;
             font-weight: 700;
             text-decoration: underline;
             text-underline-offset: 4px;
@@ -299,446 +151,174 @@
         .video-link:hover {
             opacity: 0.6;
         }
-        /* =========================================
-           7. NATURAL REMEDIES
-        ========================================= */
 
-        .remedies-section {
-            border-top: gray;
-            font-family:var(--font-body);
-        }
+        .life-quote {
+      padding: 70px 0;
+      color: #fff;
+      background: linear-gradient(120deg, rgba(0,107,117,.96), rgba(21,56,66,.96)), url("../images/ksuda.jpeg") center / cover no-repeat;
+      text-align: center;
+    }
+    .life-quote blockquote {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #fff;
+      font-family: Georgia, serif;
+      font-size: clamp(21px, 3vw, 32px);
+      line-height: 1.55;
+    }
+    .life-quote cite {
+      display: block;
+      margin-top: 18px;
+      color: rgba(255,255,255,.78);
+      font-size: .78rem;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
 
-        .remedy-card {
-            background: #fff;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            transition: background 0.25s ease;
-        }
-
-        .remedy-card:hover {
-            background: var(--light-gray);
-        }
-
-        .remedy-photo {
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            border-bottom: var(--border);
-        }
-
-        .remedy-content {
-            padding: 4px;
-            flex: 1;
-        }
-
-        .category-tag {
-            display: inline-block;
-            border: 1px solid var(--black);
-            padding: 5px 9px;
-            margin-bottom: 14px;
-            font-size: 0.84rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .remedy-content h3 {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            line-height: 1.35;
-            margin-bottom: 12px;
-        }
-
-        .remedy-content p {
-            color: var(--charcoal);
-            font-size: 0.85rem;
-        }
-
-        .remedy-note {
-            margin-top: 23px;
-            padding: 13px 16px;
-            border-left: 3px solid var(--black);
-            background: var(--light-gray);
-            color: var(--charcoal);
-            font-size: 0.87rem;
-        }
-
-        /* =========================================
-           8. RESOURCES
-        ========================================= */
-
-        .resources-section {
-            padding-top: 25px;
-        }
-
-        .resources-container {
-            padding: 42px;
-            border: var(--soft-border);
-            background: var(--light-gray);
-        }
-
-        .resource-list {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
-
-        .resource-item {
-            min-height: 205px;
-            display: flex;
-            flex-direction: column;
-            padding: 22px;
-            background: var(--white);
-            border: var(--border);
-        }
-
-        .resource-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .document-icon {
-            width: 36px;
-            height: 36px;
-        }
-
-        .document-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: var(--black);
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .file-tag {
-            border: 1px solid var(--gray);
-            padding: 4px 8px;
-            font-size: 0.65rem;
-            font-weight: 800;
-        }
-
-        .resource-item h3 {
-            font-size: 0.92rem;
-            line-height: 1.5;
-            margin-bottom: 18px;
-        }
-
-        .download-link {
-            margin-top: auto;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .resources-action {
-            display: flex;
-            justify-content: center;
-            margin-top: 30px;
-        }
-        @media (max-width: 900px) {
-            .hero-grid {
-                gap: 30px;
-            }
-
-            .three-grid,
-            .resource-list {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .join-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .resources-container {
-                padding: 28px;
-            }
-        }
-
-        @media (max-width: 650px) {
-            .section {
-                padding: 60px 0;
-            }
-
-            .topbar-content {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .breadcrumb {
-                font-size: 0.7rem;
-            }
-
-            .hero {
-                padding: 45px 0 55px;
-            }
-
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
-
-            .hero h1 {
-                font-size: 2.8rem;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-            }
-
-            .three-grid,
-            .resource-list,
-            .join-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .resources-container {
-                padding: 22px 16px;
-            }
-
-            .leader-card,
-            .signup-card {
-                padding: 24px;
-            }
-
-            .footer-content {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .footer-links {
-                gap: 13px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-            }
-        }
     </style>
-  </style>
 </head>
-<body class="department-page">
+<body>
 
+    <!-- ===== HEADER ===== -->
   <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
     <div class="header-top">
       <div class="header-logo">
-        <a href="index.php" aria-label="Kisii University SDA Church Home">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
           <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
           <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
         </a>
       </div>
       <div class="header-right-top">
-        <a href="giving.html" class="giving-pill giving-pill-desktop">❤️ Giving</a>
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
         <div class="header-social-icons">
-          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
         </div>
       </div>
     </div>
+    <!-- Navigation bar -->
     <nav class="header-nav" aria-label="Primary Navigation">
       <div class="desktop-nav">
         <div class="nav-item">
-          <a href="about/index.html">About Us <span class="chevron-down">▾</span></a>
+          <a href="index.html">ABOUT US<span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
-            <a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a>
+            <a href="giving.html">Giving</a>
+            <a href="history.html">History</a>
+            <a href="in-the-news.html">In the News</a>
+            <a href="our-pastor.html">Our Pastor</a>
+            <a href="sabbath-services.html">Sabbath Services</a>
+            <a href="what-sda-believe.html">What SDAs Believe</a>
+            <a href="worship-with-us.html">Worship With Us</a>
+            <a href="potluck.html">Potluck &amp; Fellowship</a>
+            <a href="special-events.html">Special Events</a>
+            <a href="schools.html">Schools &amp; Education</a>
+            <a href="nearby-churches.html">Nearby SDA Churches</a>
           </div>
         </div>
-        <div class="nav-item"><a href="events.html">Calendar</a></div>
         <div class="nav-item">
-          <a href="ministries/index.html">Ministries <span class="chevron-down">▾</span></a>
+          <a href="../events.html">CALENDER</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
           <div class="desktop-dropdown">
-            <a href="ministries/health.html">Health Ministry</a>
-            <a href="ministries/new-zion.html">New Zion</a>
-            <a href="ministries/christ-messengers.html">Christ Messengers</a>
-            <a href="ministries/first-fruits.html">First Fruits</a>
+            <a href="../ministries/health.html">Health Ministry</a>
+          
+            <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+           
           </div>
         </div>
-        <div class="nav-item"><a href="giving.html">Online Giving</a></div>
-        <div class="nav-item"><a href="contact.html">Contact Us</a></div>
+        <div class="nav-item">
+          <a href="../giving.html">ONLINE GIVING</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">CONTACT US</a>
+        </div>
       </div>
       <div class="nav-actions">
-        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
       </div>
+      <!-- Inline Search -->
       <div class="header-search-inline" role="search">
-        <form action="search.html" method="get"><input type="text" name="s" placeholder="Search..." aria-label="Search"><button type="submit" aria-label="Search">🔍</button></form>
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
       </div>
     </nav>
   </header>
-  <div class="menu-overlay" aria-hidden="true"></div>
-  <nav class="slide-menu" role="navigation" aria-label="Mobile Navigation">
-    <div class="menu-header"><button class="menu-close-btn" aria-label="Close Menu">&times;</button></div>
-    <div class="menu-search"><form action="search.html" method="get"><input type="text" name="s" placeholder="Search..." aria-label="Search"><button type="submit" aria-label="Search">🔍</button></form></div>
-    <div class="menu-giving"><a href="giving.html" class="giving-pill">❤️ Giving</a></div>
-    <div class="menu-nav">
-      <div class="menu-nav-item">
-        <div class="menu-nav-link"><a href="about/index.html" style="color:inherit;text-decoration:none;flex:1;">About Us</a><button class="menu-chevron" aria-label="Expand About Us submenu">▼</button></div>
-        <div class="menu-submenu"><a href="about/giving.html">Giving</a><a href="about/history.html">History</a><a href="about/in-the-news.html">In the News</a><a href="about/our-pastor.html">Our Pastor</a><a href="about/sabbath-services.html">Sabbath Services</a><a href="about/what-sda-believe.html">What SDAs Believe</a><a href="about/worship-with-us.html">Worship With Us</a><a href="about/potluck.html">Potluck &amp; Fellowship</a><a href="about/special-events.html">Special Events</a><a href="about/schools.html">Schools &amp; Education</a><a href="about/nearby-churches.html">Nearby SDA Churches</a></div>
-      </div>
-      <div class="menu-nav-item"><a href="events.html" class="menu-nav-link">Calendar</a></div>
-      <div class="menu-nav-item">
-        <div class="menu-nav-link"><a href="ministries/index.html" style="color:inherit;text-decoration:none;flex:1;">Ministries</a><button class="menu-chevron" aria-label="Expand Ministries submenu">▼</button></div>
-        <div class="menu-submenu">
-             <a href="ministries/health.html">Health Ministry</a>
-            <a href="ministries/new-zion.html">New Zion</a>
-            <a href="ministries/christ-messengers.html">Christ Messengers</a>
-            <a href="ministries/first-fruits.html">First Fruits</a>
+
+
+    <!--Hero Section-->
+   <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">Health & Wellness</h1></div>
+      <div class="breadcrumbs"><a href="#">Home</a><span>/</span><b>Health</b></div>
+    </section>
+
+
+<section class="conference-section">
+        <div>
+          <h2>Health Department</h2>
+          <p>At Kisii University Seventh-day Adventist Church, the Health Ministries Department focuses on preventive care, lifestyle restoration, and Christ-centered compassion—ministering to the whole person rather than merely addressing isolated symptoms. Grounded in the biblical truth that our bodies are temples of the Holy Spirit (1 Corinthians 6:19–20) and God’s wish "that you may enjoy good health and that all may go well with you, even as your soul is getting along well" (3 John 1:2), we equip university students and the wider Kisii community with practical, affordable ways to protect and restore their well-being. </p>
         </div>
-      </div>
-      <div class="menu-nav-item"><a href="giving.html" class="menu-nav-link">Online Giving</a></div>
-      <div class="menu-nav-item"><a href="contact.html" class="menu-nav-link">Contact Us</a></div>
-      <div class="menu-nav-item"><a href="announcements.html" class="menu-nav-link">Announcements</a></div>
-      <div class="menu-nav-item"><a href="livestream.html" class="menu-nav-link">Livestream</a></div>
-      <div class="menu-nav-item"><a href="bulletin.html" class="menu-nav-link">Bulletin</a></div>
-      <div class="menu-nav-item"><a href="food.html" class="menu-nav-link">Food Assistance</a></div>
-    </div>
-    <div class="menu-footer">
-      <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
-      <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-    </div>
-  </nav>
-<!-- Back to top -->
-<button id="backTopBtn" class="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+        <img src="https://i.pinimg.com/1200x/df/ef/2f/dfef2fafdab070ccb9d6a25fab12ab3c.jpg" alt="Conference delegates gathered at a university event">
+      </section>
 
-<!-- HERO SLIDER -->
-<section class="hero-slider department-hero" id="heroSlider" aria-label="Volunteer opportunities">
-  <div class="hero-slide active ken-burns" style="background-image: url('https://i.pinimg.com/1200x/20/62/52/20625264ba016b74505de847c8a6463b.jpg');">
-    <div class="overlay"></div>
-    <div class="hero-content">
-      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
-      <h1>God's Ownership</h1>
-      <p>Psalm 24:1: "The earth is the Lord's, and everything in it, the world, and all who live in it</p>
-      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
-    </div>
-  </div>
-  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/736x/25/41/7d/25417d8de1d0ba683d574851598b54f1.jpg');">
-    <div class="overlay"></div>
-    <div class="hero-content">
-      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
-      <h1>Tithes and Offering</h1>
-      <p>Malachi 3:10: "Bring the whole tithe into the storehouse, that there may be food in my house. Test me in this," says the Lord Almighty, "and see if I will not throw open the floodgates of heaven and pour out so much blessing that there will not be room enough to store it.</p>
-      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
-    </div>
-  </div>
-  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/25/25/1b/25251b4f67ed5294d58ff6acf8a87ade.jpg');">
-    <div class="overlay"></div>
-    <div class="hero-content">
-      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
-      <h1>Character Growth</h1>
-      <p>Romans 5:3–4: "We also glory in our sufferings, because we know that suffering produces perseverance; perseverance, character; and character, hope</p>
-      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
-    </div>
-  </div>
-  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/3c/d9/1f/3cd91f80fcf87d8c2d24a61af7d5ab64.jpg');">
-    <div class="overlay"></div>
-    <div class="hero-content">
-      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
-      <h1>Stewardship over Ownership</h1>
-      <p>1 Peter 4:10 – Calls believers to use whatever gifts they have received to serve others as faithful stewards of God's grace.</p>
-      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
-    </div>
-  </div>
-  <button class="slider-btn prev" id="prevSlide" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
-  <button class="slider-btn next" id="nextSlide" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
-  <div class="slider-indicators" id="sliderIndicators"></div>
-</section>
+    <!--Cards for what we do-->
 
-<!-- 1. Introduction -->
-<section class="bg-white volunteer-intro" data-aos="fade-up">
-  <div class="container">
-    <div class="row g-5 align-items-center flex-lg-row-reverse">
-      <div class="col-lg-6" data-aos="fade-right">
-        <div class="volunteer-photo-grid">
-          <img src="https://i.pinimg.com/1200x/1f/ec/e9/1fece9010ca01d261482c82eb836385f.jpg" alt="KSUSDA members serving together">
-          <img src="https://i.pinimg.com/736x/c6/35/e4/c635e4e12693dd26fa1f0d20fe6f2de3.jpg" alt="Church sanctuary prepared for worship">
-          <img src="https://i.pinimg.com/736x/fc/e5/43/fce5431c10263774d5119e1cadf0d34f.jpg" alt="Church community gathered">
-          <img src="https://i.pinimg.com/736x/1f/57/b8/1f57b81cc74cf4db8d747b94087bd9bf.jpg" alt="Cross on a hillside">
-        </div>
-      </div>
-      <div class="col-lg-6" data-aos="fade-left">
-        <h2 class="display-5 fw-semibold">HEALTH DEPARTMENT</h2>
-        <p>The Stewardship Department at KSUSDA was established under the counsel of the Holy Bible and the Spirit of Prophecy to nurture a spirit of faithfulness and holistic devotion within our university church family. Grounded in the truth that everything belongs to God, our stewardship ministry is dedicated to educating and inspiring students and members to honor the Lord with their time, talents, temple, and treasures, fostering a culture of cheerful giving and responsible management for the advancement of His kingdom.</p>
-        <p><i>Moreover it is required in stewards, that a man be found faithful." — 1 Corinthians 4:2 (KJV)"</i></p>
-        <div class="hero-buttons">
-
-                        <a href="#join" class="btn btn-black">
-                            Join This Department
-                        </a>
-
-                        <!-- Replace with the actual video gallery or playlist -->
-                        <a href="#expos" class="btn btn-outline">
-                            Watch Past Expos
-                        </a>
-
-                    </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-   <section class="campus-experience">
-  
+     <section class="campus-experience">
       <div class="container">
         <div class="campus-experience-heading">
-          <h2>What We Do — Our Mission in Action</h2>
-          <p>Operating under Kisii University SDA Church, the Health Department creates opportunities for health education, prevention, healthy choices, and practical service to both the university family and the surrounding community. From student wellness seminars to community medical camps, we put Christ’s healing ministry into everyday action.</p>
+          <h2>Life at Kisii University SDA Church</h2>
+          <p>Kisii University SDA Church is a growing community of students and staff who come together to worship God, study His Word, and serve others. Through fellowship activities, outreach, prayer, and annual spiritual events, our church nurtures faith, friendship, and meaningful service both on campus and in the wider Kisii community.</p>
         </div>
 
         <div class="experience-grid">
           <article class="experience-card">
-            <a class="image-link" href="https://i.pinimg.com/736x/22/2b/99/222b9964d32c3309bffe64811a8aeb8e.jpg" target="_blank" rel="noopener"><img src="https://i.pinimg.com/736x/d1/dd/70/d1dd7046666513cb0aa2ec1b37d4e175.jpg" alt="Cultural week"></a>
-            <h3>Free Campus Medical & Wellness Camps</h3>
-            <p>We organize health outreach activities that encourage preventive care and healthy living. Students and community members can access basic wellness education and screening opportunities through organized camps.</p>
-            <a href="#">Read More</a>
+            <a class="image-link" href="https://i.pinimg.com/736x/22/2b/99/222b9964d32c3309bffe64811a8aeb8e.jpg" target="_blank" rel="noopener"><img src="https://i.pinimg.com/736x/22/2b/99/222b9964d32c3309bffe64811a8aeb8e.jpg" alt="Cultural week"></a>
+            <h3>Free Campus Medical Camp</h3>
+            <p>In Kisii University Seventh-day Adventist Church, we organize free medical camps to follow the example of Jesus Christ, who ministered to both the physical suffering and spiritual needs of the people around Him. Scripture reminds us that "Jesus went throughout Galilee, teaching in their synagogues, proclaiming the good news of the kingdom, and healing every disease and sickness among the people" (Matthew 4:23). Grounded in this calling and the Seventh-day Adventist commitment to holistic health, our medical outreach exists to bring compassionate, accessible care to university students and the wider Kisii community at no cost.</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
 
           <article class="experience-card">
-            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/87/44/ca/8744ca68e85dd3116509cc738606c15e.jpg" alt="Cultural Week"></a>
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/IMG_0697-900x500.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/736x/aa/dc/09/aadc09f4c8ebc2a2a5b227d3b181484e.jpg" alt="Cultural Week"></a>
             <h3>Plant-Based Nutrition & Healthy Living Seminars</h3>
-            <p>We share practical knowledge about balanced nutrition, affordable plant-based meals, and healthy daily habits. Our seminars help students make informed lifestyle choices within their budgets.</p>
-            <a href="#">Read More</a>
+            <p>In Kisii University Seventh-day Adventist Church, we organize Plant-Based Nutrition and Healthy Living Seminars to empower students and the surrounding Kisii community with practical, affordable, and science-backed ways to care for their bodies. Rooted in the Seventh-day Adventist health message and the biblical principle that "whether you eat or drink or whatever you do, do it all for the glory of God" (1 Corinthians 10:31), these seminars show how simple daily choices can prevent lifestyle diseases and boost energy, focus, and longevity.</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
 
           <article class="experience-card">
-            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/4f/f6/8c/4ff68c0f659b2844fa2c642b3fdff82f.jpg" alt="Diversity Week"></a>
-            <h3>Mental Health & Temperance Awareness Forums</h3>
-            <p>We promote awareness of mental well-being, stress management, and balanced living. Through discussions and peer support, we encourage responsible choices and timely access to qualified help.</p>
-           <a href="#">Read More</a>
+            <a class="image-link" href="https://ueab.ac.ke/wp-content/uploads/2023/06/Events-Diversity-4.png" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/65/70/33/6570333bd7de843d7958fb9850c5cc66.jpg" alt="Diversity Week"></a>
+            <h3>Mental Health & Temperance Awareness Forums </h3>
+            <p>In Kisii University Seventh-day Adventist Church, we organize Mental Health and Temperance Awareness Forums to create a safe, stigma-free space where students and the wider Kisii community can find practical support, clarity, and hope for emotional well-being. Guided by the Seventh-day Adventist commitment to holistic health and the biblical truth that "God has not given us a spirit of fear, but of power and of love and of a sound mind" (2 Timothy 1:7), these forums address the real pressures of university life and daily living with compassion and wisdom..</p>
+            <a class="read-more" href="#">Read More</a>
           </article>
 
-          
         </div>
       </div>
     </section>
 
-    <!-- =========================================
-             4. PAST EXPOS AND VIDEO GALLERY
-        ========================================== -->
-
-        <section class="section video-section" id="expos">
+    <!--Expos-->
+    <section class="section video-section" id="expos">
             <div class="container">
-
                 <div class="section-heading">
-                    <span class="eyebrow">Our Work in Pictures and Film</span>
+                   
                     <h2>Expos & Outreach in Action</h2>
                     <p>
                         Watch highlights from previous campus health
@@ -746,22 +326,16 @@
                         community medical missionary outreaches.
                     </p>
                 </div>
-
-
                 <div class="three-grid">
-
                     <!-- VIDEO 1 -->
                     <article class="video-card">
-
                         <a
                             href="https://www.youtube.com/watch?v=GFOA8syzMdc"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="video-thumbnail"
                             aria-label="Watch Kisii University Annual Health Expo Highlights">
-
-                            <!-- YouTube thumbnail with Unsplash fallback -->
-                            <img
+<img
                                 src="https://img.youtube.com/vi/GFOA8syzMdc/hqdefault.jpg"
                                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85';"
                                 alt="Kisii University health expo video thumbnail"
@@ -774,7 +348,7 @@
 
                         <div class="video-info">
                             <h3>Kisii University Annual Health Expo Highlights</h3>
-                            <p class="video-meta">Campus Health Expo · [Insert Year]</p>
+                            <p class="video-meta">Highlights from our Health Expo at Kisii University SDA Church! 🌿🩺 From free basic health screenings and NEWSTART natural lifestyle demos to plant-based nutrition tips, mental wellness support, and prayer—our Health Ministries Department is dedicated to caring for the whole person: body, mind, and spirit (3 John 1:2).</p>
 
                             <a
                                 href="https://www.youtube.com/watch?v=GFOA8syzMdc"
@@ -811,7 +385,7 @@
 
                         <div class="video-info">
                             <h3>Community Medical Missionary Outreach</h3>
-                            <p class="video-meta">Community Outreach · [Insert Year]</p>
+                            <p class="video-meta">Bringing compassionate healthcare directly to our neighbors in Kisii! Join our volunteer medical team and student health professionals for free health checkups, medical consultations, preventive wellness tips, and prayer—sharing Christ’s love through practical care for body, mind, and spirit.</p>
 
                             <a
                                 href="https://www.youtube.com/watch?v=Xoi1QhzDHOU"
@@ -848,9 +422,7 @@
 
                         <div class="video-info">
                             <h3>Healthy Student Cooking Demonstration</h3>
-                            <p class="video-meta">Nutrition Workshop · [Insert Year]</p>
-
-                            <a
+                            <p class="video-meta">Experience holistic wellness in action with free health screenings, plant-based nutrition demos, natural NEWSTART lifestyle tips, mental health support, and prayer—open to all campers and neighbors.</p>                            <a
                                 href="https://www.youtube.com/watch?v=5ToiyQOpZEM"
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -858,296 +430,46 @@
                                 Watch on YouTube &rarr;
                             </a>
                         </div>
-
                     </article>
-
                 </div>
-
             </div>
         </section>
 
 
-
-
-
-
-        <!-- =========================================
-             5. NATURAL REMEDIES AND WHOLISTIC CARE
-        ========================================== -->
-
-        <section class="section remedies-section" id="all-remedies">
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="eyebrow">Natural Living Education</span>
-
-                    <h2>Natural Remedies & Wholistic Care</h2>
-
-                    <p>
-                        Explore simple, evidence-informed lifestyle
-                        practices and traditional hydrotherapy and
-                        herbal principles for responsible everyday
-                        wellness education.
-                    </p>
-
-                    <div class="remedy-note">
-                        <strong>Important:</strong>
-                        These resources are educational and do not
-                        replace professional medical advice, diagnosis,
-                        or treatment. Natural products can cause side
-                        effects and interact with medicines.
-                    </div>
-                </div>
-
-
-                <div class="three-grid">
-
-                    <!-- REMEDY 1 -->
-                    <article class="remedy-card">
-
-                        <div class="remedy-photo">
-                            <!-- REPLACE WITH REAL HYDROTHERAPY PHOTO -->
-                            <img
-                                src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85"
-                                alt="Water and spa setting illustrating hydrotherapy"
-                                loading="lazy">
-                        </div>
-
-                        <div class="remedy-content">
-
-                            <span class="category-tag">Hydrotherapy</span>
-
-                            <h3>Contrast Hydrotherapy for Circulation & Fatigue</h3>
-
-                            <p>
-                                Learn about the traditional use of
-                                alternating warm and cool water as
-                                part of hydrotherapy education.
-                                Temperature-based treatments are not
-                                suitable for everyone, particularly
-                                people with circulation, heart, or
-                                sensation problems.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- REMEDY 2 -->
-                    <article class="remedy-card">
-
-                        <div class="remedy-photo">
-                            <!-- REPLACE WITH REAL HERBAL INFUSION PHOTO -->
-                            <img
-                                src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85"
-                                alt="Herbal tea and natural ingredients"
-                                loading="lazy">
-                        </div>
-
-                        <div class="remedy-content">
-
-                            <span class="category-tag">Herbal Infusion</span>
-
-                            <h3>Ginger, Lemon & Garlic Immune Support Infusion</h3>
-
-                            <p>
-                                Ginger, lemon, and garlic can add
-                                flavor and variety to a balanced diet.
-                                An infusion can be enjoyed as a
-                                beverage, but it should not be treated
-                                as a proven way to prevent or cure
-                                infections.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- REMEDY 3 -->
-                    <article class="remedy-card">
-
-                        <div class="remedy-photo">
-                            <!-- REPLACE WITH REAL SAFE HYDRATION PHOTO -->
-                            <img
-                                src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=85"
-                                alt="Clear drinking water in a glass"
-                                loading="lazy">
-                        </div>
-
-                        <div class="remedy-content">
-
-                            <span class="category-tag">Digestive Care</span>
-
-                            <h3>Activated Charcoal & Pure Water Relief</h3>
-
-                            <p>
-                                Learn why clean drinking water and
-                                adequate hydration are important for
-                                everyday health. Activated charcoal
-                                has specific medical uses under
-                                professional supervision, but it can
-                                interfere with medicines and is not
-                                a routine digestive remedy.
-                            </p>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-
-                <!-- Link this button to the full natural remedies page -->
-                <a href="#all-remedies" class="btn btn-outline btn-center">
-                    View More Natural Remedies &rarr;
-                </a>
-
-            </div>
-        </section>
-
-
-        <!-- =========================================
-             6. FEATURED HEALTH RESOURCES
-        ========================================== -->
-
-        <section class="section resources-section" id="resources">
-            <div class="container">
-
-                <div class="resources-container">
-
-                    <div class="section-heading">
-                        <span class="eyebrow">Learn and Grow</span>
-                        <h2>Health Resources & Guides</h2>
-
-                        <p>
-                            Practical learning materials to support
-                            healthy decisions in campus life and beyond.
-                        </p>
-                    </div>
-
-
-                    <div class="resource-list">
-
-                        <!-- RESOURCE 1 -->
-                        <article class="resource-item">
-
-                            <div class="resource-top">
-
-                                <div class="document-icon">
-                                    <svg viewBox="0 0 40 40" aria-hidden="true">
-                                        <path d="M9 4h15l8 8v24H9V4Z"/>
-                                        <path d="M24 4v9h8"/>
-                                        <path d="M14 21h12M14 26h12M14 31h8"/>
-                                    </svg>
-                                </div>
-
-                                <span class="file-tag">PDF</span>
-
-                            </div>
-
-                            <h3>The Eight Laws of Health (NEWSTART) Campus Guide</h3>
-
-                            <!-- Replace with the real PDF file path -->
-                            <a
-                                href="assets/resources/newstart-campus-guide.pdf"
-                                class="download-link"
-                                download>
-                                Download PDF &darr;
-                            </a>
-
-                        </article>
-
-
-                        <!-- RESOURCE 2 -->
-                        <article class="resource-item">
-
-                            <div class="resource-top">
-
-                                <div class="document-icon">
-                                    <svg viewBox="0 0 40 40" aria-hidden="true">
-                                        <path d="M9 4h15l8 8v24H9V4Z"/>
-                                        <path d="M24 4v9h8"/>
-                                        <path d="M14 21h12M14 26h12M14 31h8"/>
-                                    </svg>
-                                </div>
-
-                                <span class="file-tag">PDF</span>
-
-                            </div>
-
-                            <h3>Student Stress & Exam Wellness Checklist</h3>
-
-                            <a
-                                href="assets/resources/student-stress-checklist.pdf"
-                                class="download-link"
-                                download>
-                                Download PDF &darr;
-                            </a>
-
-                        </article>
-
-
-                        <!-- RESOURCE 3 -->
-                        <article class="resource-item">
-
-                            <div class="resource-top">
-
-                                <div class="document-icon">
-                                    <svg viewBox="0 0 40 40" aria-hidden="true">
-                                        <path d="M9 4h15l8 8v24H9V4Z"/>
-                                        <path d="M24 4v9h8"/>
-                                        <path d="M14 21h12M14 26h12M14 31h8"/>
-                                    </svg>
-                                </div>
-
-                                <span class="file-tag">PDF</span>
-
-                            </div>
-
-                            <h3>Affordable Plant-Based Student Meal Planner</h3>
-
-                            <a
-                                href="assets/resources/plant-based-meal-planner.pdf"
-                                class="download-link"
-                                download>
-                                Download PDF &darr;
-                            </a>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- Link this button to the main resources archive -->
-                    <div class="resources-action">
-                        <a href="#all-resources" class="btn btn-black">
-                            View All Resources &rarr;
-                        </a>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-
-
-
- <footer class="site-footer" role="contentinfo">
+    
+     <section class="life-quote">
+      <div class="container">
+        <blockquote>“Our goal is to provide and advance a wholistic quality Adventist education that develops people of faith, knowledge and purpose for service to God and humanity.”</blockquote>
+      </div>
+    </section>
+
+    
+  
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-main">
         <div class="footer-info">
-          <h4>Kisii University Seventh-day Adventist Church</h4>
-          <p><a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br><a href="tel:+254794487419">+254 794 487 419</a></p>
-          <p style="margin-top: 0.25rem;"><a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a></p>
+          <h4>KISII UNIVERSITY SEVENTH-DAY ADVENTIST</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254794487419">+254 794 487 419</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
           <div class="footer-social">
-            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
-            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
           </div>
         </div>
-        <div class="footer-sda-logo"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;"></div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
       </div>
       <div class="footer-bottom">
         <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
@@ -1155,81 +477,24 @@
       </div>
     </div>
   </footer>
+
+   <!-- ==== Back to Top Button ==== -->
+    <button class="back-to-top" id="backToTopBtn" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+  <!-- ===== COOKIE BANNER ===== -->
   <div class="cookie-banner" role="alert">
     <div class="cookie-inner">
       <p>This site uses cookies to provide you with the best web experience.</p>
-      <div class="cookie-buttons"><button class="cookie-accept">Accept</button><button class="cookie-reject">Reject</button></div>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
     </div>
   </div>
-  
+    
 
-
-<script src="js/main.js"></script>
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init({ once: true, duration: 800, easing: 'ease-out', offset: 40 });
-
-  // Hero slider
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  let current = 0;
-  const total = slides.length;
-  const indicators = document.getElementById('sliderIndicators');
-  if (total && indicators) {
-    for (let i = 0; i < total; i++) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `Show volunteer slide ${i + 1}`);
-      indicators.appendChild(dot);
-    }
-    const dots = Array.from(indicators.querySelectorAll('button'));
-
-    function showSlide(index) {
-      current = (index + total) % total;
-      slides.forEach((slide, slideIndex) => {
-        slide.classList.toggle('active', slideIndex === current);
-        dots[slideIndex].classList.toggle('active', slideIndex === current);
-      });
-    }
-
-    document.getElementById('nextSlide').addEventListener('click', () => showSlide(current + 1));
-    document.getElementById('prevSlide').addEventListener('click', () => showSlide(current - 1));
-    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
-    window.setInterval(() => showSlide(current + 1), 4000);
-    showSlide(current);
-  }
-
-  // Counter animation
-  const counters = document.querySelectorAll('.counter');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target; const target = parseInt(el.dataset.target); let count = 0; const step = Math.ceil(target / 50);
-        const timer = setInterval(() => { count += step; if (count >= target) { el.textContent = target; clearInterval(timer); } else el.textContent = count; }, 20);
-        observer.unobserve(el);
-      }
-    });
-  }, { threshold: 0.3 });
-  counters.forEach(c => observer.observe(c));
-
-  // Back to top
-  const backBtn = document.getElementById('backTopBtn');
-  window.addEventListener('scroll', () => { backBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
-  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  // Gallery lightbox (simplified)
-  document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', function() { const img = this.querySelector('img'); if(img) window.open(img.src, '_blank'); }));
-
-  const volunteerProgram = document.getElementById('volunteerProgram');
-  document.querySelectorAll('.program-support-link').forEach(link => {
-    link.addEventListener('click', () => {
-      volunteerProgram.value = link.dataset.program;
-    });
-  });
-
-  // simple form validation
-  document.getElementById('volForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Thank you for your interest! We will contact you soon.'); });
-</script>
+    <script src="../js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the Adventist Men's Organization at Kisii University SDA Church. Growing in faith, brotherhood, mentorship, and Christian service.">
+    <title>Adventist Men's Organization | Kisii University SDA Church</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. GLOBAL DESIGN SYSTEM
+        ========================================= */
+        :root {
+            --black: #183A3D;
+            --white: #FFFFFF;
+            --teal: #087F83;
+            --teal-dark: #075F63;
+            --yellow: #F4C95D;
+            --orange: #E88B43;
+            --coral: #EF6F61;
+            --charcoal: #355A5C;
+            --gray: #B8D3D0;
+            --surface: #F2F8F7;
+            --cream: #FFF8ED;
+            --container: 1140px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(92%, var(--container));
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--charcoal);
+            font-size: 15px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--teal);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        /* =========================================
+           2. BREADCRUMB / TOP NAVIGATION
+        ========================================= */
+        .topbar {
+            border-bottom: 3px solid var(--yellow);
+            background: var(--cream);
+        }
+
+        .topbar-inner {
+            min-height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .church-name {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 9px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--black);
+            text-decoration: underline;
+        }
+
+        .breadcrumb .current {
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        /* =========================================
+           3. HERO SECTION
+        ========================================= */
+        .hero {
+            padding: 75px 0 85px;
+            background: linear-gradient(135deg, var(--white) 65%, #FFF1D7 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 55% 45%;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .hero-content {
+            padding-right: 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border: 1px solid var(--teal);
+            border-radius: 30px;
+            background: var(--yellow);
+            color: var(--teal-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 62px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            margin-bottom: 23px;
+            max-width: 650px;
+        }
+
+        .hero-description {
+            color: var(--charcoal);
+            max-width: 590px;
+            margin-bottom: 30px;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid var(--black);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            border-color: var(--teal);
+            background: var(--teal);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            border-color: var(--coral);
+            background: var(--coral);
+        }
+
+        .btn-outline {
+            border-color: var(--orange);
+            background: var(--cream);
+            color: var(--teal-dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--yellow);
+            background: var(--yellow);
+        }
+
+        .hero-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border: 3px solid var(--teal);
+            box-shadow: 16px 16px 0 var(--yellow);
+        }
+
+        /* =========================================
+           4. CORE PILLARS / ROLE CARDS
+        ========================================= */
+        .pillars {
+            border-top: 1px solid var(--gray);
+            background: var(--white);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .pillar-card {
+            border: 1px solid var(--teal);
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            transition: background .25s ease, transform .25s ease;
+        }
+
+        .pillar-card:nth-child(odd) {
+            background: var(--cream);
+        }
+
+        .pillar-card:hover {
+            background: #FFF1D7;
+            transform: translateY(-4px);
+        }
+
+        .pillar-image {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-bottom: 4px solid var(--yellow);
+        }
+
+        .pillar-content {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .pillar-number {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--coral);
+            margin-bottom: 10px;
+        }
+
+        .pillar-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .pillar-content p {
+            color: var(--charcoal);
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        /* =========================================
+           5. AMO RHYTHM & GATHERINGS
+        ========================================= */
+        .gatherings {
+            padding: 75px 0;
+            background: linear-gradient(135deg, #FFF1D7, #FBE7A5);
+            border-top: 1px solid var(--orange);
+            border-bottom: 1px solid var(--orange);
+        }
+
+        .gatherings-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .gatherings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 2px solid var(--teal);
+        }
+
+        .gathering-item {
+            padding: 28px 25px;
+            min-height: 170px;
+            background: var(--cream);
+        }
+
+        .gathering-item:nth-child(2) {
+            background: #FCE3D5;
+        }
+
+        .gathering-item:nth-child(3) {
+            background: #DCEFED;
+        }
+
+        .gathering-item + .gathering-item {
+            border-left: 1px solid var(--teal);
+        }
+
+        .gathering-item .number {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .gathering-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .gathering-item p {
+            font-size: 12px;
+            color: var(--charcoal);
+        }
+
+        /* =========================================
+           6. LEADERSHIP & SIGN-UP
+        ========================================= */
+        .connect-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+        .leader-card {
+            border: 2px solid var(--orange);
+            background: var(--cream);
+            padding: 25px;
+        }
+
+        .leader-photo {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+            border: 3px solid var(--yellow);
+            margin-bottom: 23px;
+            overflow: hidden;
+        }
+
+        .leader-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .leader-role {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .leader-verse {
+            border-left: 3px solid var(--coral);
+            padding-left: 15px;
+            margin-bottom: 22px;
+            color: var(--teal-dark);
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-style: italic;
+        }
+
+        .leader-contact {
+            padding-top: 17px;
+            border-top: 1px solid var(--gray);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .leader-contact strong {
+            display: inline-block;
+            min-width: 65px;
+        }
+
+        .signup-card {
+            border: 2px solid var(--teal);
+            background: linear-gradient(145deg, var(--cream), var(--surface));
+            padding: 32px;
+        }
+
+        .signup-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .signup-intro {
+            color: var(--charcoal);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 47px;
+            border: 1px solid var(--gray);
+            border-radius: 0;
+            padding: 11px 13px;
+            color: var(--black);
+            background: var(--white);
+            outline: none;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(244, 201, 93, .45);
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid var(--coral);
+            background: #FCE3D5;
+            color: var(--teal-dark);
+            font-size: 13px;
+        }
+
+        /* =========================================
+           7. FOOTER
+        ========================================= */
+        .footer {
+            border-top: 5px solid var(--coral);
+            background: var(--teal-dark);
+            color: var(--white);
+            padding: 35px 0 25px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            align-items: flex-start;
+            padding-bottom: 27px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            max-width: 270px;
+            line-height: 1.3;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 23px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--yellow);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #E5F3F1;
+            font-size: 11px;
+        }
+
+        /* =========================================
+           8. RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .signup-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .section {
+                padding: 65px 0;
+            }
+
+            .topbar-inner {
+                padding: 15px 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .breadcrumb {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 55px 0 65px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero-content {
+                padding-right: 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gatherings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gathering-item {
+                min-height: auto;
+            }
+
+            .gathering-item + .gathering-item {
+                border-left: none;
+                border-top: 1px solid var(--black);
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leader-photo {
+                max-width: 100%;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .signup-card {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================
+         1. BREADCRUMB & NAVIGATION
+    ========================================== -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="#" class="church-name">Kisii University SDA Church</a>
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.php">Home</a>
+                <span>/</span>
+                <a href="departments.php">Departments</a>
+                <span>/</span>
+                <span class="current">Adventist Men's Organization (AMO)</span>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =========================================
+             2. DEPARTMENT HERO
+        ========================================== -->
+        <section class="hero">
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+                    <span class="hero-badge">Kisii University SDA Church</span>
+
+                    <h1>Adventist Men's Organization (AMO)</h1>
+
+                    <p class="hero-description">
+                        Serving as the Adventist Men's Organization under
+                        Kisii University SDA Church, we unite male students,
+                        staff, and community members in Christ-centered
+                        brotherhood, spiritual integrity, and practical service.
+                        Through mentorship, Bible study, and hands-on community
+                        outreach, we equip men to lead with humility and purpose
+                        on campus and beyond.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#connect" class="btn btn-primary">
+                            Join the Brotherhood
+                        </a>
+
+                        <a href="#pillars" class="btn btn-outline">
+                            Explore Our Initiatives
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <!-- REPLACE WITH REAL AMO PHOTO -->
+                    <img
+                        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85"
+                        alt="Men gathered together in fellowship"
+                        loading="eager">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             3. CORE PILLARS & ROLES
+        ========================================== -->
+        <section class="section pillars" id="pillars">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Our Mission in Action</span>
+                    <h2>What We Stand For</h2>
+                    <p>
+                        AMO nurtures spiritual leadership, meaningful
+                        brotherhood, and responsible Christian service
+                        among men at Kisii University and in the wider community.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+
+                    <!-- Pillar 1 -->
+                    <article class="pillar-card">
+                        <div class="pillar-image">
+                            <!-- REPLACE WITH REAL AMO PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1000&q=85"
+                                alt="Men participating in Bible study and prayer"
+                                loading="lazy">
+                        </div>
+
+                        <div class="pillar-content">
+                            <div class="pillar-number">01 / SPIRITUALITY</div>
+                            <h3>Spiritual Growth & Brotherhood</h3>
+                            <p>
+                                We host weekly men's prayer circles, Bible study
+                                sessions, and honest accountability groups that
+                                strengthen faith during university life.
+                                Together, we encourage one another to grow
+                                closer to Christ.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Pillar 2 -->
+                    <article class="pillar-card">
+                        <div class="pillar-image">
+                            <!-- REPLACE WITH REAL AMO PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+                                alt="People sharing ideas during a mentorship discussion"
+                                loading="lazy">
+                        </div>
+
+                        <div class="pillar-content">
+                            <div class="pillar-number">02 / MENTORSHIP</div>
+                            <h3>Mentorship & Boy-Child Empowerment</h3>
+                            <p>
+                                We connect senior students, university staff,
+                                and church elders with younger students and
+                                local high school boys for guidance on academics,
+                                character, and career development.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Pillar 3 -->
+                    <article class="pillar-card">
+                        <div class="pillar-image">
+                            <!-- REPLACE WITH REAL AMO PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=85"
+                                alt="Volunteers working together on a community service project"
+                                loading="lazy">
+                        </div>
+
+                        <div class="pillar-content">
+                            <div class="pillar-number">03 / SERVICE</div>
+                            <h3>Community Service & Practical Outreach</h3>
+                            <p>
+                                We lead hands-on service projects across Kisii,
+                                including hospital visitations, environmental
+                                cleanups, and support for vulnerable families.
+                                Our faith is expressed through practical love.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Pillar 4 -->
+                    <article class="pillar-card">
+                        <div class="pillar-image">
+                            <!-- REPLACE WITH REAL AMO PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85"
+                                alt="A group of men and families sharing fellowship"
+                                loading="lazy">
+                        </div>
+
+                        <div class="pillar-content">
+                            <div class="pillar-number">04 / LEADERSHIP</div>
+                            <h3>Christian Leadership & Family Preparation</h3>
+                            <p>
+                                We equip young men with biblical principles
+                                on integrity, financial stewardship, and work
+                                ethic, preparing them to build strong,
+                                Christ-centered homes and serve society.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             4. AMO RHYTHM & GATHERINGS
+        ========================================== -->
+        <section class="gatherings">
+            <div class="container">
+
+                <span class="eyebrow">Growing Together</span>
+                <h2 class="gatherings-title">AMO Rhythm & Gatherings</h2>
+
+                <div class="gatherings-grid">
+
+                    <article class="gathering-item">
+                        <div class="number">01 / WEEKLY</div>
+                        <h3>Men's Prayer & Fellowship</h3>
+                        <p>Sundays, 4:00 PM</p>
+                    </article>
+
+                    <article class="gathering-item">
+                        <div class="number">02 / MONTHLY</div>
+                        <h3>Campus & High School Mentorship Visits</h3>
+                        <p>Monthly Outreach</p>
+                    </article>
+
+                    <article class="gathering-item">
+                        <div class="number">03 / SEMESTER</div>
+                        <h3>Annual AMO Sabbath & Community Project</h3>
+                        <p>Once per Semester</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             5. LEADERSHIP & SIGN-UP FORM
+        ========================================== -->
+        <section class="section" id="connect">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Be Part of the Mission</span>
+                    <h2>Brotherhood Begins With Connection</h2>
+                    <p>
+                        Whether you want to grow spiritually, mentor others,
+                        or serve the community, there is a place for you in AMO.
+                    </p>
+                </div>
+
+                <div class="connect-grid">
+
+                    <!-- Leadership Card -->
+                    <div class="leader-card">
+
+                        <div class="leader-photo">
+                            <!-- REPLACE WITH REAL AMO PHOTO -->
+                            <img
+                                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85"
+                                alt="Portrait of the AMO department leader"
+                                loading="lazy">
+                        </div>
+
+                        <!-- Replace placeholders with approved leadership details -->
+                        <h3>[AMO Leader's Name]</h3>
+
+                        <p class="leader-role">
+                            AMO Leader / Coordinator
+                        </p>
+
+                        <blockquote class="leader-verse">
+                            "As iron sharpens iron, so one person sharpens another."
+                            <br>
+                            <strong>— Proverbs 27:17</strong>
+                        </blockquote>
+
+                        <div class="leader-contact">
+                            <p>
+                                <strong>Phone:</strong>
+                                <a href="tel:+254700000000">+254 700 000 000</a>
+                            </p>
+
+                            <p>
+                                <strong>Email:</strong>
+                                <a href="mailto:amo@kisiisda.org">
+                                    amo@kisiisda.org
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- AMO Sign-Up Form -->
+                    <div class="signup-card">
+                        <h2>Connect With AMO</h2>
+
+                        <p class="signup-intro">
+                            Complete the form below and express your interest
+                            in becoming part of the AMO brotherhood.
+                        </p>
+
+                        <!-- Front-end demonstration only.
+                             Connect this form to your PHP/MySQL backend before publishing. -->
+                        <form id="amoForm">
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    class="form-control"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status">Status</label>
+                                <select
+                                    id="status"
+                                    name="status"
+                                    class="form-control"
+                                    required>
+                                    <option value="">Select your status</option>
+                                    <option value="Undergraduate Student">
+                                        Undergraduate Student
+                                    </option>
+                                    <option value="Postgraduate/Associate">
+                                        Postgraduate / Associate
+                                    </option>
+                                    <option value="University Staff">
+                                        University Staff
+                                    </option>
+                                    <option value="Community Member">
+                                        Community Member
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone / WhatsApp Number</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    class="form-control"
+                                    placeholder="e.g. +254 7XX XXX XXX"
+                                    autocomplete="tel"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interest">Area of Interest</label>
+                                <select
+                                    id="interest"
+                                    name="interest"
+                                    class="form-control"
+                                    required>
+                                    <option value="">Choose an area</option>
+                                    <option value="Prayer & Bible Study">
+                                        Prayer & Bible Study
+                                    </option>
+                                    <option value="Mentorship & School Outreach">
+                                        Mentorship & School Outreach
+                                    </option>
+                                    <option value="Community Service Projects">
+                                        Community Service Projects
+                                    </option>
+                                    <option value="Men's Choir / Music">
+                                        Men's Choir / Music
+                                    </option>
+                                </select>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary form-submit">
+                                Join AMO
+                            </button>
+
+                            <div
+                                class="form-message"
+                                id="formMessage"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         6. MINIMALIST FOOTER
+    ========================================== -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    Kisii University SDA Church
+                </div>
+
+                <nav class="footer-links" aria-label="Department links">
+                    <a href="deaconry.php">Deaconry</a>
+                    <a href="health-temperance.php">Health & Temperance</a>
+                    <a href="stewardship.php">Stewardship</a>
+                    <a href="awom.php">AWOM</a>
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="year"></span>
+                    Kisii University SDA Church. All rights reserved.
+                </p>
+
+                <p>
+                    Sabbath School: [Insert Time] |
+                    Divine Service: [Insert Time]
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- =========================================
+         7. BASIC FRONT-END FORM INTERACTION
+    ========================================== -->
+    <script>
+        // Automatically update the footer year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Basic front-end form validation and feedback
+        const amoForm = document.getElementById("amoForm");
+        const formMessage = document.getElementById("formMessage");
+
+        amoForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!amoForm.checkValidity()) {
+                amoForm.reportValidity();
+                return;
+            }
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            formMessage.style.display = "block";
+            formMessage.textContent =
+                "Thank you, " + fullName +
+                "! Your interest in AMO has been recorded in this demo. " +
+                "Please connect this form to the church database to receive actual registrations.";
+
+            amoForm.reset();
+        });
+    </script>
+
+</body>
+</html>

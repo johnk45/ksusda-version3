@@ -62,11 +62,63 @@
     .fade-in-section { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .fade-in-section.visible { opacity: 1; transform: translateY(0); }
 
+    /* Stewardship standards */
+    .stewardship-standards { background: #f7f8f7; }
+    .subtitle { max-width: 900px; margin: 0 auto 0.4rem; text-align: center; }
+    .subtitle h2 {
+      margin-bottom: 0.25rem;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .subtitle p { margin: 0; color: var(--vol-muted); }
+    .subtitle::after {
+      display: block;
+      width: 70px;
+      height: 4px;
+      margin: .65rem auto 0;
+      content: "";
+      background: linear-gradient(90deg, var(--vol-red), teal);
+    }
+    .stewardship-intro {
+      max-width: 850px;
+      margin: 0 auto 0.4rem;
+      text-align: center;
+      color: var(--vol-muted);
+      font-size: 1.05rem;
+    }
+    
+
     /* alt blocks */
     .alt-block { padding: 2.5rem 0; border-bottom: 1px solid #eee; }
     .alt-block:last-of-type { border-bottom: none; }
     .alt-block img { border-radius: 16px; width: 100%; height: 280px; object-fit: cover; transition: transform 0.4s; }
     .alt-block img:hover { transform: scale(1.02); }
+
+    .stewardship-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-right: 0.75rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--vol-red,teal), #cf4b6d);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0;
+      vertical-align: middle;
+      box-shadow: 0 8px 18px rgba(160, 24, 59, 0.22);
+    }
+
+    .volunteer-stories .alt-block h3 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
     /* responsive */
     @media (max-width: 768px) {
@@ -266,11 +318,17 @@
     .back-top { background: var(--vol-red); }
     .back-top:hover { background: #81132f; }
 
+    @media (max-width: 992px) {
+      .stewardship-focus-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 768px) {
       .header-top { padding: 0.65rem 1rem; }
       .header-nav { padding: 0 1rem; }
       .volunteer-photo-grid img { height: 150px; }
       .volunteer-stories .alt-block:first-child { padding: 2rem 1rem; }
+      .stewardship-focus-grid { grid-template-columns: 1fr; }
+      .stewardship-focus-card { padding: 1.6rem 1.25rem; }
       #register > .container > .row > div > img { min-height: 260px; max-height: 320px; }
     }
 
@@ -422,10 +480,15 @@
         <h2 class="display-5 fw-semibold">STEWARDSHIP DEPARTMENT</h2>
         <p>The Stewardship Department at KSUSDA was established under the counsel of the Holy Bible and the Spirit of Prophecy to nurture a spirit of faithfulness and holistic devotion within our university church family. Grounded in the truth that everything belongs to God, our stewardship ministry is dedicated to educating and inspiring students and members to honor the Lord with their time, talents, temple, and treasures, fostering a culture of cheerful giving and responsible management for the advancement of His kingdom.</p>
         <p><i>Moreover it is required in stewards, that a man be found faithful." — 1 Corinthians 4:2 (KJV)"</i></p>
-        <div class="row mt-4 g-4">
-          <div class="col-4 text-center"><i class="bi bi-heart fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Compassion</p></div>
-          <div class="col-4 text-center"><i class="bi bi-people fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Reverence</p></div>
-          <div class="col-4 text-center"><i class="bi bi-compass fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Order</p></div>
+          <div class="hero-actions">
+                        <a href="#connect" class="btn btn-primary">
+                            Join ALO
+                        </a>
+
+                        <a href="#pillars" class="btn btn-outline">
+                            Explore Our Initiatives
+                        </a>
+                    </div>
         </div>
       </div>
     </div>
@@ -434,26 +497,29 @@
 
 
 
-<section class="section worldwide-section">
-    <div class="container">
-      <h2 class="section-title">CORE TEACHINGS OF CHRISTIAN STEWARDSHIP</h2>
-      <p>
-       "Every good thing of earth was placed here by the bountiful hand of God as an expression of His love to man. The poor are His, and the cause of religion is His. The gold and the silver are the Lord's; and He could rain them from heaven if He chose. But instead of this He has made man His steward, entrusting him with means, not to be hoarded, but to be used in benefiting others. He thus makes man the medium through which to distribute His blessings on earth." — Ellen G. White, Counsels on Stewardship, p. 15
-      </p>
-      <a href="https://www.adventist.org/en/service/" target="_blank" class="learn-more-link">SUPPORT THE DEPARTMENT</a> Through 0791302316
+
+<!-- 3. Stewardship standards -->
+<section class="stewardship-standards" data-aos="fade-up">
+  <div class="container">
+    <div class="subtitle">
+      <h2>What the Department Stands For</h2>
+      <p>Practical principles for faithful living, cheerful giving, and service to God and humanity</p>
     </div>
-  </section>
-          
-<!-- 3. Alternate blocks -->
+    <p class="stewardship-intro">Christian stewardship is more than managing money. It is a daily response to God's ownership, love, and grace. We help students and members bring every area of life under God's direction while serving the church and community with integrity.</p>
+    
+  </div>
+</section>
+
+<!-- 4. Alternate blocks -->
 <section class="bg-white volunteer-stories" data-aos="fade-up">
   <div class="container">
    
-    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/8d/a6/04/8da6042ac562ccd54ebe1b3e93804615.jpg" alt="Grow"></div><div class="col-md-6"><h3> God's Ownership Of All Things</h3>Recognizing that God is the Creator, Sustainer, and rightful Owner of the universe, the earth, and everything in it, including our very lives (Psalm 24:1; 1 Chronicles 29:11–14). <i>From Education (p. 137): Emphasizes that business integrity and true success are built on recognizing God as the original proprietor and humans as His stewards</i> <span style="color:teal;font-weight:600;">(Education, p. 137.2)</span></p></div></div>
-    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/ff/c4/6a/ffc46a0f881c561c6696371654b172d2.jpg" alt="Friendships"></div><div class="col-md-6"><h3>TITHES AND OFFERING</h3><p class="text-medium-gray">Returning tithes and giving offerings is a sacred act of worship that acknowledges God as the Creator and rightful Owner of all things, for "the earth is the Lord’s, and everything in it" (Psalm 24:1). Because "a tithe of everything... belongs to the Lord" (Leviticus 27:30), returning our faithful tenth is not a donation to a needy God, but a matter of simple honesty and loyalty that sustains full-time gospel ministry (1 Corinthians 9:14; Malachi 3:10). Beyond the tithe, freewill offerings flow from a grateful heart (2 Corinthians 9:7), empowering local church operations, community outreach, and global mission work while freeing believers from selfishness and deepening their trust in God’s daily provision.
+    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/8d/a6/04/8da6042ac562ccd54ebe1b3e93804615.jpg" alt="Grow"></div><div class="col-md-6"><h3><span class="stewardship-number" aria-label="Principle 1">1</span> God's Ownership Of All Things</h3><p class="text-medium-gray">Recognizing that God is the Creator, Sustainer, and rightful Owner of the universe, the earth, and everything in it, including our very lives (Psalm 24:1; 1 Chronicles 29:11–14). <i>From Education (p. 137): Emphasizes that business integrity and true success are built on recognizing God as the original proprietor and humans as His stewards</i> <span style="color:teal;font-weight:600;">(Education, p. 137.2)</span></p></div></div>
+    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/736x/ff/c4/6a/ffc46a0f881c561c6696371654b172d2.jpg" alt="Friendships"></div><div class="col-md-6"><h3><span class="stewardship-number" aria-label="Principle 1">2</span>TITHES AND OFFERING</h3><p class="text-medium-gray">Returning tithes and giving offerings is a sacred act of worship that acknowledges God as the Creator and rightful Owner of all things, for "the earth is the Lord’s, and everything in it" (Psalm 24:1). Because "a tithe of everything... belongs to the Lord" (Leviticus 27:30), returning our faithful tenth is not a donation to a needy God, but a matter of simple honesty and loyalty that sustains full-time gospel ministry (1 Corinthians 9:14; Malachi 3:10). Beyond the tithe, freewill offerings flow from a grateful heart (2 Corinthians 9:7), empowering local church operations, community outreach, and global mission work while freeing believers from selfishness and deepening their trust in God’s daily provision.
 </p></div></div>
-    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/1d/40/13/1d4013350aa985ba44c4bbb046496d04.jpg" alt="Community"></div><div class="col-md-6"><h3>CHARACTER GROWTH</h3><p class="text-medium-gray">Practicing faithful stewardship is ultimately about character transformation rather than fundraising, for God does not need our resources, yet He invites us to give so that our hearts may be healed of selfishness and greed (Luke 12:15). Because "where your treasure is, there your heart will be also" (Matthew 6:21), systematic generosity acts as a spiritual discipline that breaks the hold of materialism and trains believers to trust God’s provision above earthly security. Through faithful giving, we reflect the self-sacrificing grace of Jesus (2 Corinthians 8:9) and step into our sacred calling as "co-workers in God’s service" (1 Corinthians 3:9), growing in genuine love for others while preparing our characters for eternity.
+    <div class="alt-block row align-items-center g-4 flex-md-row-reverse" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/1d/40/13/1d4013350aa985ba44c4bbb046496d04.jpg" alt="Community"></div><div class="col-md-6"><h3><span class="stewardship-number" aria-label="Principle 1">3</span>CHARACTER GROWTH</h3><p class="text-medium-gray">Practicing faithful stewardship is ultimately about character transformation rather than fundraising, for God does not need our resources, yet He invites us to give so that our hearts may be healed of selfishness and greed (Luke 12:15). Because "where your treasure is, there your heart will be also" (Matthew 6:21), systematic generosity acts as a spiritual discipline that breaks the hold of materialism and trains believers to trust God’s provision above earthly security. Through faithful giving, we reflect the self-sacrificing grace of Jesus (2 Corinthians 8:9) and step into our sacred calling as "co-workers in God’s service" (1 Corinthians 3:9), growing in genuine love for others while preparing our characters for eternity.
 </p></div></div>
-    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/e3/a6/23/e3a623d6e09d2eed5b54db9973aafe8e.jpg" alt="Talents"></div><div class="col-md-6"><h3>STEWARDSHIP OVER OWNERSHIP</h3><p class="text-medium-gray">True stewardship begins with recognizing that we are managers, not owners, of everything placed in our care (1 Peter 4:10). Because our time, talents, finances, and very breath belong to God, we are called to manage His resources with wisdom, integrity, and accountability (1 Corinthians 4:2), using every blessing not for self-indulgence, but to glorify Him and serve others.</p></div></div>
+    <div class="alt-block row align-items-center g-4" data-aos="fade-up"><div class="col-md-6"><img src="https://i.pinimg.com/1200x/e3/a6/23/e3a623d6e09d2eed5b54db9973aafe8e.jpg" alt="Talents"></div><div class="col-md-6"><h3><span class="stewardship-number" aria-label="Principle 1">4</span>STEWARDSHIP OVER OWNERSHIP</h3><p class="text-medium-gray">True stewardship begins with recognizing that we are managers, not owners, of everything placed in our care (1 Peter 4:10). Because our time, talents, finances, and very breath belong to God, we are called to manage His resources with wisdom, integrity, and accountability (1 Corinthians 4:2), using every blessing not for self-indulgence, but to glorify Him and serve others.</p></div></div>
     </div>
   </div>
 
@@ -465,7 +531,21 @@
 
 
 
+<section class="section worldwide-section">
+    <div class="container">
+      <h2 class="section-title">CORE TEACHINGS OF CHRISTIAN STEWARDSHIP</h2>
+      <p>
+       "Every good thing of earth was placed here by the bountiful hand of God as an expression of His love to man. The poor are His, and the cause of religion is His. The gold and the silver are the Lord's; and He could rain them from heaven if He chose. But instead of this He has made man His steward, entrusting him with means, not to be hoarded, but to be used in benefiting others. He thus makes man the medium through which to distribute His blessings on earth." — Ellen G. White, Counsels on Stewardship, p. 15
+      </p>
+      
+    </div>
+  </section>
 
+  <section class="life-quote">
+      <div class="container">
+        <blockquote>“Whether in the Time we redeem, the Temple we nurture, the Talents we multiply, or the Treasures we faithfully return, Christian stewardship is living every moment as a faithful manager of God’s grace.” — Inspired by 1 Peter 4:10</blockquote>
+      </div>
+    </section>
 
 
  <footer class="site-footer" role="contentinfo">

@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adventist Ladies Organization at Kisii University SDA Church.">
+    <title>Adventist Ladies Organization | Kisii University SDA Church</title>
+<link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================
+           1. GLOBAL DESIGN SYSTEM
+        ===================================== */
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --charcoal: #333333;
+            --gray: #E0E0E0;
+            --surface: #F5F5F5;
+            --container: 1140px;
+
+             --white: #FFFFFF;
+  --cream: #F9F5F0;
+  --off-white: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+       
+
+
+        .container {
+            width: min(92%, var(--container));
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--charcoal);
+            font-size: 14px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+      
+        
+
+       
+
+      
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 1px solid var(--black);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface);
+        }
+
+        .hero-image {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border: 1px solid var(--black);
+        }
+
+        /* =====================================
+           4. CORE PILLARS - NO PHOTOGRAPHS
+        ===================================== */
+        .pillars {
+            border-top: 1px solid var(--gray);
+            font-size: 12px;
+            background-color: #fffefe;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .pillar-card {
+            border: 1px solid var(--black);
+            padding: 30px;
+            min-height: 225px;
+            background: #fff;
+            transition: background .25s ease;
+        }
+
+        .pillar-card:hover {
+            background: var(--surface);
+        }
+
+        .pillar-number {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 17px;
+        }
+
+        .pillar-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            line-height: 1.3;
+            margin-bottom: 13px;
+        }
+
+        .pillar-card p {
+            color: var(--charcoal);
+            font-size: 16px;
+            line-height: 1.85;
+        }
+
+        /* =====================================
+           5. ALO ACTIVITIES & GATHERINGS
+        ===================================== */
+        .gatherings {
+            padding: 75px 0;
+            background: var(--white);
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .gatherings-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .gatherings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--black);
+        }
+
+        .gathering-item {
+            padding: 28px 25px;
+            min-height: 165px;
+        }
+
+        .gathering-item + .gathering-item {
+            border-left: 1px solid var(--black);
+        }
+
+        .gathering-item .number {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .gathering-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .gathering-item p {
+            font-size: 14px;
+            color: var(--charcoal);
+        }
+
+        /* =====================================
+           6. LEADERSHIP & SIGN-UP
+           No photographs in this section.
+        ===================================== */
+        .connect-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .leader-card {
+            border: 1px solid var(--black);
+            padding: 30px;
+            background: var(--white);
+        }
+
+        .leader-initials {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--black);
+            border-radius: 50%;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .leader-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .leader-role {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .leader-verse {
+            border-left: 2px solid var(--black);
+            padding-left: 15px;
+            margin-bottom: 22px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-style: italic;
+        }
+
+        .leader-contact {
+            padding-top: 17px;
+            border-top: 1px solid var(--gray);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .leader-contact strong {
+            display: inline-block;
+            min-width: 65px;
+        }
+
+        .signup-card {
+            border: 1px solid var(--black);
+            padding: 32px;
+        }
+
+        .signup-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .signup-intro {
+            color: var(--charcoal);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 47px;
+            border: 1px solid var(--gray);
+            border-radius: 0;
+            padding: 11px 13px;
+            color: var(--black);
+            background: var(--white);
+            outline: none;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: var(--black);
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px solid var(--black);
+            background: var(--surface);
+            font-size: 13px;
+        }
+
+        
+        /* =====================================
+           8. RESPONSIVE DESIGN
+        ===================================== */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .signup-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .section {
+                padding: 65px 0;
+            }
+
+            .topbar-inner {
+                padding: 15px 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .breadcrumb {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 55px 0 65px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .hero-content {
+                padding-right: 0;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-card {
+                min-height: auto;
+            }
+
+            .gatherings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gathering-item {
+                min-height: auto;
+            }
+
+            .gathering-item + .gathering-item {
+                border-left: none;
+                border-top: 1px solid var(--black);
+            }
+
+            .connect-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                flex-direction: column;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .signup-card {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <!-- ===== HEADER ===== -->
+  <header class="site-header header-solid" role="banner">
+    <!-- Top bar: Logo + Giving + Social -->
+    <div class="header-top">
+      <div class="header-logo">
+        <a href="../index.html" aria-label="Kisii University SDA Church Home">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt="Seventh-day Adventist Logo" class="sda-logo-img">
+          <span class="logo-text">Kisii University Seventh-day Adventist Church</span>
+        </a>
+      </div>
+      <div class="header-right-top">
+        <a href="../giving.html" class="giving-pill giving-pill-desktop" aria-label="Give Online">
+          ❤️ Giving
+        </a>
+        <div class="header-social-icons">
+          <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Navigation bar -->
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <div class="desktop-nav">
+        <div class="nav-item">
+          <a href="index.html">ABOUT US<span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="giving.html">Giving</a>
+            <a href="history.html">History</a>
+            <a href="in-the-news.html">In the News</a>
+            <a href="our-pastor.html">Our Pastor</a>
+            <a href="sabbath-services.html">Sabbath Services</a>
+            <a href="what-sda-believe.html">What SDAs Believe</a>
+            <a href="worship-with-us.html">Worship With Us</a>
+            <a href="potluck.html">Potluck &amp; Fellowship</a>
+            <a href="special-events.html">Special Events</a>
+            <a href="schools.html">Schools &amp; Education</a>
+            <a href="nearby-churches.html">Nearby SDA Churches</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../events.html">CALENDER</a>
+        </div>
+        <div class="nav-item">
+          <a href="../ministries/index.html">MINISTRIES <span class="chevron-down">▾</span></a>
+          <div class="desktop-dropdown">
+            <a href="../ministries/health.html">Health Ministry</a>
+          
+            <a href="../ministries/new-zion.html">New Zion</a>
+            <a href="../ministries/christ-messengers.html">Christ Messengers</a>
+            <a href="../ministries/first-fruits.html">First Fruits</a>
+           
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="../giving.html">ONLINE GIVING</a>
+        </div>
+        <div class="nav-item">
+          <a href="../contact.html">CONTACT US</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn hamburger-btn" aria-label="Open Menu" title="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="nav-icon-btn header-search-btn" aria-label="Search" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <!-- Inline Search -->
+      <div class="header-search-inline" role="search">
+        <form action="../search.html" method="get">
+          <input type="text" name="s" placeholder="Search..." aria-label="Search">
+          <button type="submit" aria-label="Search">🔍</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+
+    <main>
+
+         <!--Hero Section-->
+   <section class="page-hero" aria-labelledby="page-title">
+      <div class="container hero-content"><h1 id="page-title">ALO</h1></div>
+      <div class="breadcrumbs"><a href="#">Home</a><span>/</span><b>ALO</b></div>
+    </section>
+
+        
+<section class="conference-section">
+        <div>
+          <h2>Adventist Ladies Organization (ALO)
+</h2>
+          <p> The Adventist Ladies Organization at Kisii University
+                        SDA Church brings women together in Christ-centered
+                        fellowship, spiritual growth, mentorship, and
+                        compassionate service. Through prayer, Bible study,
+                        empowerment, and community outreach, we encourage
+                        ladies to discover their God-given purpose and become
+                        positive influences in the church, university, and
+                        society. </p>
+                        <div class="hero-actions">
+                        <a href="#connect" class="btn btn-primary">
+                            Join ALO
+                        </a>
+
+                        <a href="#pillars" class="btn btn-outline">
+                            Explore Our Initiatives
+                        </a>
+                    </div>
+        </div>
+        <img src="https://i.pinimg.com/1200x/df/ef/2f/dfef2fafdab070ccb9d6a25fab12ab3c.jpg" alt="Conference delegates gathered at a university event">
+      </section>
+
+
+        <!-- =====================================
+             3. CORE PILLARS
+             Text-only cards. No photographs.
+        ====================================== -->
+        <section class="section pillars" id="pillars">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Our Mission in Action</span>
+
+                    <h2>What We Stand For</h2>
+
+                    <p>
+                        ALO empowers women to grow in Christ, build meaningful
+                        relationships, develop their gifts, and serve as
+                        positive influences in the church and community.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+
+                    <article class="pillar-card">
+                        <div class="pillar-number">01 / SPIRITUALITY</div>
+
+                        <h3>Spiritual Growth & Fellowship</h3>
+
+                        <p>
+                            We organize prayer meetings, Bible study sessions,
+                            devotionals, and fellowship gatherings that
+                            strengthen women's relationship with Christ.
+                            Through shared experiences and encouragement,
+                            we build a supportive community of faith.
+                        </p>
+                    </article>
+
+
+                    <article class="pillar-card">
+                        <div class="pillar-number">02 / MENTORSHIP</div>
+
+                        <h3>Mentorship & Women Empowerment</h3>
+
+                        <p>
+                            We encourage women to learn from one another
+                            through mentorship, guidance, and meaningful
+                            conversations. We support personal growth,
+                            academic development, leadership, and the
+                            discovery of God-given abilities.
+                        </p>
+                    </article>
+
+
+                    <article class="pillar-card">
+                        <div class="pillar-number">03 / SERVICE</div>
+
+                        <h3>Community Outreach & Compassion</h3>
+
+                        <p>
+                            We express Christ's love through acts of kindness,
+                            hospital visits, support for vulnerable families,
+                            and community outreach. Our goal is to make a
+                            meaningful difference through practical
+                            Christian service.
+                        </p>
+                    </article>
+
+
+                    <article class="pillar-card">
+                        <div class="pillar-number">04 / LEADERSHIP</div>
+
+                        <h3>Christian Leadership & Purpose</h3>
+
+                        <p>
+                            We equip ladies to lead with integrity,
+                            confidence, humility, and biblical values.
+                            Through leadership development and stewardship,
+                            we encourage women to use their gifts to bless
+                            families, the church, and society.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             4. ALO ACTIVITIES & GATHERINGS
+             Text-only section. No photographs.
+        ====================================== -->
+        <section class="gatherings">
+            <div class="container">
+
+                <span class="eyebrow">Growing Together</span>
+
+                <h2 class="gatherings-title">
+                    ALO Rhythm & Gatherings
+                </h2>
+
+                <div class="gatherings-grid">
+
+                    <article class="gathering-item">
+                        <div class="number">01 / WEEKLY</div>
+                        <h3>Women's Prayer & Bible Study</h3>
+                        <p>Weekly Fellowship</p>
+                    </article>
+
+                    <article class="gathering-item">
+                        <div class="number">02 / MONTHLY</div>
+                        <h3>Mentorship & Community Outreach</h3>
+                        <p>Monthly Activities</p>
+                    </article>
+
+                    <article class="gathering-item">
+                        <div class="number">03 / SEMESTER</div>
+                        <h3>ALO Sabbath & Empowerment Program</h3>
+                        <p>Once per Semester</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             5. LEADERSHIP & SIGN-UP
+             Text-only leadership card. No photo.
+        ====================================== -->
+        <section class="section" id="connect">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">Be Part of the Mission</span>
+
+                    <h2>Growing Together in Faith and Service</h2>
+
+                    <p>
+                        Every lady has a gift, a purpose, and a role to play.
+                        Connect with ALO and become part of a community
+                        committed to faith, fellowship, and service.
+                    </p>
+                </div>
+
+                <div class="connect-grid">
+
+                    <!-- Leadership Card -->
+                    <div class="leader-card">
+
+                        <div class="leader-initials" aria-hidden="true">
+                            ALO
+                        </div>
+
+                        <!-- Replace with actual leadership details -->
+                        <h3>[ALO Leader's Name]</h3>
+
+                        <p class="leader-role">
+                            ALO Leader / Coordinator
+                        </p>
+
+                        <blockquote class="leader-verse">
+                            "She is clothed with strength and dignity;
+                            she can laugh at the days to come."
+                            <br>
+                            <strong>— Proverbs 31:25</strong>
+                        </blockquote>
+
+                        <div class="leader-contact">
+                            <p>
+                                <strong>Phone:</strong>
+                                <a href="tel:+254700000000">
+                                    +254 700 000 000
+                                </a>
+                            </p>
+
+                            <p>
+                                <strong>Email:</strong>
+                                <a href="mailto:alo@kisiisda.org">
+                                    alo@kisiisda.org
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ALO Sign-Up Form -->
+                    <div class="signup-card">
+
+                        <h2>Connect With ALO</h2>
+
+                        <p class="signup-intro">
+                            Complete the form below to express your interest
+                            in joining the Adventist Ladies Organization.
+                        </p>
+
+                        <!-- Connect this form to your PHP/MySQL backend
+                             before publishing the website. -->
+                        <form id="aloForm">
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    class="form-control"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status">Status</label>
+
+                                <select
+                                    id="status"
+                                    name="status"
+                                    class="form-control"
+                                    required>
+
+                                    <option value="">Select your status</option>
+                                    <option value="Undergraduate Student">Undergraduate Student</option>
+                                    <option value="Postgraduate/Associate">Postgraduate / Associate</option>
+                                    <option value="University Staff">University Staff</option>
+                                    <option value="Community Member">Community Member</option>
+
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone / WhatsApp Number</label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    class="form-control"
+                                    placeholder="e.g. +254 7XX XXX XXX"
+                                    autocomplete="tel"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interest">Area of Interest</label>
+
+                                <select
+                                    id="interest"
+                                    name="interest"
+                                    class="form-control"
+                                    required>
+
+                                    <option value="">Choose an area</option>
+                                    <option value="Prayer & Bible Study">Prayer & Bible Study</option>
+                                    <option value="Mentorship & Empowerment">Mentorship & Empowerment</option>
+                                    <option value="Community Outreach">Community Outreach</option>
+                                    <option value="Music & Fellowship">Music & Fellowship</option>
+
+                                </select>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary form-submit">
+                                Join ALO
+                            </button>
+
+                            <div
+                                class="form-message"
+                                id="formMessage"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    
+     <section class="life-quote">
+      <div class="container">
+        <blockquote>“Our goal is to provide and advance a wholistic quality Adventist education that develops people of faith, knowledge and purpose for service to God and humanity.”</blockquote>
+      </div>
+    </section>
+
+    
+  
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-info">
+          <h4>KISII UNIVERSITY SEVENTH-DAY ADVENTIST</h4>
+          <p>
+            <a href="https://www.google.com/maps/search/Kisii+University+Kenya" target="_blank">Kisii University Campus, Kisii, Kenya</a><br>
+            <a href="tel:+254794487419">+254 794 487 419</a>
+          </p>
+          <p style="margin-top: 0.25rem;">
+            <a href="mailto:info@kisiiuniversitysdachurch.org">info@kisiiuniversitysdachurch.org</a>
+          </p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/KisiiUniversitySDAChurch" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook
+            </a>
+            <a href="https://www.youtube.com/@KisiiUniversitySDACHurch" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right:4px"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+        <div class="footer-sda-logo">
+          <img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-black.svg" alt="Seventh-day Adventist Church" style="height: 55px;">
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 Kisii University Seventh-day Adventist Church.</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Copyright Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+   <!-- ==== Back to Top Button ==== -->
+    <button class="back-to-top" id="backToTopBtn" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div class="cookie-banner" role="alert">
+    <div class="cookie-inner">
+      <p>This site uses cookies to provide you with the best web experience.</p>
+      <div class="cookie-buttons">
+        <button class="cookie-accept">Accept</button>
+        <button class="cookie-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+            
+
+
+    <!-- =====================================
+         7. JAVASCRIPT
+    ====================================== -->
+    <script>
+        // Automatically update copyright year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Front-end form validation and feedback
+        const aloForm = document.getElementById("aloForm");
+        const formMessage = document.getElementById("formMessage");
+
+        aloForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!aloForm.checkValidity()) {
+                aloForm.reportValidity();
+                return;
+            }
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            formMessage.style.display = "block";
+            formMessage.textContent =
+                "Thank you, " + fullName +
+                "! Your interest in ALO has been received in this demo. " +
+                "Connect this form to the church database to receive actual registrations.";
+
+            aloForm.reset();
+        });
+    </script>
+
+</body>
+</html>

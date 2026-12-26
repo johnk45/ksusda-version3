@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <title>Evangelism Department</title>
+      <link rel="stylesheet" href="../css/styles.css">
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search — Kisii University Seventh-day Adventist Church. Find pages, events, ministries, and more.">
+</head>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;0,900&family=Noto+Sans:wght@400;600;700&display=swap');
+
+    :root{
+     --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Noto Sans', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family:var(--font-body); background: #fff; color: #212121; overflow-x: hidden;font-size:1.15rem;line-height:1.55; }
+    h1, h2, h3, h4, h5 { font-weight: 500; letter-spacing: -0.02em;font-family:var(--font-body);font-weight:700; }
+    section { padding: 4.5rem 0; }
+    .bg-light-gray { background: #F5F5F5; }
+    .bg-charcoal { background: #212121; color: #f5f5f5; }
+    .text-charcoal { color: #212121; }
+    .text-medium-gray { color: #424242; }
+
+    /* buttons */
+    .btn-outline-charcoal { border: 1.5px solid #212121; color: #212121; transition: all 0.25s; }
+    .btn-outline-charcoal:hover { background: #212121; color: #fff; transform: scale(1.02); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+    .btn-charcoal { background: #212121; color: #fff; border: none; transition: all 0.25s; }
+    .btn-charcoal:hover { background: #424242; transform: scale(1.03); box-shadow: 0 10px 24px rgba(0,0,0,0.15); color: #fff; }
+
+    /* gallery */
+    .gallery-item { position: relative; overflow: hidden; border-radius: 14px; cursor: pointer; }
+    .gallery-item img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.4s; }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item .overlay { position: absolute; inset: 0; background: rgba(33,33,33,0.3); opacity: 0; transition: 0.3s; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.8rem; }
+    .gallery-item:hover .overlay { opacity: 1; }
+
+  
+
+    /* form glass */
+    .glass-form { background: rgba(255,255,255,0.75); backdrop-filter: blur(4px); border-radius: 24px; padding: 2rem 2rem; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.02); }
+    .form-floating > .form-control:focus { border-color: #424242; box-shadow: 0 0 0 0.2rem rgba(66,66,66,0.2); }
+
+    
+    /* back to top */
+    .back-top { position: fixed; bottom: 28px; right: 28px; background: #212121; color: #fff; border: none; width: 48px; height: 48px; border-radius: 48px; font-size: 1.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.12); transition: 0.2s; z-index: 99; display: none; align-items: center; justify-content: center; }
+    .back-top:hover { background: #424242; transform: scale(1.04); }
+
+    /* fade helpers */
+    .fade-in-section { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in-section.visible { opacity: 1; transform: translateY(0); }
+
+    /* alt blocks */
+    .alt-block { padding: 2.5rem 0; border-bottom: 1px solid #eee; }
+    .alt-block:last-of-type { border-bottom: none; }
+    .alt-block img { border-radius: 16px; width: 100%; height: 280px; object-fit: cover; transition: transform 0.4s; }
+    .alt-block img:hover { transform: scale(1.02); }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      section { padding: 3rem 0; }
+      .timeline-line { height: 24px; }
+      .alt-block img { height: 200px; }
+    }
+
+    :root {
+      --vol-ink: #17212b;
+      --vol-muted: #68727d;
+      --vol-red: #a0183b;
+      --vol-navy: #142131;
+      --vol-soft: #f6f7f8;
+      --vol-line: #e7e9ec;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: #fff;
+      color: var(--vol-ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--vol-ink);
+      font-family: var(--font-heading);
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+    section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+    .container { max-width: 1140px; }
+    .bg-light-gray { background: var(--vol-soft); }
+    .bg-charcoal { background: var(--vol-navy) !important; color: #fff; }
+    .text-charcoal { color: var(--vol-red) !important; }
+    .text-medium-gray { color: var(--vol-muted) !important; }
+
+    
+    .volunteer-intro { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(4rem, 8vw, 7rem); }
+    .volunteer-intro h2,
+    .volunteer-opportunities h2,
+    .volunteer-process h2,
+    .volunteer-testimonials h2,
+    .volunteer-faq h2 {
+      font-size: clamp(2.25rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+    .volunteer-intro .lead { color: var(--vol-muted); font-size: 1rem; }
+    .volunteer-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .volunteer-photo-grid img {
+      width: 100%;
+      height: clamp(135px, 18vw, 205px);
+      object-fit: cover;
+      border-radius: 0;
+    }
+    .volunteer-intro .row > div:last-child .row { margin-top: 2rem !important; }
+    .volunteer-intro .row > div:last-child .row p { color: var(--vol-ink); font-size: 0.88rem; }
+
+    .volunteer-opportunities { background: #fff; }
+    .volunteer-opportunities .ministry-card {
+      border: 1px solid var(--vol-line);
+      border-top: 3px solid var(--vol-red);
+      border-radius: 0;
+      box-shadow: 0 8px 26px rgba(23,33,43,0.045);
+    }
+    .volunteer-opportunities .ministry-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(23,33,43,0.09);
+    }
+    .volunteer-opportunities .ministry-card img { height: 205px; }
+    .volunteer-opportunities .ministry-card h5 { font-size: 1.45rem; }
+    .volunteer-opportunities .ministry-card .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .volunteer-opportunities .ministry-card .program-support-link {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+    .btn-outline-charcoal {
+      border-color: teal;
+      color: #fff;
+    }
+    .btn-outline-charcoal:hover { background: var(--vol-red); color: #fff; }
+
+    .volunteer-stories {
+      width: 100%;
+      position: relative;
+      margin-left: calc(50% - 50vw);
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .volunteer-stories .alt-block {
+      position: relative;
+      z-index: 0;
+      padding: 2.5rem 0;
+      border-color: var(--vol-line);
+      max-width: 100%;
+    }
+    .volunteer-stories .alt-block::before {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      content: "";
+      transform: translateX(-50%);
+    }
+    .volunteer-stories .alt-block:first-child {
+      position: relative;
+      margin: 0 auto 1.5rem;
+      padding: 3.5rem 2rem;
+      border: 0;
+      background: transparent;
+      color:#444444;
+      max-width:100%;
+    }
+    .volunteer-stories .alt-block:nth-child(1)::before,
+    .volunteer-stories .alt-block:nth-child(3)::before,
+    .volunteer-opportunities .alt-block:nth-child(5)::before { background: #fff; }
+    .volunteer-stories .alt-block:nth-child(2)::before,
+    .volunteer-stories .alt-block:nth-child(4)::before { background: #f5f5f5; }
+    .volunteer-stories .alt-block:first-child h3,.volunteer-stories .alt-block:nth-child(2) h3,.volunteer-stories .alt-block:nth-child(3) h3,.volunteer-stories .alt-block:nth-child(4) h3{color:#000;text-transform:uppercase;font-weight:800;}
+    
+    .volunteer-stories .alt-block:first-child h3,
+    .volunteer-stories .alt-block:first-child p { color: #424242 !important; }
+    
+    .volunteer-stories .alt-block img { border-radius: 0; }
+    .volunteer-process { background: var(--vol-soft); }
+    
+   
+.reference-feature h2 { color: #fff; font-family: var(--font-body); font-size: 1.5rem; line-height: 1.05;font-weight:800; }
+    .reference-feature p { max-width: 430px; margin: 18px 0; color: rgba(255,255,255,.68); font-size: 1rem; line-height: 1.8; }
+    .reference-cards {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 54px 24px 58px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .reference-card {
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(20,45,75,.10);
+      border: 1px solid #edf1f4;
+      overflow: hidden;
+      text-align: left;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .reference-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(20,45,75,.16);
+    }
+    .reference-card img { display: block; width: 100%; height: 190px; object-fit: cover; }
+    .reference-card-body { min-height: 150px; padding: 22px 24px 18px; }
+    .reference-card h3 { font-family: var(--font-body); font-size: 16px; margin-bottom: 13px; font-weight:800;}
+    .reference-card p { color: #121121; font-size: 1rem; line-height: 1.8; }
+    .reference-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: #d69a32;
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .reference-read-more {
+      display: inline;
+      margin: 0 0 0 4px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #017a6f;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .reference-read-more:hover { color: #056159; }
+    .reference-read-more:focus-visible {
+      outline: 2px solid #017a6f;
+      outline-offset: 3px;
+    }
+    .reference-programs-title {
+      max-width: 1200px;
+      margin: 46px auto 0;
+      padding: 0 24px;
+      color: #121121;
+      font-family: var(--font-body);
+      font-size: 24px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    @media(max-width:768px){
+       .reference-cards{
+         display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    } 
+  }
+     @media(max-width:658px){
+       .reference-cards{
+         display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    } 
+  }
+</style>
+<body>
+    
+<!-- HERO SLIDER -->
+<section class="hero-slider department-hero" id="heroSlider" aria-label="Volunteer opportunities">
+  <div class="hero-slide active ken-burns" style="background-image: url('https://i.pinimg.com/736x/0f/ba/7b/0fba7b65f349f91ca774612577d982b9.jpg');">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>The Gospel</h1>
+      <p>"Go ye into all the world, and preach the gospel to every creature." — Mark 16:1 , The gospel is to be presented, not as a lifeless theory, but as a living force to change the life." — The Desire of Ages, p. 826</p>
+      
+      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+    </div>
+  </div>
+  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/8f/80/fa/8f80fa19913beb3923a1a25c005e31cb.jpg');">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Bodily Needs</h1>      
+      <p>"Christ’s method alone will give true success in reaching the people. The Saviour mingled with men as one who desired their good. He showed His sympathy for them, ministered to their needs, and won their confidence. Then He bade them, 'Follow Me.'" — The Ministry of Healing, p. 143</p>
+      <a href=".alt-block" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+    </div>
+  </div>
+  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/1200x/e0/1b/e5/e01be5d80864048f5c90a3c9205df284.jpg');">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Discipleship</h1>
+      <p>"Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost: Teaching them to observe all things whatsoever I have commanded you..." — Matthew 28:19–20</p>
+      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+    </div>
+  </div>
+  <div class="hero-slide ken-burns" style="background-image: url('https://i.pinimg.com/736x/7c/d0/79/7cd0794dac152aff1430bbca2d537940.jpg');">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <div class="hero-brandmark" aria-hidden="true"><img src="https://sthelenaca.adventistchurch.org/wp-content/themes/acc-themes/base/assets/images/logo-adventist-white.svg" alt=""></div>
+      <h1>Christlike Character</h1>
+      <p>"A consistent life, characterized by the meekness of Christ, is a power in the world. It is the best sermon that can be preached in favor of Christianity." — Testimonies for the Church, Vol. 5, p. 438</p>
+      <a href="#alt" class="btn btn-charcoal btn-lg px-5 py-2 rounded-pill">Explore</a>
+    </div>
+  </div>
+  <button class="slider-btn prev" id="prevSlide" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+  <button class="slider-btn next" id="nextSlide" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+  <div class="slider-indicators" id="sliderIndicators"></div>
+</section>
+
+<!-- 1. Introduction -->
+<section class="bg-white volunteer-intro" data-aos="fade-up">
+  <div class="container">
+    <div class="row g-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="volunteer-photo-grid">
+          <img src="https://i.pinimg.com/736x/a7/c3/66/a7c366dcd22bd4cb6f57a8153ca93280.jpg" alt="KSUSDA members serving together">
+          <img src="https://i.pinimg.com/736x/93/d2/45/93d24567f3377c598c1a6f23ed851dc8.jpg" alt="Church sanctuary prepared for worship">
+          <img src="https://i.pinimg.com/1200x/39/8a/6f/398a6ffec26862457d66614e50ee7ab4.jpg" alt="Church community gathered">
+          <img src="https://i.pinimg.com/736x/bc/09/45/bc0945daa42112be080276aed5f4888f.jpg" alt="Cross on a hillside">
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2 class="display-5 fw-semibold">EVANGELISM DEPARTMENT</h2>
+        <p>The Evangelism Department at KSUSDA was established under the counsel of the Holy Bible and the Spirit of Prophecy to ignite a passion for soul-winning and active witnessing within our university church family. Grounded in Christ's Great Commission and His method of mingling with people, showing sympathy, and ministering to their needs, our evangelism ministry is dedicated to equipping and inspiring students and members to share the everlasting gospel across the campus and surrounding community, fostering a culture of compassionate service and bold discipleship in preparation for His soon return.</p>
+        <p><i>"Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost." — Matthew 28:19 (KJV)</i></p>
+        <div class="row mt-4 g-4">
+          <div class="col-4 text-center"><i class="bi bi-heart fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Compassion</p></div>
+          <div class="col-4 text-center"><i class="bi bi-people fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Reverence</p></div>
+          <div class="col-4 text-center"><i class="bi bi-compass fs-1 text-charcoal"></i><p class="fw-semibold mt-2">Order</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</body>
+</html>
+<script src="../js/main.js"></script>
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  AOS.init({ once: true, duration: 800, easing: 'ease-out', offset: 40 });
+
+  // Hero slider
+  const slides = Array.from(document.querySelectorAll('.hero-slide'));
+  let current = 0;
+  const total = slides.length;
+  const indicators = document.getElementById('sliderIndicators');
+  if (total && indicators) {
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Show volunteer slide ${i + 1}`);
+      indicators.appendChild(dot);
+    }
+    const dots = Array.from(indicators.querySelectorAll('button'));
+
+    function showSlide(index) {
+      current = (index + total) % total;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('active', slideIndex === current);
+        dots[slideIndex].classList.toggle('active', slideIndex === current);
+      });
+    }
+
+    document.getElementById('nextSlide').addEventListener('click', () => showSlide(current + 1));
+    document.getElementById('prevSlide').addEventListener('click', () => showSlide(current - 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+    window.setInterval(() => showSlide(current + 1), 4000);
+    showSlide(current);
+  }
+
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target; const target = parseInt(el.dataset.target); let count = 0; const step = Math.ceil(target / 50);
+        const timer = setInterval(() => { count += step; if (count >= target) { el.textContent = target; clearInterval(timer); } else el.textContent = count; }, 20);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  counters.forEach(c => observer.observe(c));
+
+  // Back to top
+  const backBtn = document.getElementById('backTopBtn');
+  window.addEventListener('scroll', () => { backBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Gallery lightbox (simplified)
+  document.querySelectorAll('.gallery-item').forEach(item => item.addEventListener('click', function() { const img = this.querySelector('img'); if(img) window.open(img.src, '_blank'); }));
+
+   document.querySelectorAll('.reference-read-more').forEach(button => {
+    button.addEventListener('click', () => {
+      const content = button.previousElementSibling;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      if (!content || !content.classList.contains('reference-more-text')) return;
+      content.hidden = expanded;
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.textContent = expanded ? 'Read more' : 'Read less';
+    });
+  });
+
+  // Testimonial slider: advance three cards per swipe on desktop.
+  const testimonialTrack = document.querySelector('.testimonials-grid');
+  const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (testimonialTrack && typeof Swiper !== 'undefined') {
+    const testimonialCards = Array.from(testimonialTrack.querySelectorAll('.testimonial-card'));
+    const testimonialWrapper = document.createElement('div');
+    testimonialWrapper.className = 'swiper-wrapper';
+    testimonialCards.forEach(card => {
+      card.classList.add('swiper-slide');
+      testimonialWrapper.appendChild(card);
+    });
+    testimonialTrack.appendChild(testimonialWrapper);
+    new Swiper(testimonialTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 3,
+      spaceBetween: 16,
+      loop: testimonialCards.length > 3 && testimonialCards.length % 3 === 0,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 5000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: '.testimonial-dots',
+        clickable: true
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 2 },
+        900: { slidesPerView: 3, slidesPerGroup: 3 }
+      }
+    });
+  }
+
+  // Recent mission carousel
+  const missionTrack = document.querySelector('.mission-card');
+  if (missionTrack && typeof Swiper !== 'undefined') {
+    new Swiper(missionTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 1,
+      spaceBetween: 18,
+      loop: missionTrack.querySelectorAll('.missions').length > 3,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 4500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: missionTrack.querySelector('.swiper-pagination'),
+        clickable: true
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 1 },
+        900: { slidesPerView: 3, slidesPerGroup: 1 }
+      }
+    });
+  }
+
+  // Department carousel: move three cards per swipe on desktop.
+  const departmentTrack = document.querySelector('.department-grid');
+  if (departmentTrack && typeof Swiper !== 'undefined') {
+    const departmentCards = departmentTrack.querySelectorAll('.department-card');
+    new Swiper(departmentTrack, {
+      slidesPerView: 3,
+      slidesPerGroup: 3,
+      spaceBetween: 13,
+      loop: false,
+      speed: reducedMotionPreference.matches ? 0 : 600,
+      autoplay: reducedMotionPreference.matches ? false : {
+        delay: 5000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: '.department-dots',
+        clickable: true,
+        dynamicBullets: false
+      },
+      breakpoints: {
+        0: { slidesPerView: 1, slidesPerGroup: 1 },
+        560: { slidesPerView: 2, slidesPerGroup: 2 },
+        900: { slidesPerView: 3, slidesPerGroup: 3 }
+      }
+    });
+  }
+    const galleryTrack = document.querySelector(".gallery-track");
+    const galleryPages = galleryTrack
+      ? Array.from(galleryTrack.querySelectorAll(".gallery-page"))
+      : [];
+  
+
+</script>
+</body>
+</html>
+
+
